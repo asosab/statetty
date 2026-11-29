@@ -28,7 +28,18 @@
     plaza: 'Plazas',
     hospital: 'Hospitales',
     mercado: 'Mercados',
-    parque: 'Parques'
+    parque: 'Parques',
+    // grupos de la Guía Urbana (fuente municipal)
+    salud: 'Salud',
+    educacion: 'Educación',
+    seguridad: 'Seguridad',
+    integral: 'Integral social',
+    cultura: 'Cultura',
+    deporte: 'Deporte',
+    esparcimiento: 'Esparcimiento',
+    institucional: 'Institucional',
+    abastecimiento: 'Abastecimiento',
+    transporte: 'Transporte'
   };
 
   // Emoji por categoría (los pines del mapa) — 📍 si no hay definido.
@@ -40,7 +51,17 @@
     plaza: '🌳',
     hospital: '🏥',
     mercado: '🛒',
-    parque: '🌳'
+    parque: '🌳',
+    salud: '🏥',
+    educacion: '🏫',
+    seguridad: '🚓',
+    integral: '🤝',
+    cultura: '🎭',
+    deporte: '⚽',
+    esparcimiento: '🌳',
+    institucional: '🏛️',
+    abastecimiento: '🛒',
+    transporte: '🚌'
   };
 
   // Cache de sesión compartido: cobertura por categoría sobre la grilla —
@@ -82,10 +103,38 @@
     plaza: 'Plaza',
     hospital: 'Hospital',
     mercado: 'Mercado',
-    parque: 'Parque'
+    parque: 'Parque',
+    salud: 'Salud',
+    educacion: 'Educación',
+    seguridad: 'Seguridad',
+    integral: 'Integral social',
+    cultura: 'Cultura',
+    deporte: 'Deporte',
+    esparcimiento: 'Esparcimiento',
+    institucional: 'Institucional',
+    abastecimiento: 'Abastecimiento',
+    transporte: 'Transporte'
   };
   function tipoCat(slug) {
     return TIPOS[slug] || nombreCat(slug);
+  }
+
+  // Etiqueta de la subcategoría (guia_urbana): humaniza el slug y repara
+  // las tildes más comunes ("estacion_policial" → "Estación policial").
+  var SUB_FIX = {
+    estacion: 'estación', educacion: 'educación', comunicacion: 'comunicación',
+    zoologico: 'zoológico', medico: 'médico', investigacion: 'investigación',
+    polifuncional: 'polifuncional', olimpica: 'olímpica', papeleria: 'papelería',
+    libreria: 'librería', tunel: 'túnel', linea: 'línea', carcel: 'cárcel',
+    guarderia: 'guardería', sintetico: 'sintético', atletismo: 'atletismo',
+    alcaldia: 'alcaldía', modulo: 'módulo', policia: 'policía'
+  };
+  function nombreSub(s) {
+    var t = String(s || '').replace(/_/g, ' ').toLowerCase();
+    for (var k in SUB_FIX) {
+      t = t.replace(new RegExp('\\b' + k + '\\b', 'g'), SUB_FIX[k]);
+    }
+    return t.charAt(0).toUpperCase() + t.slice(1);
   }
 
   function emojiCat(slug) {
@@ -119,7 +168,7 @@
   // Cada equipamiento es un pin-emoji por categoría (🅿️ aparcamiento…) con
   // caja informativa simple al click: tipo, nombre y ranking.
   function popupEq(e) {
-    var tipo = tipoCat(e.categoria || '');
+    var tipo = e.subcategoria ? nombreSub(e.subcategoria) : tipoCat(e.categoria || '');
     var t = '<div class="stt-equip-pop">' +
       '<div class="stt-equip-pop-tipo">' + emojiCat(e.categoria || '') + ' ' + esc(tipo) + '</div>' +
       '<b>' + esc(e.nombre || tipo) + '</b>';
@@ -130,6 +179,11 @@
     } else if (e.reviews) {
       t += '<br><span class="stt-equip-pop-mut">' + e.reviews + ' reseñas</span>';
     }
+    var det = [];
+    if (e.direccion) det.push(e.direccion);
+    if (e.barrio) det.push('B/ ' + e.barrio);
+    if (e.distrito) det.push('D' + e.distrito);
+    if (det.length) t += '<br><span class="stt-equip-pop-mut">' + esc(det.join(' · ')) + '</span>';
     return t + '</div>';
   }
 

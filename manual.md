@@ -614,9 +614,12 @@ permalink: /manual/
         precio de venta $us/m² de la oferta de la zona. Pídela con el mapa acercado a un barrio.</p></div>
       </div>
       <p>El segundo icono, 🏙️, abre <strong>Equipamientos</strong>: marca las categorías que quieras ver
-      —aparcamientos, escuelas, universidades, farmacias, plazas, hospitales, mercados— y aparecen como
-      pines con su emoji. Al tocar uno ves su nombre y su ranking: la puntuación ponderada de Statetty
-      junto a la nota y el número de reseñas que tiene en Google.</p>
+      —salud, educación, seguridad, cultura, deporte, esparcimiento, abastecimiento, transporte,
+      aparcamientos— y aparecen como pines con su emoji. Al tocar uno ves su nombre, el tipo de lugar
+      y, cuando el dato existe, dirección, barrio y distrito. Los puntos que vienen de Google Maps
+      llevan además su ranking: la puntuación ponderada de Statetty junto a la nota y las reseñas.
+      Los de la Guía Urbana municipal —más de cinco mil lugares oficiales— no tienen estrellas pero
+      sí ficha de ubicación.</p>
       <p>Si tienes <a href="#dibujar-zona">una zona dibujada</a>, todas estas capas consultan solo dentro
       de ella; si no, siguen lo que se ve en pantalla y se actualizan al mover el mapa.</p>
     </section>
@@ -943,7 +946,7 @@ permalink: /manual/
     {title:"Buscar inmuebles según mis filtros", id:"buscar-inmuebles", kw:"comprar filtros buscar propiedades búsqueda copiar pegar compartir url"},
     {title:"Buscar dibujando la zona en el mapa", id:"dibujar-zona", kw:"polígono circunferencia círculo dibujar área zona lápiz pin radio deshacer"},
     {title:"Ver y comparar resultados en el mapa", id:"ver-resultados", kw:"mapa resultados comparar seleccionar desactivar inmueble"},
-    {title:"Explorar capas y equipamientos de la zona", id:"capas-equipamientos", kw:"capas ruido micros rutas clima lluvia temperatura satélite relieve aparcamientos escuelas equipamientos nivel socioeconómico censo ingreso manzano"},
+    {title:"Explorar capas y equipamientos de la zona", id:"capas-equipamientos", kw:"capas ruido micros rutas clima lluvia temperatura satélite relieve aparcamientos escuelas equipamientos salud farmacias hospitales colegios mercados guía urbana nivel socioeconómico censo ingreso manzano"},
     {title:"Estimar el valor de un inmueble (ACM)", id:"estimar-valor", kw:"tasación avalúo precio valor mercado acm"},
     {title:"Generar un PDF para compartir", id:"generar-pdf", kw:"brochure pdf compartir exportar tsv descargar"},
     {title:"Publicar mis propios inmuebles", id:"publicar-inmuebles", kw:"vender publicar captación registrar inmueble subir fotos"},
