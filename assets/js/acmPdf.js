@@ -207,7 +207,13 @@
           html2canvas(mapDiv, { useCORS: true, backgroundColor: "#fff", removeContainer: true })
             .then(function (canvas) {
               var s = canvas.width / mapDiv.offsetWidth;
-              var c2d = canvas.getContext("2d");
+              // Canvas nuevo: el contexto del canvas de html2canvas queda con
+              // un transform residual (traslada para compensar left:-9999px)
+              // y fillText dibujaba fuera del lienzo — círculos sin números.
+              var out = document.createElement("canvas");
+              out.width = canvas.width; out.height = canvas.height;
+              var c2d = out.getContext("2d");
+              c2d.drawImage(canvas, 0, 0);
               c2d.textAlign = "center"; c2d.textBaseline = "middle";
               etiquetas.forEach(function (e) {
                 c2d.font = "bold " + Math.round(e.fontSize * s) + "px sans-serif";
@@ -215,7 +221,7 @@
                 c2d.fillText(e.txt, e.x * s, e.y * s);
               });
               document.body.removeChild(mapDiv);
-              resolve(canvas.toDataURL("image/png"));
+              resolve(out.toDataURL("image/png"));
             })
             .catch(function () { document.body.removeChild(mapDiv); resolve(null); });
         }, 300);

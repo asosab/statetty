@@ -504,12 +504,18 @@ async function generarMapaInmuebles(inmuebles, vertical = false) {
         html2canvas(mapDiv, { useCORS: true, backgroundColor: "#fff", removeContainer: true })
           .then(canvas => {
             const s = canvas.width / mapDiv.offsetWidth;
-            const c2d = canvas.getContext("2d");
+            // Canvas nuevo: el contexto de html2canvas trae un transform
+            // residual (compensa left:-9999px) y el texto salía fuera del
+            // lienzo — círculos sin números.
+            const out = document.createElement("canvas");
+            out.width = canvas.width; out.height = canvas.height;
+            const c2d = out.getContext("2d");
+            c2d.drawImage(canvas, 0, 0);
             c2d.textAlign = "center"; c2d.textBaseline = "middle";
             c2d.font = "bold " + Math.round(14 * s) + "px sans-serif";
             c2d.fillStyle = "#fff";
             etiquetas.forEach(e => c2d.fillText(e.txt, e.x * s, e.y * s));
-            const imgData = canvas.toDataURL("image/png");
+            const imgData = out.toDataURL("image/png");
             document.body.removeChild(mapDiv);
             resolve({ data: imgData, type: "image/png" });
           })
