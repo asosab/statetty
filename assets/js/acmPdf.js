@@ -69,9 +69,11 @@
       .replace(/→/g, "->").replace(/−/g, "-").replace(/≠/g, "no es")
       .replace(/☐/g, "[ ]").replace(/≥/g, ">=").replace(/≤/g, "<=")
       // Emojis y símbolos fuera de WinAnsi: jsPDF los dibuja como «þ»/«<þ».
-      // Se conservan ASCII, Latin-1 (acentos, ñ, ¿) y la puntuación CP1252 común.
-      .replace(/[^\x20-\x7E\xA0-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g, "")
-      .replace(/\s{2,}/g, " ");
+      // Se conservan ASCII, Latin-1 (acentos, ñ, ¿), puntuación CP1252 común
+      // y \n (\x0A): los saltos de línea separan párrafos en splitTextToSize.
+      .replace(/\t/g, " ")
+      .replace(/[^\x0A\x20-\x7E\xA0-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g, "")
+      .replace(/[^\S\n]{2,}/g, " ");
   }
   function proxify(url) { return url ? IMG_PROXY + encodeURIComponent(url) : url; }
 

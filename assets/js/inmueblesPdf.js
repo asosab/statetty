@@ -240,8 +240,9 @@ function nombreArchivoSeguro(nombre) {
  */
 function pdfSafe(v) {
   return (v == null ? '' : String(v))
-    .replace(/[^\x20-\x7E\xA0-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g, '')
-    .replace(/\s{2,}/g, ' ')
+    .replace(/\t/g, ' ')
+    .replace(/[^\x0A\x20-\x7E\xA0-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g, '')
+    .replace(/[^\S\n]{2,}/g, ' ')   // colapsa espacios, preserva \n (saltos de línea)
     .trim();
 }
 
