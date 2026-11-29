@@ -204,8 +204,23 @@
     },
     {
       legend: 'Características',
-      tooltip: 'Filtra por características físicas mínimas del inmueble.',
+      tooltip: 'Filtra por tipo y características físicas mínimas del inmueble.',
       fields: [
+        {
+          name: 'tipo', type: 'select', label: 'Tipo de inmueble', def: '',
+          tooltip: 'Solo muestra inmuebles de este tipo. Con ACM encendido, además define el tipo del inmueble a evaluar.',
+          options: [
+            { value: '', label: 'Todos' },
+            { value: 'casa', label: 'Casa' },
+            { value: 'depto', label: 'Departamento' },
+            { value: 'terreno', label: 'Terreno' },
+            { value: 'quinta', label: 'Quinta' },
+            { value: 'oficina', label: 'Oficina' },
+            { value: 'local_comercial', label: 'Local comercial' },
+            { value: 'galpon', label: 'Galpón' },
+            { value: 'edificio', label: 'Edificio' }
+          ]
+        },
         {
           name: 'activos', type: 'select', label: 'Estado del inmueble', def: '1',
           tooltip: 'Filtra por estado del inmueble: todos, solo activos o solo inactivos.',
@@ -222,6 +237,8 @@
       ],
       summary: function (form) {
         var parts = [];
+        var tipo = getVal(form, 'tipo');
+        if (tipo !== '') parts.push(tipo);
         var activos = getVal(form, 'activos');
         var labelMap = { '': 'Todos', '1': 'Activos', '0': 'Inactivos' };
         if (labelMap.hasOwnProperty(activos)) parts.push(labelMap[activos]);
@@ -316,33 +333,32 @@
       // ACM automático (plan opencode/nodelab/PLAN/acm-buscador.md): con el
       // toggle encendido, la búsqueda además pide el informe al servidor y el
       // resultado queda en window.__acmData (botón «Imprimir ACM» al final).
+      // El tipo lo toma del filtro «Características» y el precio del rango
+      // pMin/pMax: aquí solo van los datos reales del inmueble a evaluar
+      // que la búsqueda no conoce (fusión con el viejo «Ajuste manual»).
       legend: '📈 Análisis de mercado (ACM)',
       tooltip: 'Con ACM encendido, la búsqueda además genera un análisis comparativo de mercado: competencia activa, historial de retiradas, datos de la zona y precio estimado, listo para imprimir en PDF.',
       fields: [
         { name: 'acm', type: 'checkbox', label: 'Generar ACM automático', tooltip: 'Además de buscar inmuebles, genera el informe ACM con competencia, historial, zona y estimado de precio.' },
+        { name: 'acmM2c', type: 'number', label: 'm² construcción del sujeto', min: '0', tooltip: 'Superficie construida real del inmueble a evaluar. Vacío = punto medio del filtro de superficie.' },
+        { name: 'acmM2t', type: 'number', label: 'm² terreno del sujeto', min: '0', tooltip: 'Superficie de terreno real del inmueble a evaluar. Vacío = punto medio del filtro de superficie.' },
+        { name: 'acmDorm', type: 'number', label: 'Dormitorios del sujeto', min: '0', tooltip: 'Dormitorios reales del inmueble a evaluar (el filtro de arriba exige un mínimo; este es el dato exacto).' },
+        { name: 'acmBanos', type: 'number', label: 'Baños del sujeto', min: '0', tooltip: 'Baños reales del inmueble a evaluar (el filtro de arriba exige un mínimo; este es el dato exacto).' },
         {
-          name: 'acmTipo', type: 'select', label: 'Tipo del inmueble a evaluar', tooltip: 'Tipo del inmueble sujeto del estudio. Si se deja en auto, se infiere de la búsqueda.',
+          name: 'acmSubtipo', type: 'select', label: 'Subtipo (construido)', tooltip: 'Solo para departamentos/oficinas/locales: ajusta con qué pool de comparables se calcula el USD/m² construido.',
           options: [
-            { value: '', label: 'Auto (de la búsqueda)' },
-            { value: 'casa', label: 'Casa' },
-            { value: 'depto', label: 'Departamento' },
-            { value: 'terreno', label: 'Terreno' },
+            { value: '', label: 'Todos los construidos' },
+            { value: 'departamento', label: 'Departamento' },
             { value: 'oficina', label: 'Oficina' },
-            { value: 'local_comercial', label: 'Local comercial' },
-            { value: 'galpon', label: 'Galpón' }
+            { value: 'comercial', label: 'Local / tienda' }
           ]
-        },
-        { name: 'acmPrecio', type: 'number', label: 'Precio supuesto (USD)', min: '0', tooltip: 'Precio pensado del inmueble a evaluar. Vacío = se toma la media del rango de la búsqueda.' },
-        { name: 'acmM2c', type: 'number', label: 'm² construcción del sujeto', min: '0', tooltip: 'Superficie construida del inmueble a evaluar. Vacío = punto medio del filtro de superficie.' },
-        { name: 'acmM2t', type: 'number', label: 'm² terreno del sujeto', min: '0', tooltip: 'Superficie de terreno del inmueble a evaluar. Vacío = punto medio del filtro de superficie.' }
+        }
       ],
       summary: function (form) {
         if (!getChecked(form, 'acm')) return '';
         var parts = ['ACM'];
-        var t = getVal(form, 'acmTipo');
-        if (t !== '') parts.push(t);
-        var p = getVal(form, 'acmPrecio');
-        if (p !== '') parts.push('$' + p);
+        var c = getVal(form, 'acmM2c'), t = getVal(form, 'acmM2t');
+        if (c !== '' || t !== '') parts.push(c + '/' + t + 'm²');
         return parts.join(' ');
       }
     }
@@ -463,7 +479,7 @@
   // ACM automático: POST /statetty/acm en paralelo a la búsqueda normal.
   // El informe queda en window.__acmData y se imprime con acmPdf.js.
   // ------------------------------------------------------------------
-  var ACM_PDF_SCRIPT = 'https://statetty.com/assets/js/acmPdf.js?v=1';
+  var ACM_PDF_SCRIPT = 'https://statetty.com/assets/js/acmPdf.js?v=2';
 
   function acmPanel() { return document.getElementById('fndInm-acm-panel'); }
 
@@ -480,12 +496,19 @@
       .forEach(function (k) {
         if (params[k] !== undefined && params[k] !== null && params[k] !== '') filtros[k] = params[k];
       });
+    // Tipo del buscador: filtra la búsqueda y a la vez define el sujeto
+    // del ACM (va en filtros para que el pool de comparables sea del tipo).
+    if (params.tipo) filtros.tipo = params.tipo;
     var body = { filtros: filtros };
     var sujeto = {};
-    if (params.acmTipo) sujeto.tipoInmueble = params.acmTipo;
-    if (params.acmPrecio) sujeto.precio = params.acmPrecio;
+    if (params.tipo) sujeto.tipoInmueble = params.tipo;
+    if (params.acmSubtipo) sujeto.subtipo = params.acmSubtipo;
     if (params.acmM2c) sujeto.m2c = params.acmM2c;
     if (params.acmM2t) sujeto.m2t = params.acmM2t;
+    if (params.acmDorm) sujeto.dormitorios = params.acmDorm;
+    if (params.acmBanos) sujeto.banos = params.acmBanos;
+    // El precio supuesto ya no se pide aparte: el servidor infiere la
+    // media geométrica del rango pMin/pMax (acm/sujeto.js).
     // El puntero ACM del mapa gana como coordenada del sujeto si está puesto.
     if (window.__acmCoords && window.__acmCoords.lat !== undefined) {
       sujeto.lat = window.__acmCoords.lat;
@@ -506,6 +529,14 @@
     var e = d.estimacion || {}, c = d.competencia || {}, h = d.historial || {};
     var partes = [];
     if (e.valor) partes.push('<b>Estimado: ' + _fmtUSD(e.valor) + '</b> (' + (e.confianza || '—') + ')');
+    // Precios diversos que antes entregaba el «Ajuste manual»: ahora los
+    // calcula el servidor (escenarios sobre el valor estimado).
+    var esc = [];
+    if (e.rapido) esc.push('rápida ' + _fmtUSD(e.rapido));
+    if (e.objetivo) esc.push('objetivo ' + _fmtUSD(e.objetivo));
+    if (e.agresivo) esc.push('alto ' + _fmtUSD(e.agresivo));
+    if (e.precioCierreEst) esc.push('cierre est. ' + _fmtUSD(e.precioCierreEst));
+    if (esc.length) partes.push('Escenarios: ' + esc.join(' · '));
     partes.push('Competencia: ' + (c.n || 0) + ' activos' + (c.mediana ? ', mediana ' + _fmtUSD(c.mediana) : ''));
     partes.push('Historial: ' + (h.n || 0) + ' retirados' + (h.domMedianaDias ? ', mediana ' + h.domMedianaDias + ' días' : ''));
     if (d.ingreso && d.ingreso.alquilerIdeal) partes.push('Alquiler ideal: ' + _fmtUSD(d.ingreso.alquilerIdeal) + '/mes');
@@ -553,12 +584,10 @@
       }
       window.__acmData = res;
       renderAcmResult(res);
-      // Precargar los promedios del servidor en el ajuste manual (D3):
-      // acm.js lee window.ACM_INFO.promM2T cuando no hay terrenos
-      // seleccionados en el mapa.
+      // Las referencias USD/m² del servidor quedan disponibles para otros
+      // consumidores (p. ej. stats de la búsqueda) vía window.ACM_INFO.
       var pm = res.estimacion && res.estimacion.pm2Ref;
       if (pm) window.ACM_INFO = { promM2T: pm.terreno, promM2C: pm.construccion, promM2D: pm.construido };
-      if (typeof actualizarACM === 'function') actualizarACM();
     }).catch(function () {
       acmPanelMsg('<div class="fndinm-acm-resumen">⚠️ Error de conexión generando el ACM.</div>');
     });
@@ -699,9 +728,6 @@
       '#' + SECTION_ID + ' #fndInm-acm-print{padding:6px 10px;border:1px solid rgba(0,0,0,.15);' +
       'border-radius:6px;font-size:.82rem;cursor:pointer;background:#fff;color:inherit;}' +
       '#' + SECTION_ID + ' #fndInm-acm-print:hover{background:rgba(0,0,0,.08);}' +
-      '#' + SECTION_ID + ' .fndinm-acm-manual{margin-top:10px;border-top:1px dashed rgba(0,0,0,.15);padding-top:8px;}' +
-      '#' + SECTION_ID + ' .fndinm-acm-manual-label{font-size:.75rem;font-weight:600;opacity:.7;' +
-      'text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}' +
       '#' + SECTION_ID + ' #fndInm-save-status{margin-left:auto;font-size:.78rem;display:flex;align-items:center;gap:4px;flex-shrink:0;}' +
       '#' + SECTION_ID + ' .fndinm-spinner{width:14px;height:14px;border:2px solid #ddd;border-top-color:#17baef;border-radius:50%;animation:fndinm-spin .6s linear infinite;display:inline-block;}' +
       '@keyframes fndinm-spin{to{transform:rotate(360deg)}}' +
@@ -1933,11 +1959,11 @@
     var params = {};
     var numberFields = ['dist', 'antiguedad', 'pMin', 'pMax', 'hab', 'banos', 'amb',
       'm2c', 'm2t', 'm2clt', 'm2cgt', 'm2tlt', 'm2tgt', 'anoc', 'copaMin', 'gviMin',
-      'nseMin', 'nseMax', 'acmPrecio', 'acmM2c', 'acmM2t'];
+      'nseMin', 'nseMax', 'acmM2c', 'acmM2t', 'acmDorm', 'acmBanos'];
     // lat/lng siguen siendo dos campos independientes a nivel de datos;
     // solo la presentación/edición está unificada en un input "latlng".
     var textFields = ['nombre', 'lat', 'lng', 'userID', 'agenciaID', 'agenteID', 'inmuebleID',
-      'whiteList', 'blackList', 'ciudad', 'url', 'acmTipo'];
+      'whiteList', 'blackList', 'ciudad', 'url', 'tipo', 'acmSubtipo'];
     var boolFields = ['acm'];
 
     textFields.forEach(function (name) {
@@ -1976,6 +2002,10 @@
   //   mapa.js. No lleva .section-header propio (ya está dentro de un
   //   dropdown que el propio menuUser.js abre/cierra); solo un título
   //   no interactivo arriba del selector de slots y el formulario.
+  // El viejo bloque «📈 ACM» del toolbox (calculadora manual) ya no existe
+  // en mapaToolbox.html: sus campos del sujeto (m², dorm, baños, subtipo)
+  // se fusionaron en el fieldset ACM del formulario y los precios diversos
+  // los entrega el endpoint en estimacion.escenarios.
   function buildSection(usuario, opts) {
     var variant = (opts && opts.variant === 'standalone') ? 'standalone' : 'toolbox';
 
@@ -2061,49 +2091,14 @@
   //   - containerEl: nodo donde insertar la sección. Lo decide quien
   //     llama (menuUser.js); fndInm.js no asume dónde vive.
   //   - opts.variant: 'toolbox' (default) | 'standalone' (ver arriba).
-  // Absorción del bloque «📈 ACM» del toolbox dentro de «🔎 Buscar
-  // Inmuebles» (decisión D3): el contenedor de la calculadora manual pasa a
-  // vivir al final de esta sección, bajo la etiqueta «Ajuste manual», y el
-  // bloque suelto del toolbox desaparece. Se mueve el nodo vivo, así acm.js
-  // no se entera del cambio de lugar.
-  function absorberAcmToolbox(section) {
-    var acmContainer = document.getElementById('acm-container');
-    if (!acmContainer) return;
-    var body = section.querySelector('.section-body');
-    if (!body) return;
-
-    var wrap = document.createElement('div');
-    wrap.className = 'fndinm-acm-manual';
-    var label = document.createElement('div');
-    label.className = 'fndinm-acm-manual-label';
-    label.textContent = 'Ajuste manual';
-    label.setAttribute('data-tippy-content', 'Calculadora manual de ACM: estima el valor con los USD/m² de tus inmuebles seleccionados en el mapa.');
-    wrap.appendChild(label);
-    wrap.appendChild(acmContainer);
-    body.appendChild(wrap);
-
-    // El .section que lo contenía («📈 ACM», bloque 3 del toolbox) queda
-    // vacío: se retira para que no aparezca como sección propia.
-    var sections = document.querySelectorAll('#toolbox > .section');
-    sections.forEach(function (s) {
-      var h = s.querySelector('.section-header');
-      if (h && h.textContent.trim().indexOf('ACM') !== -1 && !s.querySelector('#acm-container')) {
-        s.remove();
-      }
-    });
-    if (typeof initPopupTooltips === 'function') initPopupTooltips(wrap);
-  }
-
   function mount(containerEl, usuario, opts) {
     if (document.getElementById(SECTION_ID)) return false; // ya montada
     if (!containerEl) containerEl = document.getElementById('toolbox');
     if (!containerEl) return false;
 
     injectStyles();
-    var variant = (opts && opts.variant) || 'toolbox';
     var section = buildSection(usuario, opts);
     containerEl.appendChild(section);
-    if (variant === 'toolbox') absorberAcmToolbox(section);
     initTooltips(section);
     return true;
   }

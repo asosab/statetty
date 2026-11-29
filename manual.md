@@ -635,20 +635,21 @@ permalink: /manual/
       automático</strong> y busca como siempre. Mientras cargan los resultados, el servidor arma el
       estudio.</p>
       <div class="grid">
-        <div class="card"><h4>El inmueble a evaluar</h4><p>Se deduce de tu búsqueda: tipo, rango de precio,
-        superficies, dormitorios y ubicación. Si quieres precisarlo, el mismo grupo te deja declarar el
-        tipo, el precio pensado y los m² del sujeto. Con un clic en el mapa fijas el puntero ACM y esas
+        <div class="card"><h4>El inmueble a evaluar</h4><p>Se deduce de tu búsqueda: el <strong>tipo de
+        inmueble</strong> del filtro Características define el sujeto y acota los comparables; el precio
+        pensado sale del rango de precios; dormitorios y baños del sujeto se declaran aparte en el grupo
+        ACM si difieren del mínimo del filtro. Con un clic en el mapa fijas el puntero ACM y esas
         coordenadas mandan sobre las del formulario.</p></div>
         <div class="card"><h4>Qué trae el informe</h4><p>Competencia activa en la zona, inmuebles retirados
         en los últimos 24 meses con los días que tardaron, datos de la zona (ruido, verde, micros, nivel
-        socioeconómico, valor de la tierra), zonas comparables de la ciudad, un valor estimado con tres
-        escenarios de precio y el alquiler ideal si lo pusieras a rentar.</p></div>
+        socioeconómico, valor de la tierra), zonas comparables de la ciudad, un valor estimado con
+        escenarios de precio (venta rápida, objetivo, posicionamiento alto, cierre estimado) y el
+        alquiler ideal si lo pusieras a rentar.</p></div>
         <div class="card"><h4>🖨️ Imprimir ACM</h4><p>Cuando el estudio llega aparece el botón abajo del
-        formulario. Genera un PDF vertical de varias páginas, distinto del brochure de inmuebles, con tu
-        nombre y agencia al pie de cada página.</p></div>
-        <div class="card"><h4>Ajuste manual</h4><p>La calculadora de antes sigue disponible al final de la
-        misma sección, para afinar el estimado con los USD/m² de tus inmuebles seleccionados en el mapa.
-        El botón <strong>ℹ️ ¿Cómo se calcula?</strong> explica el método paso a paso.</p></div>
+        formulario. Genera un PDF vertical de varias páginas, distinto del brochure de inmuebles: veredicto
+        en portada, minimapa con la competencia, fotos de los avisos comparables, gráficos de los
+        métodos de valoración y una lista de verificación para la visita. Tu nombre y agencia van al pie
+        de cada página.</p></div>
       </div>
       <div class="note">El ACM automático es función de asesor: requiere cuenta con tiempo activo. Los
       precios publicados no son precios de cierre y un retiro no siempre fue una venta; el informe lo
