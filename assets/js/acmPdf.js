@@ -61,6 +61,23 @@
       : v >= 1e3 ? "$" + Math.round(v / 1e3) + "K" : "$" + v;
   }
   function num(n) { return n == null ? "—" : Math.round(n).toLocaleString("en-US"); }
+  // Duración legible: 679 → "22 meses y 9 días", 15 → "15 días", 60 → "2 meses".
+  function diasTexto(d) {
+    if (d == null) return "—";
+    d = Math.round(d);
+    if (d < 30) return d + (d === 1 ? " día" : " días");
+    var m = Math.floor(d / 30), r = d - m * 30;
+    var sm = m + (m === 1 ? " mes" : " meses");
+    return r ? sm + " y " + r + (r === 1 ? " día" : " días") : sm;
+  }
+  // Compacta para gráficos/tablas: 679 → "22m 9d", 15 → "15d", 60 → "2m".
+  function diasCorto(d) {
+    if (d == null) return "—";
+    d = Math.round(d);
+    if (d < 30) return d + "d";
+    var m = Math.floor(d / 30), r = d - m * 30;
+    return m + "m" + (r ? " " + r + "d" : "");
+  }
   // helvetica del jsPDF es Latin-1: flechas/menos-tipográfico/desigual/casilla
   // salen como basura ( «oferta!'cierre», «& Estado real» ) — se traducen.
   function txt(s) {
@@ -303,7 +320,7 @@
       usd(i.precio),
       i.m2c ? num(i.m2c) : (i.m2t ? num(i.m2t) : "-"),
       i.dormitorios != null ? i.dormitorios : "-",
-      i.domDias != null ? i.domDias + " d" : (i.tOfertado != null ? i.tOfertado + " m" : "-")
+      i.domDias != null ? diasCorto(i.domDias) : (i.tOfertado != null ? i.tOfertado + " m" : "-")
     ];
   }
 
@@ -445,7 +462,7 @@
       doc.rect(50, y, w, 4.5, "F");
       doc.setFont("helvetica", "normal"); doc.setFontSize(7.5);
       doc.text("#" + (i + 1), 14, y + 3.4);
-      doc.text(d + " días", 44, y + 3.4, { align: "right" });
+      doc.text(diasCorto(d), 44, y + 3.4, { align: "right" });
       doc.text(String(d), 52 + w, y + 3.4);
       y += 6.2;
     });
@@ -454,7 +471,7 @@
       doc.setDrawColor(255, 140, 0); doc.setLineWidth(0.7);
       doc.line(xm, y - doms.length * 6.2, xm, y);
       doc.setFontSize(7.5); doc.setTextColor(200, 110, 0);
-      doc.text("mediana " + mediana + " días", Math.min(xm + 1, 150), y - doms.length * 6.2 + 3);
+      doc.text("mediana " + diasTexto(mediana), Math.min(xm + 1, 150), y - doms.length * 6.2 + 3);
       doc.setTextColor(0);
     }
     return y + 3;
@@ -477,7 +494,7 @@
       try { doc.addImage(fotos[it._id], "JPEG", x, rowY, w, h); } catch (_) { continue; }
       doc.setFont("helvetica", "normal"); doc.setFontSize(6.5);
       var cap = usdK(it.precio) + " · " + ((it.m2c || it.m2t) ? num(it.m2c || it.m2t) + "m²" : "-")
-        + (etiquetaDom && it.domDias != null ? " · " + it.domDias + "d" : "");
+        + (etiquetaDom && it.domDias != null ? " · " + diasCorto(it.domDias) : "");
       doc.text(cap, x + w / 2, rowY + h + 3, { align: "center" });
     }
     return rowY + h + capH;
@@ -527,10 +544,11 @@
       var detalles = [
         "Rango sano: " + (c.q1 ? usdK(c.q1) + " – " + usdK(c.q3) : "—"),
         "Cierre esperado: " + usd(e.precioCierreEst),
-        "Tiempo esperado: " + (h.domMedianaDias != null ? "~" + h.domMedianaDias + " días" : "—"),
+        "Tiempo esperado: ~" + diasTexto(h.domMedianaDias),
         "Confianza: " + (e.confianza || "—")
       ];
-      doc.text(detalles.join("   ·   "), 100, 52, { align: "left" });
+      doc.text(detalles.slice(0, 2).join("   ·   "), 100, 46, { align: "left" });
+      doc.text(detalles.slice(2).join("   ·   "), 100, 54, { align: "left" });
       doc.setTextColor(0);
 
       var y = 70;
@@ -720,7 +738,7 @@
       doc.addPage();
       y = tituloSeccion(doc, "Lo que salió del mercado (" + (h.ventanaMeses || 24) + " meses)", 20);
       y = barrasDom(doc, h.items, h.domMedianaDias, y + 2);
-      y = notaLectura(doc, "Cada barra es un inmueble comparable retirado: días desde su publicación hasta su retiro (venta o alquiler presumido).", y);
+      y = notaLectura(doc, "Cada barra es un inmueble comparable retirado: tiempo desde su publicación hasta su retiro (venta o alquiler presumido).", y);
       if (h.items && h.items.length) {
         y = espacio(doc, y, 50);
         y = tabla(doc, ["Inmueble", "Tipo", "Precio", "m²", "Dorm", "Días hasta retiro"],
@@ -775,7 +793,7 @@
       y = tituloSeccion(doc, "Metodología y límites", y + 4);
       y = parrafo(doc, t.metodologia, y);
       var cortes = "Datos al " + fecha + " · comparables n=" + (c.n || 0) + " · retirados n=" + (h.n || 0)
-        + " · lotes de tierra n=" + ((ti.activosN || 0) + (ti.inactivosN || 0)) + ". Vigencia sugerida del informe: 30 días.";
+        + " · lotes de tierra n=" + ((ti.activosN || 0) + (ti.inactivosN || 0)) + ". Vigencia sugerida del informe: " + diasTexto(30) + ".";
       y = notaLectura(doc, cortes, y);
       if (data.limitaciones && data.limitaciones.length) {
         doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(90);

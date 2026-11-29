@@ -656,7 +656,7 @@ permalink: /manual/
         1,5 km a la redonda del inmueble; si ahí hay menos de 4 comparables se completan con inmuebles
         de zonas de la ciudad con el mismo nivel socioeconómico y valor de tierra.</p></div>
         <div class="card"><h4>Qué trae el informe</h4><p>Competencia activa en la zona, inmuebles retirados
-        en los últimos 24 meses con los días que tardaron, datos de la zona (ruido, verde, micros, nivel
+        en los últimos 24 meses con el tiempo que tardaron (en meses y días), datos de la zona (ruido, verde, micros, nivel
         socioeconómico, valor de la tierra), zonas comparables de la ciudad, un valor estimado con
         escenarios de precio (venta rápida, objetivo, posicionamiento alto, cierre estimado) y el
         alquiler ideal si lo pusieras a rentar. Cuando el estudio tuvo que traer comparables de otras
