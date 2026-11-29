@@ -188,6 +188,11 @@ permalink: /manual/
 
   .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; margin-top:18px;}
 
+  .shots{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; margin:16px 0 6px;}
+  .shots figure{margin:0; background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  .shots figure img{display:block; width:100%; height:auto;}
+  .shots figcaption{padding:8px 12px; font-size:.78rem; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace;}
+
   .steps{counter-reset:step; list-style:none; padding:0; margin:20px 0;}
   .steps > li{
     counter-increment:step; position:relative; padding:2px 0 20px 42px; margin:0;
@@ -658,6 +663,12 @@ permalink: /manual/
         en portada, minimapa con la competencia, fotos de los avisos comparables, gráficos de los
         métodos de valoración y una lista de verificación para la visita. Tu nombre y agencia van al pie
         de cada página.</p></div>
+      </div>
+      <div class="shots">
+        <figure><img src="/assets/images/manual/acm-formulario.jpg" alt="Grupo Análisis de mercado (ACM) del buscador con la casilla y los datos del sujeto" loading="lazy"><figcaption>El grupo ACM del buscador: la casilla y los datos del sujeto</figcaption></figure>
+        <figure><img src="/assets/images/manual/acm-mapa-resultados.jpg" alt="Mapa de resultados con el círculo de la zona y los comparables marcados" loading="lazy"><figcaption>La zona y sus comparables en el mapa</figcaption></figure>
+        <figure><img src="/assets/images/manual/acm-resumen.jpg" alt="Resumen del ACM debajo del formulario con el estimado, los escenarios y el botón Imprimir ACM" loading="lazy"><figcaption>El resumen aparece debajo del formulario al terminar el estudio</figcaption></figure>
+        <figure><img src="/assets/images/manual/acm-pdf-portada.jpg" alt="Portada del informe PDF del ACM con el precio de lista recomendado" loading="lazy"><figcaption>Portada del informe PDF</figcaption></figure>
       </div>
       <div class="note">El ACM automático es función de asesor: requiere cuenta con tiempo activo. Los
       precios publicados no son precios de cierre y un retiro no siempre fue una venta; el informe lo
