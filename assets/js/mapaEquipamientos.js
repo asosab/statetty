@@ -71,6 +71,7 @@
   var figApi = CC.fig;
   var FUENTE_EQUIP = CC.definir('equipamientos', {
     celdaDeg: 0.01,
+    ttlMs: 24 * 3600e3,          // celdas hidratadas de >24 h se repiden (altas del catastro)
     dimsItem: function (e) { return e.categoria || 'otros'; },
     idItem: function (e) { return e.id || (e.lng + ',' + e.lat + '|' + (e.categoria || '')); },
     centroItem: function (e) { return (e.lng != null && e.lat != null) ? [e.lng, e.lat] : null; }
@@ -293,9 +294,11 @@
     if (catsCargadas || !listaBox) return;
     catsCargadas = true;
     var base = [{ categoria: 'aparcamiento', n: 0 }];
-    CC.unaVez('equip-categorias', function () {
+    // ttl 6 h: unaVez persistía la lista para siempre en sessionStorage y
+    // las categorías nuevas (import Guía Urbana) no aparecían en pestañas viejas.
+    CC.consulta('equip-categorias', 'solo', function () {
       return fetch(baseApi() + API_CATS).then(function (r) { return r.ok ? r.json() : null; });
-    }).then(function (d) {
+    }, { ttlMs: 6 * 3600e3 }).then(function (d) {
       var cats = (d && d.categorias) || [];
       var slugs = {};
       cats.forEach(function (c) { slugs[c.categoria] = true; });
