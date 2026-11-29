@@ -391,11 +391,15 @@
     ].filter(function (f) { return f[1] != null; });
     if (!filas.length) return y;
     var max = Math.max.apply(null, filas.map(function (f) { return f[1]; }));
+    // Escala con reserva para la etiqueta: 196 (margen der) - 70 (inicio) -
+    // ~18 mm de precio -> la barra más larga no empuja el precio al borde
+    // (antes w=130: «Posicionamiento alto» cortaba el «$189K» fuera de página).
+    var anchoMax = 108;
     filas.forEach(function (f) {
       doc.setFont("helvetica", "normal"); doc.setFontSize(9);
       doc.text(f[0], 14, y + 4);
       doc.setFillColor.apply(doc, f[2]);
-      var w = 130 * f[1] / max;
+      var w = anchoMax * f[1] / max;
       doc.roundedRect(70, y, w, 5.5, 1, 1, "F");
       doc.setFont("helvetica", "bold");
       doc.text(usdK(f[1]), 72 + w, y + 4);
