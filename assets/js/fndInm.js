@@ -479,7 +479,7 @@
   // ACM automático: POST /statetty/acm en paralelo a la búsqueda normal.
   // El informe queda en window.__acmData y se imprime con acmPdf.js.
   // ------------------------------------------------------------------
-  var ACM_PDF_SCRIPT = 'https://statetty.com/assets/js/acmPdf.js?v=2';
+  var ACM_PDF_SCRIPT = 'https://statetty.com/assets/js/acmPdf.js?v=3';
 
   function acmPanel() { return document.getElementById('fndInm-acm-panel'); }
 

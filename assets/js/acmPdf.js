@@ -19,13 +19,20 @@
   var LEAFLET_JS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
   var IMG_PROXY = "https://ekvilibrolab.netlify.app/.netlify/functions/proxy-image?url=";
 
+  // Etapa en curso para diagnóstico: queda en el catch con el error exacto.
+  var _etapa = "inicio";
+  function etapa(n) { _etapa = n; console.log("[Statetty] [info] acmPdf.etapa:", n); }
+
   function loadScript(url) {
     return new Promise(function (resolve, reject) {
       if (document.querySelector('script[src="' + url + '"]')) { resolve(); return; }
       var s = document.createElement("script");
       s.src = url;
       s.onload = resolve;
-      s.onerror = function () { reject(new Error("Error al cargar " + url)); };
+      s.onerror = function () {
+        console.log("[Statetty] [error] acmPdf.loadScript falló:", url);
+        reject(new Error("Error al cargar " + url));
+      };
       document.head.appendChild(s);
     });
   }
@@ -94,7 +101,10 @@
       try {
         var b64 = await urlToBase64(it.fotos[0]);
         out[it._id || k] = await cropToSquare(b64);
-      } catch (_) { out[it._id || k] = null; }
+      } catch (e) {
+        out[it._id || k] = null;
+        console.log("[Statetty] [warn] acmPdf.fotosDe falló para", it.fotos[0], e && e.message);
+      }
     }
     return out;
   }
@@ -412,17 +422,24 @@
     if (!data || !data.ok) { alert("No hay datos de ACM para imprimir."); return; }
     try {
       if (typeof showLoader === "function") showLoader();
+      etapa("cargar jsPDF");
       await loadScript(JSPDF_URL);
+      etapa("cargar autotable");
       await loadScript(AUTOTABLE_URL);
+      etapa("cargar html2canvas");
       await loadScript(H2C_URL);
-      await loadLeaflet().catch(function () { /* sin mapa */ });
-      var jsPDF = window.jspdf.jsPDF;
+      etapa("cargar leaflet");
+      await loadLeaflet().catch(function (e) { console.log("[Statetty] [warn] acmPdf leaflet no cargó:", e && e.message); });
+      var jsPDF = window.jspdf && window.jspdf.jsPDF;
+      if (!jsPDF) throw new Error("window.jspdf.jsPDF indefinido tras cargar el script");
+      etapa("crear documento");
       var doc = new jsPDF("p", "mm", "a4");
       var s = data.sujeto || {}, z = data.zona || {}, e = data.estimacion || {},
         c = data.competencia || {}, h = data.historial || {}, ing = data.ingreso || {},
         t = data.textos || {}, ti = data.tierra || {}, zc = data.zonasComparables || [];
 
       var fecha = (data.meta && data.meta.fecha ? data.meta.fecha.slice(0, 10) : "");
+      etapa("pagina 1: veredicto + ficha sujeto");
 
       // ===== Página 1: veredicto (M1) =====
       doc.setFont("helvetica", "bold"); doc.setFontSize(19);
@@ -460,9 +477,11 @@
       y = parrafo(doc, t.resumen, y);
 
       // Minimapa (M5)
+      etapa("minimapa (M5)");
       var mapaData = null;
       if (window.L && (c.items && c.items.length || h.items && h.items.length)) {
         mapaData = await generarMapaAcm(s, (c.items || []).slice(0, 8), (h.items || []).slice(0, 10));
+        console.log("[Statetty] [info] acmPdf minimapa:", mapaData ? "ok" : "sin imagen");
       }
       if (mapaData) {
         y = espacio(doc, y, 96);
@@ -471,6 +490,7 @@
       }
 
       // ===== Página 2: mercado del segmento (M6) + barrio (M8) =====
+      etapa("pagina 2: mercado + barrio");
       doc.addPage(); y = tituloSeccion(doc, "El mercado de su segmento", 20);
 
       // Meses de inventario (M6): activos / absorción presumida, con rango
@@ -516,6 +536,7 @@
       y = parrafo(doc, t.zona, y);
 
       // ===== Página 3: valor (M2/M4) + estrategia =====
+      etapa("pagina 3: metodos + escenarios");
       doc.addPage(); y = tituloSeccion(doc, "Cuánto vale: los métodos", 20);
 
       // Cancha de fútbol (M2) con los métodos disponibles
@@ -570,6 +591,7 @@
       }
 
       // ===== Página 4: competencia =====
+      etapa("pagina 4: competencia + fotos");
       doc.addPage(); y = tituloSeccion(doc, "Competencia activa (los rivales)", 20);
       if (c.items && c.items.length) {
         y = tabla(doc, ["Inmueble", "Tipo", "Precio", "m²", "Dorm", "Ofertado"],
@@ -584,6 +606,7 @@
       y = parrafo(doc, t.competencia, y);
 
       // ===== Página 5: historial =====
+      etapa("pagina 5: historial + DOM");
       doc.addPage();
       y = tituloSeccion(doc, "Lo que salió del mercado (" + (h.ventanaMeses || 24) + " meses)", 20);
       y = barrasDom(doc, h.items, h.domMedianaDias, y + 2);
@@ -602,6 +625,7 @@
       y = parrafo(doc, t.notaDesactivacion, y);
 
       // ===== Página 6: opciones + zonas + plan =====
+      etapa("pagina 6: ingreso + checklist + metodologia");
       doc.addPage(); y = tituloSeccion(doc, "Vender, alquilar o poner a trabajar", 20);
       var filasIng = [];
       if (ing.alquilerIdeal) filasIng.push(["Alquiler ideal", usd(ing.alquilerIdeal) + "/mes" + (ing.alquilerRango ? " (rango " + usd(ing.alquilerRango[0]) + "–" + usd(ing.alquilerRango[1]) + ")" : "")]);
@@ -657,10 +681,27 @@
       for (var p = 1; p <= total; p++) { doc.setPage(p); pieDePagina(doc, data, p); }
 
       var nombre = "ACM_" + (s.tipo || "inmueble") + "_" + fecha + ".pdf";
+      etapa("guardar pdf");
       doc.save(nombre.replace(/[^\w.-]+/g, "_"));
     } catch (err) {
-      console.log("[Statetty] [error] STT_ACM_PDF.imprimir:", err);
-      alert("No se pudo generar el PDF del ACM.");
+      var resumen = {};
+      try {
+        var d = data || {};
+        resumen = {
+          ok: d.ok, etapa: _etapa,
+          sujetoKeys: Object.keys(d.sujeto || {}),
+          compItems: (d.competencia && d.competencia.items || []).length,
+          histItems: (d.historial && d.historial.items || []).length,
+          textosKeys: Object.keys(d.textos || {}),
+          tieneL: !!window.L, tieneJsPDF: !!(window.jspdf && window.jspdf.jsPDF),
+          tieneAutotable: !!(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API && window.jspdf.jsPDF.API.autoTable),
+          tieneH2C: typeof html2canvas !== "undefined"
+        };
+      } catch (_) { /* resumen falló, va igual */ }
+      console.log("[Statetty] [error] STT_ACM_PDF.imprimir etapa=" + _etapa + ":", err);
+      if (err && err.stack) console.log("[Statetty] [error] stack:", err.stack);
+      console.log("[Statetty] [error] resumen datos:", resumen);
+      alert("No se pudo generar el PDF del ACM.\nEtapa: " + _etapa + "\n" + (err && err.message ? err.message : err));
     } finally {
       if (typeof hideLoader === "function") hideLoader();
     }
