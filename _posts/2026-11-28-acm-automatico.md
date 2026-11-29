@@ -26,12 +26,12 @@ Encima de eso, el informe compara la zona con otras de la ciudad que tienen movi
 
 ## Un PDF distinto, listo para entregar
 
-Cuando el estudio llega, abajo del formulario aparece el botón **🖨️ Imprimir ACM**. Genera un documento vertical de varias páginas, distinto del brochure de inmuebles: ficha del inmueble evaluado, indicadores de la zona, tabla de la competencia, historial de retiros, escenarios de precio y la metodología usada. Tu nombre y tu agencia van al pie de cada página.
+Cuando el estudio llega, abajo del formulario aparece el botón **🖨️ Imprimir ACM**. Genera un documento vertical de varias páginas, distinto del brochure de inmuebles: veredicto con el precio pensado parado contra la competencia, comparación de los métodos de valuación, minimapa con el inmueble y sus comparables marcados, fotos de la competencia, meses de inventario de la zona, fortalezas y objeciones del barrio, lo que le queda neto al vendedor, checklist de visita y la metodología usada. Tu nombre y tu agencia van al pie de cada página.
 
 Dos cosas que el informe dice con honestidad, porque conviene que tu cliente las sepa: los precios publicados no son precios de cierre, así que el estimado ya descuenta un margen de negociación; y un inmueble retirado no siempre fue una venta — pudo ser un cambio de estrategia o una captación perdida.
 
 ## Qué pasó con la calculadora de antes
 
-No se fue. La sección «ACM» del panel de herramientas ahora vive dentro del buscador, abajo de todo, con el nombre **Ajuste manual**: sigue sirviendo para afinar el estimado con los USD/m² de tus propios inmuebles seleccionados en el mapa. La diferencia es que el análisis automático ya le precarga los promedios que encontró en la zona, así que el ajuste arranca desde números reales y no desde cero.
+Se fue de verdad. La vieja sección «ACM» del panel de herramientas ya no existe: el análisis automático entrega por sí solo los precios diversos — venta rápida, objetivo, posicionamiento alto y cierre estimado — sin que tengas que ajustar nada a mano. Lo único que puedes agregar, si lo conoces, son los datos del inmueble real que la búsqueda no cubre: dormitorios, baños y subtipo (departamento, oficina o local). El tipo de inmueble ya no se repite: lo eliges una sola vez en «Características» y sirve para buscar comparables y para describir el sujeto a la vez.
 
 El ACM automático es función de asesor: necesitás sesión iniciada y tiempo activo en tu cuenta. Si tu búsqueda describe poco el inmueble, el estudio lo declara — cada supuesto que hace queda anotado en los avisos del informe, nada se inventa a escondidas.
