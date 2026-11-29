@@ -612,6 +612,11 @@ permalink: /manual/
         por su decil de ingreso estimado: rojo bajo, verde alto, gris sin ficha censal. Al pasar el
         cursor ves el ingreso estimado, % de educación superior, salud privada e internet, más el
         precio de venta $us/m² de la oferta de la zona. Pídela con el mapa acercado a un barrio.</p></div>
+        <div class="card"><h4>División administrativa</h4><p>Contornos oficiales de la Guía Urbana
+        municipal: los 13 distritos urbanos/rurales más el Distrito Industrial, el perímetro del
+        área urbana con sus ampliaciones, el límite jurisdiccional del municipio y los límites
+        conciliados con Cotoca y La Guardia. Al pasar el cursor sobre un trazo ves su nombre y la
+        norma que lo aprobó.</p></div>
       </div>
       <p>El segundo icono, 🏙️, abre <strong>Equipamientos</strong>: marca las categorías que quieras ver
       —salud, educación, seguridad, cultura, deporte, esparcimiento, abastecimiento, transporte,
@@ -919,7 +924,7 @@ permalink: /manual/
         <tr><td>Buscar inmuebles</td><td class="yes">Sí</td><td class="yes">Sí</td></tr>
         <tr><td>Dibujar la zona de búsqueda</td><td class="yes">Sí</td><td class="no">Radio y coordenadas</td></tr>
         <tr><td>Mapa, selección y PDF</td><td class="yes">Sí</td><td class="no">Solo enlace al mapa</td></tr>
-        <tr><td>Capas: ruido, micros, clima, nivel socioeconómico, equipamientos</td><td class="yes">Sí</td><td class="no">No</td></tr>
+        <tr><td>Capas: ruido, micros, división administrativa, clima, nivel socioeconómico, equipamientos</td><td class="yes">Sí</td><td class="no">No</td></tr>
         <tr><td>Estimar valor (ACM)</td><td class="yes">Sí</td><td class="no">No</td></tr>
         <tr><td>Publicar inmuebles propios</td><td class="yes">Sí</td><td class="no">No</td></tr>
         <tr><td>Alertas de WhatsApp por búsqueda</td><td class="no">No</td><td class="yes">Sí</td></tr>
@@ -946,7 +951,7 @@ permalink: /manual/
     {title:"Buscar inmuebles según mis filtros", id:"buscar-inmuebles", kw:"comprar filtros buscar propiedades búsqueda copiar pegar compartir url"},
     {title:"Buscar dibujando la zona en el mapa", id:"dibujar-zona", kw:"polígono circunferencia círculo dibujar área zona lápiz pin radio deshacer"},
     {title:"Ver y comparar resultados en el mapa", id:"ver-resultados", kw:"mapa resultados comparar seleccionar desactivar inmueble"},
-    {title:"Explorar capas y equipamientos de la zona", id:"capas-equipamientos", kw:"capas ruido micros rutas clima lluvia temperatura satélite relieve aparcamientos escuelas equipamientos salud farmacias hospitales colegios mercados guía urbana nivel socioeconómico censo ingreso manzano"},
+    {title:"Explorar capas y equipamientos de la zona", id:"capas-equipamientos", kw:"capas ruido micros rutas clima lluvia temperatura satélite relieve aparcamientos escuelas equipamientos salud farmacias hospitales colegios mercados guía urbana nivel socioeconómico censo ingreso manzano división administrativa distritos área urbana límite municipal cotoca guardia"},
     {title:"Estimar el valor de un inmueble (ACM)", id:"estimar-valor", kw:"tasación avalúo precio valor mercado acm"},
     {title:"Generar un PDF para compartir", id:"generar-pdf", kw:"brochure pdf compartir exportar tsv descargar"},
     {title:"Publicar mis propios inmuebles", id:"publicar-inmuebles", kw:"vender publicar captación registrar inmueble subir fotos"},

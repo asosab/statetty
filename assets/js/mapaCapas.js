@@ -27,6 +27,7 @@
   var API_VERDE_CELDAS = 'statetty/verde/celdas';
   var API_NSE_MANZANAS = 'statetty/nse/manzanas';
   var API_RUTAS_CAPAS = 'statetty/rutasMicros/capas';
+  var API_DIVISIONES = 'statetty/divisiones';
   var API_LEYENDA = 'statetty/ruido/leyenda';
 
   var mapa = null;
@@ -34,6 +35,7 @@
   var selTipo = null, chkRuido = null, chkRutas = null,
       chkVerdeSat = null, chkVerdeCalle = null, chkNse = null;
   var chkTemp = null, chkAmp = null, chkLluvia = null;
+  var chkDivDist = null, chkDivArea = null, chkDivLim = null, chkDivConc = null;
   var estRuido = null, leyendaBox = null;
   var panelCapas = null, panelHome = null;
 
@@ -121,6 +123,14 @@
   var capaNse = null;
   var nseActivo = false;
   var peticionNse = 0;
+
+  // ── capas de división administrativa (Guía Urbana GAM SCZ) ──────────────
+  // Un solo fetch de /divisiones (estático, ~23 geometrías) repartido en 4
+  // sub-capas con checkbox propio: distritos, área urbana, límite municipal
+  // y límites conciliados. No dependen del viewport → sin moveend.
+  var capaDiv = null;            // L.layerGroup contenedor
+  var subCapasDiv = {};          // capa → L.geoJSON
+  var divisionesData = null;     // Features cacheados tras el primer fetch
 
   // ── helpers de sesión / red ────────────────────────────────────────────────
   function sesionActiva() {
@@ -714,6 +724,73 @@
     avisarRuido('', false);
   }
 
+  // ── división administrativa ──────────────────────────────────────────────
+  function cargarDivisiones() {
+    if (divisionesData) return Promise.resolve(divisionesData);
+    return CC.consulta('divisiones', 'todas', function () {
+      return fetch(baseApi() + API_DIVISIONES).then(function (r) {
+        return r.ok ? r.json() : null;
+      });
+    }, { ttlMs: 24 * 3600e3 }).then(function (d) {
+      divisionesData = (d && d.divisiones) || [];
+      return divisionesData;
+    });
+  }
+
+  function estiloDivision(f) {
+    var p = (f && f.properties) || {};
+    if (p.capa === 'distritos')
+      return { color: '#8e44ad', weight: 2, opacity: 0.9, dashArray: '5 4',
+               fillColor: '#8e44ad', fillOpacity: 0.05 };
+    if (p.capa === 'limite')
+      return { color: '#b3261e', weight: 3, opacity: 0.95, fillOpacity: 0 };
+    if (p.capa === 'limites_conciliados')
+      return { color: '#e67e22', weight: 2.5, opacity: 0.9, dashArray: '8 6' };
+    // area_urbana: ampliaciones (p1..p3, dm14/dm15) con trazo discontinuo
+    var amp = p.key !== 'area_urbana';
+    return { color: '#074f66', weight: 2, opacity: 0.9, dashArray: amp ? '6 4' : null,
+             fillColor: '#074f66', fillOpacity: amp ? 0.05 : 0.08 };
+  }
+
+  function tooltipDivision(f, layer) {
+    var p = (f && f.properties) || {};
+    layer.bindTooltip('<b>' + (p.nombre || '') + '</b>' +
+      (p.aprobacion ? ' · ' + p.aprobacion : '') +
+      (p.observacion ? '<br>' + p.observacion : ''), { sticky: true });
+  }
+
+  function encenderDivision(capa) {
+    if (!mapa) { avisarRuido('El mapa aún no está listo.', true); return; }
+    if (!capaDiv) capaDiv = L.layerGroup().addTo(mapa);
+    if (subCapasDiv[capa]) return;
+    avisarRuido('Cargando división administrativa…');
+    cargarDivisiones().then(function (feats) {
+      var sub = feats.filter(function (f) {
+        return f.properties && f.properties.capa === capa;
+      });
+      if (!sub.length) { avisarRuido('Sin datos de esa capa.', true); return; }
+      var capaActiva = L.geoJSON(sub, {
+        style: estiloDivision,
+        onEachFeature: tooltipDivision
+      });
+      subCapasDiv[capa] = capaActiva;
+      capaDiv.addLayer(capaActiva);
+      avisarRuido('', false);
+    }).catch(function () {
+      avisarRuido('Falló la consulta de división administrativa.', true);
+    });
+  }
+
+  function apagarDivision(capa) {
+    var sub = subCapasDiv[capa];
+    if (capaDiv && sub) capaDiv.removeLayer(sub);
+    delete subCapasDiv[capa];
+    if (capaDiv && mapa && !capaDiv.getLayers().length) {
+      mapa.removeLayer(capaDiv); capaDiv = null;
+    }
+    avisarRuido('', false);
+  }
+
   function encenderRuido() {
     if (!mapa) { avisarRuido('El mapa aún no está listo.', true); return; }
     // El ruido es público (regla del dueño): sin sesión también se muestra.
@@ -986,6 +1063,15 @@
         '</select></label>' +
         '<label><input type="checkbox" id="stt-capa-ruido"> Ruido</label>' +
         '<label><input type="checkbox" id="stt-capa-rutas"> Rutas de micros</label>' +
+        '<div class="stt-capas-sub">División administrativa</div>' +
+        '<label title="Polígonos de los 13 distritos urbanos/rurales + el Distrito Industrial (Guía Urbana GAM SCZ).">' +
+          '<input type="checkbox" id="stt-capa-distritos"> Distritos</label>' +
+        '<label title="Perímetro del área urbana y sus ampliaciones aprobadas (polígonos 1–3), más los cascos urbanos de Paurito y Montero Hoyos.">' +
+          '<input type="checkbox" id="stt-capa-areaurb"> Área urbana</label>' +
+        '<label title="Límite jurisdiccional del municipio de Santa Cruz de la Sierra (Ley 54/2015).">' +
+          '<input type="checkbox" id="stt-capa-limite"> Límite municipal</label>' +
+        '<label title="Líneas de límite conciliado con Cotoca (2019) y La Guardia (convenio intermunicipal).">' +
+          '<input type="checkbox" id="stt-capa-limites"> Límites conciliados</label>' +
         '<div class="stt-capas-sub">Clima</div>' +
         '<label title="Temperatura actual en cada zona (°C), de Open-Meteo. Áreas cálidas en rojo, frescas en azul.">' +
           '<input type="checkbox" id="stt-capa-temp"> Temperatura actual</label>' +
@@ -1024,6 +1110,22 @@
       chkLluvia = div.querySelector('#stt-capa-lluvia');
       chkRutas.addEventListener('change', function () {
         if (chkRutas.checked) encenderRed(); else apagarRed();
+      });
+      chkDivDist = div.querySelector('#stt-capa-distritos');
+      chkDivArea = div.querySelector('#stt-capa-areaurb');
+      chkDivLim = div.querySelector('#stt-capa-limite');
+      chkDivConc = div.querySelector('#stt-capa-limites');
+      chkDivDist.addEventListener('change', function () {
+        if (chkDivDist.checked) encenderDivision('distritos'); else apagarDivision('distritos');
+      });
+      chkDivArea.addEventListener('change', function () {
+        if (chkDivArea.checked) encenderDivision('area_urbana'); else apagarDivision('area_urbana');
+      });
+      chkDivLim.addEventListener('change', function () {
+        if (chkDivLim.checked) encenderDivision('limite'); else apagarDivision('limite');
+      });
+      chkDivConc.addEventListener('change', function () {
+        if (chkDivConc.checked) encenderDivision('limites_conciliados'); else apagarDivision('limites_conciliados');
       });
       chkTemp.addEventListener('change', function () {
         if (chkTemp.checked) activarClima('temp'); else desactivarClima();
