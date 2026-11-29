@@ -230,7 +230,7 @@ Herramienta interactiva dentro del mapa que permite:
 - Incluye selector de columnas dinámico con persistencia
 - Genera mapa estático con Leaflet y lo captura con html2canvas
 - Cachea fotos en localStorage con límite de 50 entradas
-- Proxy de imágenes vía `ekvilibrolab.netlify.app` para evitar CORS
+- Cache de imágenes remotas vía `api.statetty.com/api/imagenes/imagen/remota` (disco del API) para evitar CORS
 - Soporta ACM: inserta inmueble estimado en el brochure
 
 ---

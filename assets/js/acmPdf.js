@@ -17,7 +17,10 @@
   var H2C_URL = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
   var LEAFLET_CSS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
   var LEAFLET_JS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
-  var IMG_PROXY = "https://ekvilibrolab.netlify.app/.netlify/functions/proxy-image?url=";
+  // Cache de imágenes del propio API (reemplaza al proxy Netlify, que cobraba
+  // y cerró): el servidor descarga la remota una vez y la sirve como local.
+  var IMG_PROXY = ((window.STATETTY_CONFIG && STATETTY_CONFIG.WS_API_BASE) || "https://api.statetty.com/api/")
+    + "imagenes/imagen/remota?url=";
 
   // Etapa en curso para diagnóstico: queda en el catch con el error exacto.
   var _etapa = "inicio";

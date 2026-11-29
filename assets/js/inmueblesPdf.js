@@ -2,9 +2,12 @@
 // inmueblesPdf.js - Generador de brochure PDF con selección de columnas
 // ---------------------------------------------
 
+// Cache de imágenes del propio API (reemplaza al proxy Netlify, que cobraba
+// y cerró): el servidor descarga la remota una vez y la sirve como local.
 function proxify(url) {
   if (!url) return url;
-  return `https://ekvilibrolab.netlify.app/.netlify/functions/proxy-image?url=${encodeURIComponent(url)}`;
+  var base = (window.STATETTY_CONFIG && STATETTY_CONFIG.WS_API_BASE) || 'https://api.statetty.com/api/';
+  return base + 'imagenes/imagen/remota?url=' + encodeURIComponent(url);
 }
 
 
