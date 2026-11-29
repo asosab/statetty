@@ -28,7 +28,7 @@ Cada supuesto que el sistema hace queda anotado. Si la operación (venta o alqui
 
 El corazón del ACM son dos conjuntos de inmuebles, ambos de la misma zona, mismo tipo y misma operación:
 
-**Competencia activa.** Los avisos publicados hoy que cumplen tus filtros. Si el punto tiene pocas ofertas, el radio crece solo: 1 km, luego 2, luego 5. De ahí salen la mediana de la oferta, los cuartiles y el USD/m² de referencia.
+**Competencia activa.** Los avisos publicados hoy que cumplen tus filtros, dentro de un máximo de 1,5 km alrededor de las coordenadas del inmueble. Si en ese radio quedan menos de 4 comparables, el ACM no agranda el círculo: busca zonas de la ciudad con el mismo nivel socioeconómico y el mismo valor de m² de terreno, y toma de ahí inmuebles del mismo tipo con tamaños dentro del ±10% del sujeto, empezando por las zonas más cercanas. De ahí salen la mediana de la oferta, los cuartiles y el USD/m² de referencia.
 
 **Retirados.** Los avisos que salieron del mercado en los últimos 24 meses. Con cada uno se calculan los días que estuvo publicado (fecha de desactivación menos fecha de publicación) y la mediana de esos días es el plazo realista de venta o alquiler de la zona. En el ejemplo del video: 77 retirados, mediana 940 días en monoambientes de Equipetrol — un mercado lento, y el informe lo dice.
 
@@ -62,10 +62,10 @@ La forma potencial captura algo que todo tasador sabe: el USD/m² de la tierra b
 
 El valor `V` se despliega en cuatro precios distintos, porque «cuánto vale» y «a cuánto publicar» son preguntas diferentes:
 
-- **Venta rápida** = 0,90 · V — un 10% por debajo para cerrar en menos tiempo que la mediana de la zona.
+- **Venta rápida** = 0,70 · V — un 30% por debajo para cerrar en menos tiempo que la mediana de la zona.
 - **Precio objetivo** = V — la mediana del mercado, con tiempo de oferta cercano al de la zona.
 - **Posicionamiento alto** = 1,08 · V — si el inmueble está por encima del promedio en estado o extras.
-- **Cierre realista estimado** = 0,85 · V — porque los precios publicados son de oferta, no de cierre. En Santa Cruz la negociación típica ronda el 15% por debajo del listado, y el informe lo descuenta de antemano.
+- **Cierre realista estimado** = V menos la rebaja típica oferta→cierre, que depende del tipo de inmueble: terrenos −15% (0,85 · V), casas −10% (0,90 · V) y departamentos, tiendas y oficinas −5% (0,95 · V). Los precios publicados son de oferta, no de cierre: la tierra negocia más que la construcción, y el informe lo descuenta de antemano.
 
 Al lado va el **rango sano** `[Q1, Q3]` de la competencia: el intervalo donde está el 50% central de la oferta. Y el precio pensado se ubica en su percentil — en el ejemplo, USD 48.990 queda en el percentil 21 de una oferta cuya mediana es USD 61.000: barato contra la competencia, saldría rápido y probablemente dejaría plata en la mesa.
 
@@ -105,7 +105,7 @@ También compara la zona con otras de la ciudad de perfil parecido en movilidad 
 
 Conviene ser claros, porque un informe que oculta sus límites vale menos que uno que los declara:
 
-- Los precios son **de lista**, nunca de cierre. Por eso existe el descuento del 15%.
+- Los precios son **de lista**, nunca de cierre. Por eso existe el descuento por tipo de inmueble (5 al 15%).
 - Un aviso retirado **no siempre fue una venta**: pudo ser un cambio de estrategia o una captación perdida. Los días en mercado se leen como absorción presunta.
 - No hay historial de precios del mismo aviso, así que no existe todavía la curva precio-tiempo-probabilidad ni el análisis de supervivencia. Está en el plan, documentado, esperando los datos.
 - Cada supuesto — operación inferida, tipo deducido del filtro, extrapolación — aparece en los avisos del informe. Nada se estima a escondidas.

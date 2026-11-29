@@ -652,7 +652,9 @@ permalink: /manual/
         inmueble</strong> del filtro Características define el sujeto y acota los comparables; el precio
         pensado sale del rango de precios; dormitorios y baños del sujeto se declaran aparte en el grupo
         ACM si difieren del mínimo del filtro. Con un clic en el mapa fijas el puntero ACM y esas
-        coordenadas mandan sobre las del formulario.</p></div>
+        coordenadas mandan sobre las del formulario. Con la casilla ACM activa, la búsqueda se acota a
+        1,5 km a la redonda del inmueble; si ahí hay menos de 4 comparables se completan con inmuebles
+        de zonas de la ciudad con el mismo nivel socioeconómico y valor de tierra.</p></div>
         <div class="card"><h4>Qué trae el informe</h4><p>Competencia activa en la zona, inmuebles retirados
         en los últimos 24 meses con los días que tardaron, datos de la zona (ruido, verde, micros, nivel
         socioeconómico, valor de la tierra), zonas comparables de la ciudad, un valor estimado con

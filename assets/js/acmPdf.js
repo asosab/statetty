@@ -125,26 +125,35 @@
     return new Promise(function (resolve) {
       var coords = [];
       var mk = function (html, size, anchor) {
-        return L.divIcon({ className: "acm-pin", html: html, iconSize: [size, size], iconAnchor: [size / 2, anchor || size] });
+        return L.divIcon({ className: "acm-pin", html: html, iconSize: [size, size], iconAnchor: [size / 2, anchor != null ? anchor : size / 2] });
+      };
+      // Centrado por line-height + box-sizing:border-box: html2canvas no
+      // centra display:flex y el número quedaba caído/cortado en el círculo.
+      var circulo = function (size, border, bg, fg, txt, fontSize) {
+        return '<div style="background:' + bg + ';color:' + fg + ';border:' + border + 'px solid #fff;'
+          + (bg === '#ffd166' ? 'border-color:#0f2733;' : '')
+          + 'border-radius:50%;width:' + size + 'px;height:' + size + 'px;box-sizing:border-box;'
+          + 'line-height:' + (size - 2 * border) + 'px;text-align:center;font-size:' + fontSize + 'px;'
+          + 'font-weight:bold;box-shadow:0 1px 3px rgba(0,0,0,.4);">' + txt + '</div>';
       };
       var capas = [];
       if (sujeto.lat != null && sujeto.lng != null) {
         capas.push(L.marker([sujeto.lat, sujeto.lng], {
-          icon: mk('<div style="background:#ffd166;color:#0f2733;border:3px solid #0f2733;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:bold;box-shadow:0 1px 4px rgba(0,0,0,.4);">S</div>', 34)
+          icon: mk(circulo(34, 3, '#ffd166', '#0f2733', 'S', 16), 34)
         }));
         coords.push([sujeto.lat, sujeto.lng]);
       }
       (activos || []).forEach(function (it, i) {
         if (it.lat == null || it.lng == null) return;
         capas.push(L.marker([it.lat, it.lng], {
-          icon: mk('<div style="background:#17baef;color:#fff;border:2px solid #fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;box-shadow:0 1px 3px rgba(0,0,0,.4);">' + (i + 1) + '</div>', 24)
+          icon: mk(circulo(24, 2, '#17baef', '#fff', i + 1, 11), 24)
         }));
         coords.push([it.lat, it.lng]);
       });
       (inactivos || []).forEach(function (it) {
         if (it.lat == null || it.lng == null) return;
         capas.push(L.marker([it.lat, it.lng], {
-          icon: mk('<div style="background:#8a9aa5;color:#fff;border:2px solid #fff;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:9px;box-shadow:0 1px 3px rgba(0,0,0,.35);">·</div>', 16)
+          icon: mk(circulo(16, 2, '#8a9aa5', '#fff', '·', 9), 16)
         }));
         coords.push([it.lat, it.lng]);
       });
@@ -478,13 +487,16 @@
 
       var y = 70;
       // Sujeto
-      y = tabla(doc, ["Inmueble evaluado", ""], [
+      var filasSujeto = [
         ["Tipo / operación", (s.tipo || "inmueble") + " · " + (s.operacion || "—") + (s.operacionInferida ? " (inferida del precio)" : "")],
         ["Ubicación", (s.lat != null ? s.lat.toFixed(5) + ", " + s.lng.toFixed(5) : "—") + (z.nombre ? " — " + z.nombre : "")],
         ["m² construcción / terreno", (s.m2c != null ? num(s.m2c) : "—") + " / " + (s.m2t != null ? num(s.m2t) : "—")],
-        ["Dormitorios / baños", (s.dormitorios != null ? s.dormitorios : "—") + " / " + (s.banos != null ? s.banos : "—")],
-        ["Precio pensado", s.precioSupuesto != null ? usd(s.precioSupuesto) + (s.rango ? " (rango " + usd(s.rango[0]) + " – " + usd(s.rango[1]) + ")" : "") : "—"]
-      ], y);
+        ["Dormitorios / baños", (s.dormitorios != null ? s.dormitorios : "—") + " / " + (s.banos != null ? s.banos : "—")]
+      ];
+      if (s.precioSupuesto != null) {
+        filasSujeto.push(["Precio pensado", usd(s.precioSupuesto) + (s.rango ? " (rango " + usd(s.rango[0]) + " – " + usd(s.rango[1]) + ")" : "")]);
+      }
+      y = tabla(doc, ["Inmueble evaluado", ""], filasSujeto, y);
       y = parrafo(doc, t.resumen, y);
 
       // Minimapa (M5)
@@ -583,7 +595,7 @@
       }
       if (metodos.length) {
         y = futbolField(doc, metodos, e.valor, s.precioSupuesto, y);
-        y = notaLectura(doc, "Cada banda es un método independiente; donde convergen, ahí está el valor. La línea naranja es el precio pensado.", y);
+        y = notaLectura(doc, "Cada banda es un método independiente; donde convergen, ahí está el valor." + (s.precioSupuesto != null ? " La línea naranja es el precio pensado." : ""), y);
       }
 
       // Expectativa vs mercado (M4)
