@@ -139,35 +139,40 @@
       var mk = function (html, size, anchor) {
         return L.divIcon({ className: "acm-pin", html: html, iconSize: [size, size], iconAnchor: [size / 2, anchor != null ? anchor : size / 2] });
       };
-      // Centrado por line-height + box-sizing:border-box: html2canvas no
-      // centra display:flex y el número quedaba caído/cortado en el círculo.
-      var circulo = function (size, border, bg, fg, txt, fontSize) {
-        return '<div style="background:' + bg + ';color:' + fg + ';border:' + border + 'px solid #fff;'
+      // Los círculos se renderizan SIN texto: html2canvas coloca mal el
+      // texto con line-height/flex (la letra cae al borde inferior del
+      // círculo). Las etiquetas se dibujan después directo en el canvas
+      // capturado, centradas con textBaseline:'middle' (ver terminar()).
+      var etiquetas = [];
+      var circulo = function (size, border, bg) {
+        return '<div style="background:' + bg + ';border:' + border + 'px solid #fff;'
           + (bg === '#ffd166' ? 'border-color:#0f2733;' : '')
           + 'border-radius:50%;width:' + size + 'px;height:' + size + 'px;box-sizing:border-box;'
-          + 'line-height:' + (size - 2 * border) + 'px;text-align:center;font-size:' + fontSize + 'px;'
-          + 'font-weight:bold;box-shadow:0 1px 3px rgba(0,0,0,.4);">' + txt + '</div>';
+          + 'box-shadow:0 1px 3px rgba(0,0,0,.4);"></div>';
       };
       var capas = [];
       if (sujeto.lat != null && sujeto.lng != null) {
         capas.push(L.marker([sujeto.lat, sujeto.lng], {
-          icon: mk(circulo(34, 3, '#ffd166', '#0f2733', 'S', 16), 34)
+          icon: mk(circulo(34, 3, '#ffd166'), 34)
         }));
         coords.push([sujeto.lat, sujeto.lng]);
+        etiquetas.push({ lat: sujeto.lat, lng: sujeto.lng, txt: 'S', fontSize: 16, fg: '#0f2733' });
       }
       (activos || []).forEach(function (it, i) {
         if (it.lat == null || it.lng == null) return;
         capas.push(L.marker([it.lat, it.lng], {
-          icon: mk(circulo(24, 2, colorAct, '#fff', i + 1, 11), 24)
+          icon: mk(circulo(24, 2, colorAct), 24)
         }));
         coords.push([it.lat, it.lng]);
+        etiquetas.push({ lat: it.lat, lng: it.lng, txt: String(i + 1), fontSize: 11, fg: '#fff' });
       });
       (inactivos || []).forEach(function (it) {
         if (it.lat == null || it.lng == null) return;
         capas.push(L.marker([it.lat, it.lng], {
-          icon: mk(circulo(16, 2, '#8a9aa5', '#fff', '·', 9), 16)
+          icon: mk(circulo(16, 2, '#8a9aa5'), 16)
         }));
         coords.push([it.lat, it.lng]);
+        etiquetas.push({ lat: it.lat, lng: it.lng, txt: '·', fontSize: 12, fg: '#fff' });
       });
       if (!coords.length) return resolve(null);
 
@@ -192,8 +197,23 @@
         if (capturado) return;
         capturado = true;
         setTimeout(function () {
+          // Posición de cada etiqueta en píxeles del contenedor, antes de
+          // capturar (el iconAnchor es el centro del círculo → el punto del
+          // latlng coincide con el centro del marcador).
+          etiquetas.forEach(function (e) {
+            var p = map.latLngToContainerPoint([e.lat, e.lng]);
+            e.x = p.x; e.y = p.y;
+          });
           html2canvas(mapDiv, { useCORS: true, backgroundColor: "#fff", removeContainer: true })
             .then(function (canvas) {
+              var s = canvas.width / mapDiv.offsetWidth;
+              var c2d = canvas.getContext("2d");
+              c2d.textAlign = "center"; c2d.textBaseline = "middle";
+              etiquetas.forEach(function (e) {
+                c2d.font = "bold " + Math.round(e.fontSize * s) + "px sans-serif";
+                c2d.fillStyle = e.fg;
+                c2d.fillText(e.txt, e.x * s, e.y * s);
+              });
               document.body.removeChild(mapDiv);
               resolve(canvas.toDataURL("image/png"));
             })
@@ -644,11 +664,11 @@
 
       // Neto en mano (M11 simplificado, parámetros declarados)
       if (e.precioCierreEst) {
-        var comision = 0.03, transf = 0.03;   // parámetros declarados, el asesor los confirma
+        var comision = 0.04, transf = 0.03;   // parámetros declarados, el asesor los confirma
         var neto = Math.round(e.precioCierreEst * (1 - comision - transf));
         y = espacio(doc, y, 20);
         y = tabla(doc, ["Precio neto estimado en mano", ""], [
-          ["Cierre estimado - comisión 3 % - gastos de transferencia 3 %", usd(neto)],
+          ["Cierre estimado - comisión inmobiliaria 4 % - gastos de transferencia 3 %", usd(neto)],
           ["Nota", "Porcentajes de referencia editables; el asesor confirma tasas y costos reales."]
         ], y);
       }

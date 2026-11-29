@@ -456,17 +456,21 @@ async function generarMapaInmuebles(inmuebles, vertical = false) {
     }).addTo(map);
 
     const group = [];
+    // Círculos sin texto: html2canvas no centra flex/line-height y el número
+    // cae al borde inferior. Los números se dibujan en el canvas capturado
+    // (ver terminar()), centrados con textBaseline:'middle'.
+    const etiquetas = [];
     coords.forEach((s, i) => {
       const icon = L.divIcon({
         className: "custom-pin",
-        html: `<div style="background:#ff5722; color:white; border-radius:50%; width:26px; height:26px; 
-                display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:bold;">
-                 ${i + 1}
-               </div>`,
+        html: `<div style="background:#ff5722; border:2px solid #fff; border-radius:50%; width:26px; height:26px;
+                box-sizing:border-box; box-shadow:0 1px 3px rgba(0,0,0,.4);"></div>`,
         iconSize: [26, 26],
         iconAnchor: [13, 26]
       });
       group.push(L.marker([s.lat, s.lng], { icon }).addTo(map));
+      // iconAnchor [13,26] → el centro del círculo queda 13 px arriba del punto
+      etiquetas.push({ lat: s.lat, lng: s.lng, txt: String(i + 1), dy: -13 });
     });
 
     const bounds = L.featureGroup(group).getBounds();
@@ -493,8 +497,18 @@ async function generarMapaInmuebles(inmuebles, vertical = false) {
       if (capturado) return;
       capturado = true;
       setTimeout(() => {
+        etiquetas.forEach(e => {
+          const p = map.latLngToContainerPoint([e.lat, e.lng]);
+          e.x = p.x; e.y = p.y + e.dy;
+        });
         html2canvas(mapDiv, { useCORS: true, backgroundColor: "#fff", removeContainer: true })
           .then(canvas => {
+            const s = canvas.width / mapDiv.offsetWidth;
+            const c2d = canvas.getContext("2d");
+            c2d.textAlign = "center"; c2d.textBaseline = "middle";
+            c2d.font = "bold " + Math.round(14 * s) + "px sans-serif";
+            c2d.fillStyle = "#fff";
+            etiquetas.forEach(e => c2d.fillText(e.txt, e.x * s, e.y * s));
             const imgData = canvas.toDataURL("image/png");
             document.body.removeChild(mapDiv);
             resolve({ data: imgData, type: "image/png" });
