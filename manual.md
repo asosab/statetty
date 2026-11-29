@@ -659,7 +659,9 @@ permalink: /manual/
         en los últimos 24 meses con los días que tardaron, datos de la zona (ruido, verde, micros, nivel
         socioeconómico, valor de la tierra), zonas comparables de la ciudad, un valor estimado con
         escenarios de precio (venta rápida, objetivo, posicionamiento alto, cierre estimado) y el
-        alquiler ideal si lo pusieras a rentar.</p></div>
+        alquiler ideal si lo pusieras a rentar. Cuando el estudio tuvo que traer comparables de otras
+        zonas de la ciudad, esos inmuebles aparecen en un mapa aparte con zoom más amplio, para no
+        deformar la escala del mapa de tu zona.</p></div>
         <div class="card"><h4>🖨️ Imprimir ACM</h4><p>Cuando el estudio llega aparece el botón abajo del
         formulario. Genera un PDF vertical de varias páginas, distinto del brochure de inmuebles: veredicto
         en portada, minimapa con la competencia, fotos de los avisos comparables, gráficos de los

@@ -123,9 +123,12 @@
   // Minimapa (M5): sujeto (pin grande) + comparables activos (números)
   // + retirados (grises). Misma técnica que generarMapaInmuebles de
   // inmueblesPdf.js: Leaflet offscreen + espera de tiles + html2canvas.
+  // opts.colorAct cambia el color de los numerados (el mapa de zonas
+  // equivalentes los dibuja en naranja para distinguirlos).
   // ------------------------------------------------------------------
-  function generarMapaAcm(sujeto, activos, inactivos) {
+  function generarMapaAcm(sujeto, activos, inactivos, opts) {
     return new Promise(function (resolve) {
+      var colorAct = (opts && opts.colorAct) || '#17baef';
       var coords = [];
       var mk = function (html, size, anchor) {
         return L.divIcon({ className: "acm-pin", html: html, iconSize: [size, size], iconAnchor: [size / 2, anchor != null ? anchor : size / 2] });
@@ -149,7 +152,7 @@
       (activos || []).forEach(function (it, i) {
         if (it.lat == null || it.lng == null) return;
         capas.push(L.marker([it.lat, it.lng], {
-          icon: mk(circulo(24, 2, '#17baef', '#fff', i + 1, 11), 24)
+          icon: mk(circulo(24, 2, colorAct, '#fff', i + 1, 11), 24)
         }));
         coords.push([it.lat, it.lng]);
       });
@@ -256,6 +259,7 @@
     // encontrada"): se sustituyen por el tipo + dirección si la hay.
     var tit = txt(i.titulo || i.nombre || i.direccion || "");
     if (/404|pagina no encontrada|page not found/i.test(tit)) tit = txt(i.direccion || i.tipoInmueble || "aviso retirado");
+    if (i.zonaEquivalente) tit = "≈ " + tit + " (" + txt(i.zonaEquivalente) + ")";
     return [
       tit.slice(0, 60),
       i.tipoInmueble || "-",
@@ -502,11 +506,14 @@
       y = tabla(doc, ["Inmueble evaluado", ""], filasSujeto, y);
       y = parrafo(doc, t.resumen, y);
 
-      // Minimapa (M5)
+      // Minimapa (M5): solo comparables locales — los de zonas equivalentes
+      // (zonasFallback) se dibujan en un segundo mapa en la página de
+      // competencia para que este conserve la escala del barrio.
       etapa("minimapa (M5)");
       var mapaData = null;
-      if (window.L && (c.items && c.items.length || h.items && h.items.length)) {
-        mapaData = await generarMapaAcm(s, (c.items || []).slice(0, 8), (h.items || []).slice(0, 10));
+      var itemsLoc = (c.items || []).filter(function (i) { return !i.zonaEquivalente; });
+      if (window.L && (itemsLoc.length || h.items && h.items.length)) {
+        mapaData = await generarMapaAcm(s, itemsLoc.slice(0, 8), (h.items || []).slice(0, 10));
         console.log("[Statetty] [info] acmPdf minimapa:", mapaData ? "ok" : "sin imagen");
       }
       if (mapaData) {
@@ -645,6 +652,27 @@
         }
       }
       y = parrafo(doc, t.competencia, y);
+
+      // Comparables de zonas equivalentes (fallback por NSE/tierra): mapa
+      // propio con zoom amplio — el minimapa de la portada solo muestra la
+      // zona del sujeto a buena escala (regla del dueño 2026-11-30).
+      var itemsEq = c.itemsEquivalentes || [];
+      if (itemsEq.length && window.L) {
+        var mapaEq = await generarMapaAcm(s, itemsEq.slice(0, 8), null, { colorAct: '#f4a261' });
+        if (mapaEq) {
+          y = espacio(doc, y, 100);
+          y = tituloSeccion(doc, "Comparables de zonas equivalentes", y + 2);
+          doc.addImage(mapaEq, "PNG", 14, y, 182, 86);
+          y += 91;
+          if (c.zonasFallback && c.zonasFallback.length) {
+            y = tabla(doc, ["Zona equivalente", "Distancia", "Comparables"],
+              c.zonasFallback.map(function (z2) {
+                return [txt(z2.nombre), z2.distKm != null ? z2.distKm + " km" : "—", z2.n != null ? z2.n : "—"];
+              }), y);
+          }
+          y = notaLectura(doc, "Números naranjas = inmuebles de zonas con el mismo nivel socioeconómico y valor de tierra (se usaron porque había menos de 4 comparables cerca del inmueble evaluado).", y);
+        }
+      }
 
       // ===== Página 5: historial =====
       etapa("pagina 5: historial + DOM");
