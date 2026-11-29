@@ -92,7 +92,7 @@ document.addEventListener("statetty:key-ready",function(e){
  */
   function drawFooterAgente(doc){ try {
     const na=$("#pdf-agent").val()||"",ag=$("#pdf-agency").val()||"",an=$("#pdf-cellphone").val()||"";
-    const txt=[na,ag,an].filter(Boolean).join(" · "); if(!txt)return;
+    const txt=pdfSafe([na,ag,an].filter(Boolean).join(" · ")); if(!txt)return;
     const w=doc.internal.pageSize.getWidth(),h=doc.internal.pageSize.getHeight();
     doc.setFont("helvetica","normal"); doc.setFontSize(9);
     doc.text(txt,w-10,h-5,{align:"right"});
@@ -231,6 +231,18 @@ function nombreArchivoSeguro(nombre) {
     .replace(/_+/g, '_')
     .replace(/^_+|_+$/g, '')
     .slice(0, 80);
+}
+
+/** ----------------------------------------------------------------------------------------------- pdfSafe
+ * Texto seguro para jsPDF (fuentes WinAnsi): quita emojis y símbolos que el
+ * PDF dibuja como «þ». Conserva ASCII, Latin-1 (acentos, ñ, ¿) y puntuación
+ * CP1252 común; colapsa los espacios dobles que deja el strip.
+ */
+function pdfSafe(v) {
+  return (v == null ? '' : String(v))
+    .replace(/[^\x20-\x7E\xA0-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 }
 
 /** ----------------------------------------------------------------------------------------------- tsvEnLineas
@@ -539,7 +551,7 @@ async function generarBrochurePDF(inmuebles, modo = "landscape", seleccionados =
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(16);
-    const titulo=$("#pdf-title").val()||"Análisis comparativo de mercado";
+    const titulo=pdfSafe($("#pdf-title").val()||"Análisis comparativo de mercado");
     doc.text(titulo, pageWidth/2, 15, {align:"center"});
 
     //console.table(inmuebles);
@@ -625,12 +637,12 @@ async function generarBrochurePDF(inmuebles, modo = "landscape", seleccionados =
         const fila=[`${i+1}`];
 
         camposLimitados.forEach(campo=>{
-          if(campo.key==="des") fila.push(s.des||"-");
+          if(campo.key==="des") fila.push(pdfSafe(s.des)||"-");
           else if(campo.key==="foto") fila.push(s.fotoBase64Cropped ? {content:"",...s} : "-");
           else fila.push(
             ["precio","precio_m2","precioDelM2","precioM2","precioM2C","precioM2T"].includes(campo.key)
             ? formatCurrency(s[campo.key])
-            : (s[campo.key]||"-")
+            : (pdfSafe(s[campo.key])||"-")
           );
         });
 
@@ -705,12 +717,12 @@ async function generarBrochurePDF(inmuebles, modo = "landscape", seleccionados =
         const fila=[campo.label];
 
         inmueblesLimitados.forEach(s=>{
-          if(campo.key==="des") fila.push(s.des||"-");
+          if(campo.key==="des") fila.push(pdfSafe(s.des)||"-");
           else if(campo.key==="foto") fila.push(s.fotoBase64Cropped ? {content:"",...s} : "-");
           else fila.push(
             ["precio","precio_m2","precioDelM2","precioM2","precioM2C","precioM2T"].includes(campo.key)
             ? formatCurrency(s[campo.key])
-            : (s[campo.key]||"-")
+            : (pdfSafe(s[campo.key])||"-")
           );
         });
 

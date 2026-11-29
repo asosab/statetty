@@ -67,7 +67,11 @@
     return (s == null ? "" : String(s))
       .replace(/\*\*/g, "")
       .replace(/→/g, "->").replace(/−/g, "-").replace(/≠/g, "no es")
-      .replace(/☐/g, "[ ]").replace(/≥/g, ">=").replace(/≤/g, "<=");
+      .replace(/☐/g, "[ ]").replace(/≥/g, ">=").replace(/≤/g, "<=")
+      // Emojis y símbolos fuera de WinAnsi: jsPDF los dibuja como «þ»/«<þ».
+      // Se conservan ASCII, Latin-1 (acentos, ñ, ¿) y la puntuación CP1252 común.
+      .replace(/[^\x20-\x7E\xA0-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g, "")
+      .replace(/\s{2,}/g, " ");
   }
   function proxify(url) { return url ? IMG_PROXY + encodeURIComponent(url) : url; }
 
@@ -216,7 +220,7 @@
     doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(120);
     var usuario = (window.STT && window.STT.getUsuario) ? window.STT.getUsuario() : null;
     var agente = usuario ? [usuario.nombre || [usuario.first_name, usuario.last_name].filter(Boolean).join(" "), usuario.agencia, usuario.waphone].filter(Boolean).join(" · ") : "";
-    doc.text(agente, w - 10, h - 5, { align: "right" });
+    doc.text(txt(agente), w - 10, h - 5, { align: "right" });
     doc.text("Statetty · " + (data.meta && data.meta.fecha ? data.meta.fecha.slice(0, 10) : "") + " · pág. " + pagina, 10, h - 5);
     doc.setTextColor(0);
   }
@@ -245,8 +249,11 @@
   }
 
   function tabla(doc, head, rows, y) {
+    // Celdas de texto pasan por txt(): títulos/zonas scrapeadas traen emojis
+    // que jsPDF dibuja como «þ» (ej. «‼️ CASA EN VENTA…»).
+    var safe = function (r) { return (r || []).map(function (c) { return typeof c === "string" ? txt(c) : c; }); };
     doc.autoTable({
-      startY: y, head: [head], body: rows,
+      startY: y, head: [safe(head)], body: (rows || []).map(safe),
       styles: { fontSize: 8, cellPadding: 1.6 },
       headStyles: { fillColor: [23, 186, 239], textColor: 255 },
       margin: { left: 14, right: 14 }
@@ -257,8 +264,10 @@
   function fichaRow(i) {
     // Avisos muertos scrapeados traen títulos basura ("404 Pagina no
     // encontrada"): se sustituyen por el tipo + dirección si la hay.
-    var tit = txt(i.titulo || i.nombre || i.direccion || "");
-    if (/404|pagina no encontrada|page not found/i.test(tit)) tit = txt(i.direccion || i.tipoInmueble || "aviso retirado");
+    var tit = txt(i.titulo || i.nombre || i.direccion || "").trim();
+    // Título basura (404 scrapeado o todo-emoji que quedó vacío tras el saneo
+    // WinAnsi) se trata como sin datos: dirección, o tipo si tampoco hay.
+    if (tit.length < 3 || /404|pagina no encontrada|page not found/i.test(tit)) tit = txt(i.direccion || i.tipoInmueble || "aviso retirado");
     if (i.zonaEquivalente) tit = "≈ " + tit + " (" + txt(i.zonaEquivalente) + ")";
     return [
       tit.slice(0, 60),
