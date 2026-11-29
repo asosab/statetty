@@ -25,7 +25,9 @@ self.addEventListener('fetch', function (event) {
   if (request.destination !== 'image') return;
 
   var url = new URL(request.url);
-  if (url.hostname === 'tile.openstreetmap.org') return;
+  // Tiles OSM: Leaflet los pide con crossorigin (modo 'cors') y el handler
+  // devolvía una respuesta opaca -> ERR_FAILED en todo minimapa del PDF.
+  if (url.hostname === 'tile.openstreetmap.org' || url.hostname.endsWith('.tile.openstreetmap.org')) return;
 
   event.respondWith(staleWhileRevalidate(request));
 });
