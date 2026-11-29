@@ -551,7 +551,9 @@
       }
       if (z.micros && z.micros.mobilityScore != null) {
         if (z.micros.mobilityScore > 0) indices.push({ label: "Movilidad (micros)", valor: z.micros.mobilityScore, color: [23, 186, 239] });
-        else sinDato.push("movilidad");
+        // Score 0 con líneas <150 m sí es dato de transporte (se mencionan en
+        // el texto): no es «sin medición», solo índice agregado bajo.
+        else if (!z.micros.lineas150m) sinDato.push("movilidad");
       }
       if (z.verde && z.verde.greenIndex != null) indices.push({ label: "Índice verde", valor: z.verde.greenIndex, pct: z.verde.pctCiudad, color: [46, 158, 79] });
       if (z.nse && z.nse.nse != null) indices.push({ label: "Nivel socioeconómico", valor: z.nse.nse, color: [255, 209, 102] });
