@@ -263,7 +263,7 @@
       doc.setDrawColor(210); doc.setFillColor(240);
       doc.roundedRect(60, y, 110, altoBarra, 1, 1, "FD");
       var v = Math.max(0, Math.min(100, it.valor));
-      doc.setFillColor(it.color || [23, 186, 239]);
+      doc.setFillColor.apply(doc, it.color || [23, 186, 239]);
       if (v > 0) doc.roundedRect(60, y, 110 * v / 100, altoBarra, 1, 1, "F");
       doc.setFont("helvetica", "bold");
       doc.text(String(Math.round(v)) + (it.pct ? " (pct " + it.pct + ")" : ""), 174, y + 3.6);
