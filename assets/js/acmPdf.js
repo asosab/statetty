@@ -58,7 +58,14 @@
       : v >= 1e3 ? "$" + Math.round(v / 1e3) + "K" : "$" + v;
   }
   function num(n) { return n == null ? "—" : Math.round(n).toLocaleString("en-US"); }
-  function txt(s) { return (s == null ? "" : String(s)).replace(/\*\*/g, ""); }
+  // helvetica del jsPDF es Latin-1: flechas/menos-tipográfico/desigual/casilla
+  // salen como basura ( «oferta!'cierre», «& Estado real» ) — se traducen.
+  function txt(s) {
+    return (s == null ? "" : String(s))
+      .replace(/\*\*/g, "")
+      .replace(/→/g, "->").replace(/−/g, "-").replace(/≠/g, "no es")
+      .replace(/☐/g, "[ ]").replace(/≥/g, ">=").replace(/≤/g, "<=");
+  }
   function proxify(url) { return url ? IMG_PROXY + encodeURIComponent(url) : url; }
 
   async function urlToBase64(url) {
@@ -233,8 +240,12 @@
   }
 
   function fichaRow(i) {
+    // Avisos muertos scrapeados traen títulos basura ("404 Pagina no
+    // encontrada"): se sustituyen por el tipo + dirección si la hay.
+    var tit = txt(i.titulo || i.nombre || i.direccion || "");
+    if (/404|pagina no encontrada|page not found/i.test(tit)) tit = txt(i.direccion || i.tipoInmueble || "aviso retirado");
     return [
-      txt(i.titulo || i.nombre || i.direccion || "").slice(0, 60),
+      tit.slice(0, 60),
       i.tipoInmueble || "-",
       usd(i.precio),
       i.m2c ? num(i.m2c) : (i.m2t ? num(i.m2t) : "-"),
@@ -468,7 +479,7 @@
       var y = 70;
       // Sujeto
       y = tabla(doc, ["Inmueble evaluado", ""], [
-        ["Tipo / operación", (s.tipo || "—") + " · " + (s.operacion || "—") + (s.operacionInferida ? " (inferida del precio)" : "")],
+        ["Tipo / operación", (s.tipo || "inmueble") + " · " + (s.operacion || "—") + (s.operacionInferida ? " (inferida del precio)" : "")],
         ["Ubicación", (s.lat != null ? s.lat.toFixed(5) + ", " + s.lng.toFixed(5) : "—") + (z.nombre ? " — " + z.nombre : "")],
         ["m² construcción / terreno", (s.m2c != null ? num(s.m2c) : "—") + " / " + (s.m2t != null ? num(s.m2t) : "—")],
         ["Dormitorios / baños", (s.dormitorios != null ? s.dormitorios : "—") + " / " + (s.banos != null ? s.banos : "—")],
@@ -503,7 +514,9 @@
           ["Oferta activa comparable", num(c.n) + " inmuebles" + (c.radioUsadoKm ? " en " + c.radioUsadoKm + " km" : "")],
           ["Retirados (24 meses) / absorción", num(h.n) + " / ~" + h.absorcionMes + " por mes"],
           ["Mediana de la oferta", usd(c.mediana)],
-          ["Demanda en Statetty", z.mercado && z.mercado.demandScore != null ? "score " + z.mercado.demandScore + "/100 (mide actividad dentro de la plataforma)" : "—"],
+          ["Demanda en Statetty", z.mercado && z.mercado.demandScore != null
+            ? (z.mercado.demandScore > 0 ? "score " + z.mercado.demandScore + "/100 (actividad dentro de la plataforma)" : "sin demanda registrada")
+            : "—"],
           ["Tendencia 90 días (celda)", z.mercado && z.mercado.tendencia90dPct != null ? (z.mercado.tendencia90dPct > 0 ? "+" : "") + z.mercado.tendencia90dPct + " %" : "—"]
         ], y);
       }
@@ -513,8 +526,18 @@
       y = espacio(doc, y, 55);
       y = tituloSeccion(doc, "El barrio, frente al resto de la ciudad", y + 2);
       var indices = [];
-      if (z.ruido && z.ruido.index != null) indices.push({ label: "Ruido (alto = peor)", valor: z.ruido.index, pct: z.ruido.pctCiudad, color: [214, 69, 69] });
-      if (z.micros && z.micros.mobilityScore != null) indices.push({ label: "Movilidad (micros)", valor: z.micros.mobilityScore, color: [23, 186, 239] });
+      // Ruido 0 / movilidad 0 no son un "0 medido": el modelo deriva ambos de
+      // las líneas de micro y sin líneas el nivel real es desconocido (se
+      // estima bajo). No se dibuja la barra ni entra a fortalezas/objeciones.
+      var sinDato = [];
+      if (z.ruido && z.ruido.index != null) {
+        if (z.ruido.index > 0) indices.push({ label: "Ruido (alto = peor)", valor: z.ruido.index, pct: z.ruido.pctCiudad, color: [214, 69, 69] });
+        else sinDato.push("ruido");
+      }
+      if (z.micros && z.micros.mobilityScore != null) {
+        if (z.micros.mobilityScore > 0) indices.push({ label: "Movilidad (micros)", valor: z.micros.mobilityScore, color: [23, 186, 239] });
+        else sinDato.push("movilidad");
+      }
       if (z.verde && z.verde.greenIndex != null) indices.push({ label: "Índice verde", valor: z.verde.greenIndex, pct: z.verde.pctCiudad, color: [46, 158, 79] });
       if (z.nse && z.nse.nse != null) indices.push({ label: "Nivel socioeconómico", valor: z.nse.nse, color: [255, 209, 102] });
       if (z.clima && z.clima.score != null) indices.push({ label: "Confort climático", valor: z.clima.score, color: [150, 120, 200] });
@@ -527,6 +550,7 @@
         if (fortalezas.length) y = notaLectura(doc, "Fortalezas para el aviso: " + fortalezas.map(function (i) { return i.label.toLowerCase(); }).join(", ") + ".", y);
         if (objeciones.length) y = notaLectura(doc, "Objeciones previsibles: " + objeciones.map(function (i) { return i.label.toLowerCase(); }).join(", ") + " — preparar respuesta.", y);
       }
+      if (sinDato.length) y = notaLectura(doc, "Sin datos de " + sinDato.join(" ni ") + " en esta zona: se estima nivel bajo, verificar en la visita.", y);
       var filasZona = [];
       if (z.anillo != null) filasZona.push(["Anillo / distancia al centro", "Anillo " + z.anillo + " · " + (z.distanciaCentroKm || "—") + " km"]);
       if (z.micros && z.micros.puntaMasCercanaM != null) filasZona.push(["Punta de ruta más cercana", z.micros.puntaMasCercanaM + " m"]);
@@ -585,7 +609,7 @@
         var neto = Math.round(e.precioCierreEst * (1 - comision - transf));
         y = espacio(doc, y, 20);
         y = tabla(doc, ["Precio neto estimado en mano", ""], [
-          ["Cierre estimado − comisión 3 % − gastos de transferencia 3 %", usd(neto)],
+          ["Cierre estimado - comisión 3 % - gastos de transferencia 3 %", usd(neto)],
           ["Nota", "Porcentajes de referencia editables; el asesor confirma tasas y costos reales."]
         ], y);
       }
@@ -656,7 +680,7 @@
        "Ruido real de la calle a hora pico",
        "Documentación en regla y deuda pendiente",
        "Piso, vista y orientación (si aplica)"].forEach(function (item) {
-        doc.text("☐  " + item, 18, y); y += 5.2;
+        doc.text("[ ]  " + item, 18, y); y += 5.2;
       });
       y = notaLectura(doc, "Cada ítem confirmado sube la confianza del estimado: lo que el algoritmo no ve, lo aporta la visita.", y + 2);
 
