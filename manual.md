@@ -493,7 +493,8 @@ permalink: /manual/
           <div class="card"><h4>🏘️ Nivel socioeconómico</h4><p>Exige un rango de nivel socioeconómico
           del manzano del inmueble (0-100, percentil nacional del Censo 2024), como en la capa NSE.</p></div>
           <div class="card"><h4>📝 Términos de texto</h4><p>Palabras que el inmueble debe incluir, y
-          palabras que debe excluir, separadas por coma.</p></div>
+          palabras que debe excluir, separadas por coma. La exclusión trae «infocasas» por defecto;
+          bórrala si quieres verlos.</p></div>
           <div class="card"><h4>🔗 Búsqueda por URL</h4><p>Pega la URL de un inmueble y ese campo manda
           solo: el resto del formulario se ignora y lo busca tal cual, esté activo o inactivo.</p></div>
         </div>
@@ -501,7 +502,7 @@ permalink: /manual/
         ubicación y el radio del filtro.</p>
         <p>Cuando termines, pulsa <strong>🔎 Buscar</strong>. Verás una barra de progreso mientras se procesa
         y luego te lleva directo al mapa de resultados. El botón <strong>↺ Limpiar</strong> borra todo lo
-        configurado (te pide confirmación).</p>
+        configurado (te pide confirmación) y deja «infocasas» en Debe excluir, que es el valor por defecto.</p>
         <p>Encima de esos dos botones hay otros dos para compartir la búsqueda: <strong>📋 Copiar
         búsqueda</strong> lleva al portapapeles un JSON con todos tus filtros y el área que hayas dibujado
         en el mapa, listo para mandarlo por WhatsApp o donde quieras; <strong>📥 Pegar búsqueda</strong>

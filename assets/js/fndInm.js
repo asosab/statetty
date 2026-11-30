@@ -318,7 +318,7 @@
       tooltip: 'Filtra según palabras que deben o no aparecer en la descripción del inmueble.',
       fields: [
         { name: 'whiteList', type: 'text', label: 'Debe incluir (separados por coma)', placeholder: 'ej: piscina, garaje', tooltip: 'Solo incluye inmuebles cuya descripción contenga estas palabras (separadas por coma).' },
-        { name: 'blackList', type: 'text', label: 'Debe excluir (separados por coma)', placeholder: 'ej: anticrético', tooltip: 'Excluye inmuebles cuya descripción contenga estas palabras (separadas por coma).' }
+        { name: 'blackList', type: 'text', label: 'Debe excluir (separados por coma)', placeholder: 'ej: anticrético', def: 'infocasas', tooltip: 'Excluye inmuebles cuya descripción contenga estas palabras (separadas por coma).' }
       ],
       summary: function (form) {
         var parts = [];
@@ -393,6 +393,21 @@
     return String(n);
   }
 
+  // Slot "vacío" de búsqueda guardada: el JSON de fábrica ya no es '{}' sino
+  // {blackList:'infocasas'} (misma regla que el backend, busquedaVacia.js), de
+  // modo que una búsqueda recién creada o limpiada excluye ese broker salvo
+  // que el usuario lo quite.
+  var BLACKLIST_DEFAULT = 'infocasas';
+  function esSlotVacio(jsonStr) {
+    if (!jsonStr || jsonStr === '{}') return true;
+    var obj = null;
+    try { obj = JSON.parse(jsonStr); } catch (e) { return true; }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return true;
+    var keys = Object.keys(obj);
+    if (!keys.length) return true;
+    return keys.length === 1 && keys[0] === 'blackList' && obj.blackList === BLACKLIST_DEFAULT;
+  }
+
   function buildSlotLabel(param) {
     if (param.nombre && String(param.nombre).trim()) return String(param.nombre).trim();
     var parts = [];
@@ -416,7 +431,7 @@
       var opt = document.createElement('option');
       opt.value = jsonStr || '{}';
       opt.setAttribute('data-index', idx);
-      if (!jsonStr || jsonStr === '{}') {
+      if (esSlotVacio(jsonStr)) {
         opt.textContent = '--- Vacío ---';
       } else {
         try {
@@ -1012,6 +1027,9 @@
       var param;
       try { param = JSON.parse(jsonStr); } catch (e) { return; }
       if (!param || typeof param !== 'object') return;
+      // Un slot vacío ( '{}' o solo con el defecto) se comporta como la
+      // búsqueda de fábrica: blackList=infocasas.
+      if (esSlotVacio(jsonStr)) param = { blackList: BLACKLIST_DEFAULT };
 
       var combined = document.getElementById('fndInm-latlng');
       if (combined && param.lat !== undefined && param.lng !== undefined) {
@@ -1412,7 +1430,7 @@
         var diN = parseInt(di, 10);
         if (diN === idx) { targetOpt = o; break; }
         // sin slot elegido: cae al primero vacío
-        if (idx < 0 && (!o.value || o.value === '{}')) { idx = diN; targetOpt = o; break; }
+        if (idx < 0 && esSlotVacio(o.value)) { idx = diN; targetOpt = o; break; }
       }
     }
     var pk = window.STT && window.STT.getKey && window.STT.getKey();
@@ -1722,6 +1740,14 @@
     btnReset.addEventListener('click', function () {
       if (confirm('¿Seguro deseas vaciar este filtro? No se podrá recuperar lo borrado.')) {
         form.reset();
+        // La búsqueda limpiada no queda del todo vacía: su blackList arranca
+        // con el defecto (infocasas), igual que un slot nuevo del backend. El
+        // input se despacha para que el auto-save lo escriba en el slot.
+        var blReset = form.elements['blackList'];
+        if (blReset) {
+          blReset.value = BLACKLIST_DEFAULT;
+          blReset.dispatchEvent(new Event('input', { bubbles: true }));
+        }
         var combined = document.getElementById('fndInm-latlng');
         if (combined) combined.dispatchEvent(new Event('input', { bubbles: true }));
         refreshLegends(form, fieldsetRefs);
