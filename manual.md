@@ -895,8 +895,8 @@ permalink: /manual/
         <div class="card">
           <h4>💬 Asistente de la portada <span class="badge badge-web">Web</span></h4>
           <p>Si en la caja de búsqueda de la home escribes algo que no es una búsqueda de inmueble —una
-          pregunta sobre el servicio, por ejemplo— el asistente te responde en globos debajo de la
-          caja.</p>
+          pregunta sobre el servicio, por ejemplo— el asistente te responde en globos dentro de la
+          caja, al pie de la pantalla.</p>
         </div>
       </div>
     </section>
