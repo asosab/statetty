@@ -374,9 +374,9 @@
       '<a href="https://wa.me/59174189700" target="_blank" rel="noopener">💬 +591 74189700</a></div>' +
       '<div class="fndag-bloque fndag-egg-cv">Ingeniero de software y constructor de productos. ' +
       'Fundó Statetty en 2024 para poner los datos del mercado al servicio de los agentes. ' +
-      'Fue asesor asociado de RE/MAX Central Bolivia, cofundó GrazePoint (premio «App with the ' +
-      'Greatest Local Impact» del NASA Space Apps Challenge 2026) y dirigió el call center del ' +
-      'Gobierno Municipal de Santa Cruz durante la pandemia.</div>' +
+      'Fue asesor asociado de RE/MAX Central Bolivia, creó GrazePoint (premio «App with the ' +
+      'Greatest Local Impact» del NASA Space Apps Challenge 2026) y creó, puso en funcionamiento ' +
+      'y dirigió el call center del Gobierno Municipal de Santa Cruz durante la pandemia.</div>' +
       '<a class="fndag-nuevo" href="https://asosab.github.io/cv/" target="_blank" rel="noopener">Currículum completo →</a>' +
       '</div>';
   }
