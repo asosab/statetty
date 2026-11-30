@@ -29,12 +29,15 @@
   var API_RUTAS_CAPAS = 'statetty/rutasMicros/capas';
   var API_DIVISIONES = 'statetty/divisiones';
   var API_LEYENDA = 'statetty/ruido/leyenda';
+  var API_DEMANDA_CELDAS = 'statetty/waRadar/celdas';
+  var API_DEMANDA_AREA = 'statetty/waRadar/area';
 
   var mapa = null;
   var control = null;
   var selTipo = null, chkRuido = null, chkRutas = null,
       chkVerdeSat = null, chkVerdeCalle = null, chkNse = null;
   var chkTemp = null, chkAmp = null, chkLluvia = null;
+  var chkDemanda = null, selDemandaVentana = null, selDemandaModo = null;
   var chkDivDist = null, chkDivArea = null, chkDivLim = null, chkDivConc = null;
   var estRuido = null, leyendaBox = null;
   var panelCapas = null, panelHome = null;
@@ -76,6 +79,15 @@
       if (maxLng < bb.minLng || minLng > bb.maxLng || maxLat < bb.minLat || minLat > bb.maxLat) return false;
       if (figApi.hay(fig) && !(m.centro && figApi.dentro(m.centro[0], m.centro[1], fig))) return false;
       return true;
+    }
+  });
+  var FUENTE_DEMANDA = CC.definir('demanda-wa', {
+    celdaDeg: 0.01,
+    idItem: function (c) { return c.h3; },
+    centroItem: function (c) {
+      if (!window.h3) return null;
+      var la = h3.cellToLatLng(c.h3);
+      return [la[1], la[0]];   // [lng,lat]
     }
   });
   var FUENTE_RED = CC.definir('rutas-red', {
@@ -724,6 +736,195 @@
     avisarRuido('', false);
   }
 
+  // ── capa de demanda WhatsApp (radar semanal, plan radar-wa-semanal §9) ─────
+  // Toda la capa exige sesión activa (hasTime): sin sesión el checkbox invita a
+  // iniciar sesión y el servidor responde sin_tiempo. Celdas H3 por ventana
+  // 7/30/90d y modos: intensidad (nEq ponderado por área), piden (centro de
+  // celda coloreado por operación dominante), presupuesto (mediana USD),
+  // oportunidad (demanda/oferta). Click en celda → detalle POST /waRadar/area.
+  var capaDemanda = null;
+  var demandaActivo = false;
+  var demandaModo = 'intensidad';   // intensidad|piden|presupuesto|oportunidad
+  var demandaVentana = 7;           // 7|30|90
+  var peticionDemanda = 0;
+  var NEGOCIO_COLOR = { venta: '#8b5cf6', alquiler: '#17baef', anticretico: '#eebf3f' };
+
+  function resDemandaPorZoom() {
+    var z = mapa ? mapa.getZoom() : 12;
+    return z >= 15 ? 8 : 7;   // §9.3 zoom semántico
+  }
+
+  function cuantiles(vals, k) {
+    // 5 clases por cuantiles sobre valores positivos; devuelve cortes crecientes
+    var a = (vals || []).filter(function (v) { return v > 0; }).sort(function (x, y) { return x - y; });
+    var cortes = [];
+    for (var i = 1; i < k; i++) cortes.push(a.length ? a[Math.floor(a.length * i / k)] : 0);
+    return cortes;
+  }
+
+  function colorDemanda(c, cortes, modo) {
+    if (modo === 'presupuesto') {
+      if (c.medianaUSD == null) return '#cbd5e1';   // gris: n<5
+      var idx = 0;
+      while (idx < cortes.length && c.medianaUSD > cortes[idx]) idx++;
+      return ['#dbeafe', '#93c5fd', '#60a5fa', '#3b82f6', '#1d4ed8'][idx];
+    }
+    if (modo === 'oportunidad') {
+      if (c.indice == null) return '#e5e7eb';
+      // divergente naranja→azul centrada en ~1: >1 más demanda que oferta (azul)
+      if (c.indice >= 2) return '#1d4ed8';
+      if (c.indice >= 1.3) return '#60a5fa';
+      if (c.indice >= 0.8) return '#cbd5e1';
+      if (c.indice >= 0.4) return '#fdba74';
+      return '#ea580c';
+    }
+    // intensidad: un tono, opacidad por clase (clase en fillOpacity)
+    return '#17baef';
+  }
+
+  function opacidadDemanda(c, cortes, modo) {
+    if (modo !== 'intensidad') return 0.55;
+    var v = c.nEq || c.n || 0, idx = 0;
+    while (idx < cortes.length && v > cortes[idx]) idx++;
+    return 0.35 + idx * 0.1;   // 0,35–0,75 (§9.11)
+  }
+
+  function h3Coords(id) {
+    if (!window.h3) return null;
+    return h3.cellToBoundary(id, true);   // [[lat,lng]…] (GeoJSON order = lat,lng en h3 v4 con flag true)
+  }
+
+  function detalleCelda(c) {
+    // Detalle de la celda: círculo res8 (~0,8 km) alrededor del centro.
+    if (!window.h3 || !sesionActiva()) return;
+    var centro = h3.cellToLatLng(c.h3);
+    var body = {
+      figura: { tipo: 'circulo', centro: { lat: centro[0], lng: centro[1] }, radioKm: h3.getResolution(c.h3) >= 8 ? 0.6 : 2 }
+    };
+    tokenFresco().then(function (token) {
+      return fetch(baseApi() + API_DEMANDA_AREA, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify(body)
+      });
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      var dd = d && d.data;
+      if (!d || !dd) return;
+      var html;
+      if (dd.pocos) {
+        html = '<b>Pocos requerimientos</b><br>para mostrar detalle aquí.';
+      } else {
+        var combos = (dd.mezcla || []).slice(0, 4).map(function (m) {
+          return m.tipo + ' ' + m.negocio + ' (' + Math.round(m.n) + ')';
+        }).join(' · ');
+        var pres = (dd.presupuestos || []).filter(function (p) { return p.mediana; }).slice(0, 2).map(function (p) {
+          return p.tipo + ' ' + p.negocio + ': $us ' + p.mediana.toLocaleString('es-BO');
+        }).join('<br>');
+        var car = (dd.caracteristicas || []).map(function (x) { return x.nombre; }).join(', ');
+        html = '<b>Demanda en la zona</b><br>' +
+          dd.n7d + ' pedidos en 7d · ' + dd.n30d + ' en 30d' +
+          (combos ? '<br>' + combos : '') +
+          (pres ? '<br>' + pres : '') +
+          (car ? '<br>Piden: ' + car : '');
+      }
+      L.popup({ maxWidth: 280 }).setLatLng(centro).setContent(html).openOn(mapa);
+    }).catch(function () { /* silencio: el popup es extra */ });
+  }
+
+  function pintarDemanda(celdas, resp) {
+    if (!mapa || !window.h3) { avisarRuido('Falta la librería de celdas (h3).', true); return; }
+    if (!capaDemanda) capaDemanda = L.layerGroup().addTo(mapa);
+    capaDemanda.clearLayers();
+    var modo = demandaModo;
+    var valores = celdas.map(function (c) { return modo === 'presupuesto' ? c.medianaUSD : (modo === 'intensidad' ? (c.nEq || c.n) : 0); });
+    var cortes = cuantiles(valores, 5);
+    var pintadas = 0;
+    celdas.forEach(function (c) {
+      var coords = h3Coords(c.h3);
+      if (!coords) return;
+      var tooltip = '<b>' + (c.n || 0) + ' pedidos</b>' +
+        (c.negocioTop ? ' · ' + c.negocioTop : '') +
+        (c.tipoTop ? ' · ' + c.tipoTop : '') +
+        (c.medianaUSD != null ? '<br>mediana $us ' + c.medianaUSD.toLocaleString('es-BO') : '') +
+        (c.indice != null ? '<br>índice demanda/oferta ' + c.indice : '') +
+        '<br><i>click para el detalle</i>';
+      if (modo === 'piden') {
+        var centro = h3.cellToLatLng(c.h3);
+        L.circleMarker(centro, {
+          radius: Math.max(4, Math.sqrt(c.n || 1) * 4),
+          color: '#fff', weight: 1.5,
+          fillColor: NEGOCIO_COLOR[c.negocioTop] || '#64748b', fillOpacity: 0.8
+        }).bindTooltip(tooltip, { sticky: true })
+          .on('click', function () { detalleCelda(c); }).addTo(capaDemanda);
+      } else {
+        var col = colorDemanda(c, cortes, modo);
+        L.polygon(coords, {
+          color: col, weight: 0.7, opacity: 0.9,
+          fillColor: col, fillOpacity: opacidadDemanda(c, cortes, modo)
+        }).bindTooltip(tooltip, { sticky: true })
+          .on('click', function () { detalleCelda(c); }).addTo(capaDemanda);
+      }
+      pintadas++;
+    });
+    if (!pintadas) {
+      avisarRuido('Pocos requerimientos en esta zona para la ventana elegida (umbral n≥' + ((resp && resp.umbral) || 3) + ').', true);
+      return;
+    }
+    var descModo = { intensidad: 'intensidad ponderada por área', piden: 'operación dominante', presupuesto: 'mediana presupuestada', oportunidad: 'índice demanda/oferta' };
+    avisarRuido(pintadas + ' celdas · ' + descModo[modo] + ' · ventana ' + demandaVentana + 'd · click en una celda para el detalle.', false);
+  }
+
+  function actualizarDemanda() {
+    if (!demandaActivo || !mapa) return;
+    if (!sesionActiva()) { apagarDemanda(); avisarRuido('Inicia sesión con una cuenta activa para ver la demanda.', true); return; }
+    var fig = figurasActuales();
+    var bb = bboxDeZona(fig);
+    var res = resDemandaPorZoom();
+    var dims = demandaVentana + '|' + demandaModo + '|' + res;
+    peticionDemanda++;
+    var miReq = peticionDemanda;
+    avisarRuido('Cargando demanda…', false);
+    FUENTE_DEMANDA.obtener({ bbox: bb, fig: fig, dims: dims }, function (bbF) {
+      var q = 'minLng=' + bbF.minLng + '&minLat=' + bbF.minLat +
+              '&maxLng=' + bbF.maxLng + '&maxLat=' + bbF.maxLat +
+              '&ventana=' + demandaVentana + '&modo=' + demandaModo + '&res=' + res;
+      return getAuthed(API_DEMANDA_CELDAS + '?' + q)
+        .then(function (r) { if (!r.ok) { var e = new Error('http'); e.status = r.status; throw e; } return r.json(); })
+        .then(function (d) {
+          var dd = d && d.data;
+          if (!dd || !d.succes) { var e2 = new Error('sin_datos'); e2.status = 0; throw e2; }
+          return { items: dd.celdas || [], resp: dd };
+        });
+    }).then(function (res2) {
+      if (peticionDemanda !== miReq || !demandaActivo) return;
+      pintarDemanda(res2.items, res2.resp);
+    }).catch(function (err) {
+      if (peticionDemanda !== miReq) return;
+      if (err && err.status === 403) { apagarDemanda(); avisarRuido('Tu cuenta no tiene tiempo activo para ver la demanda.', true); return; }
+      avisarRuido(err && err.status === 0 ? 'Sin datos de demanda en esta zona.' : 'Falló la consulta de demanda.', true);
+    });
+  }
+
+  function encenderDemanda() {
+    if (!mapa) { avisarRuido('El mapa aún no está listo.', true); return; }
+    if (!sesionActiva()) {
+      if (chkDemanda) chkDemanda.checked = false;
+      avisarRuido('Inicia sesión con una cuenta activa para ver la demanda.', true);
+      return;
+    }
+    demandaActivo = true;
+    if (!capaDemanda) capaDemanda = L.layerGroup().addTo(mapa);
+    actualizarDemanda();
+  }
+
+  function apagarDemanda() {
+    demandaActivo = false;
+    peticionDemanda++;
+    if (chkDemanda) chkDemanda.checked = false;
+    if (capaDemanda && mapa) { capaDemanda.clearLayers(); mapa.removeLayer(capaDemanda); }
+    capaDemanda = null;
+  }
+
   // ── división administrativa ──────────────────────────────────────────────
   function cargarDivisiones() {
     if (divisionesData) return Promise.resolve(divisionesData);
@@ -1087,6 +1288,16 @@
         '<div class="stt-capas-sub">Censo 2024</div>' +
         '<label title="Nivel socioeconómico estimado por manzano censal (INE Censo 2024): decil nacional del ingreso por persona predicho con la Encuesta de Hogares 2025, cruzado con precio de venta $us/m² de la oferta Statetty. Rojo = bajo, verde = alto; gris = manzano sin ficha (el INE suprime manzanos chicos).">' +
           '<input type="checkbox" id="stt-capa-nse"> Nivel socioeconómico</label>' +
+        '<div class="stt-capas-sub">Demanda WhatsApp (cuenta activa)</div>' +
+        '<label title="Requerimientos de inmuebles publicados por asesores en grupos de WhatsApp: qué buscan, dónde y con qué presupuesto. Solo cuentas activas.">' +
+          '<input type="checkbox" id="stt-capa-demanda"> Requerimientos</label>' +
+        '<label title="Ventana de tiempo de la demanda">Ventana <select id="stt-capa-demanda-ventana">' +
+          '<option value="7">7 días</option><option value="30">30 días</option><option value="90">90 días</option>' +
+        '</select></label>' +
+        '<label title="Modo de lectura: Intensidad = dónde se busca · Qué piden = operación dominante por celda · Presupuesto = mediana $us · Oportunidad = demanda/oferta">Modo <select id="stt-capa-demanda-modo">' +
+          '<option value="intensidad">Intensidad</option><option value="piden">Qué piden</option>' +
+          '<option value="presupuesto">Presupuesto</option><option value="oportunidad">Oportunidad</option>' +
+        '</select></label>' +
         '<div class="stt-capas-estado" id="stt-capa-estado"></div>' +
         '<div class="stt-capas-leyenda" id="stt-capas-leyenda"></div>';
       selTipo = div.querySelector('#stt-capa-tipo');
@@ -1148,6 +1359,20 @@
       chkNse.addEventListener('change', function () {
         if (chkNse.checked) encenderNse(); else apagarNse();
       });
+      chkDemanda = div.querySelector('#stt-capa-demanda');
+      selDemandaVentana = div.querySelector('#stt-capa-demanda-ventana');
+      selDemandaModo = div.querySelector('#stt-capa-demanda-modo');
+      chkDemanda.addEventListener('change', function () {
+        if (chkDemanda.checked) encenderDemanda(); else apagarDemanda();
+      });
+      selDemandaVentana.addEventListener('change', function () {
+        demandaVentana = Number(selDemandaVentana.value) || 7;
+        if (demandaActivo) actualizarDemanda();
+      });
+      selDemandaModo.addEventListener('change', function () {
+        demandaModo = selDemandaModo.value || 'intensidad';
+        if (demandaActivo) actualizarDemanda();
+      });
       return div;
     };
     control.addTo(mapa);
@@ -1178,8 +1403,13 @@
           if (redActiva) actualizarRed();
           if (verdeSatActivo || verdeCalleActivo) actualizarVerde();
           if (nseActivo) actualizarNse();
+          if (demandaActivo) actualizarDemanda();
         }, 600);
       }
+    });
+    mapa.on('zoomend', function () {
+      // zoom semántico (§9.3): la resolución h3 de la demanda sigue al zoom
+      if (demandaActivo) actualizarDemanda();
     });
     // Las figuras (✏️/📍) cambian la zona de ruido/clima/rutas si están activas.
     document.addEventListener('stt:figuras-cambio', function () {
@@ -1188,12 +1418,31 @@
       if (redActiva) actualizarRed();
       if (verdeSatActivo || verdeCalleActivo) actualizarVerde();
       if (nseActivo) actualizarNse();
+      if (demandaActivo) actualizarDemanda();
     });
     // Cuando rutasMicros dibuja rutas, el check «Rutas de micros» se marca
     // y se muestra la capa (si estaba oculta).
     document.addEventListener('stt:rutas-dibujadas', function () {
       if (chkRutas && !chkRutas.checked) { chkRutas.checked = true; encenderRed(); }
     });
+    // Enlace profundo §9.10: ?capa=demandaWA|demanda&modo=…&ventana=…
+    // (Telegram, blog y cascada). Sin sesión, encenderDemanda pide iniciarla.
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var capaQ = (q.get('capa') || '').toLowerCase();
+      if (capaQ === 'demandawa' || capaQ === 'demanda') {
+        if (q.get('ventana')) {
+          demandaVentana = Number(q.get('ventana')) || 7;
+          if (selDemandaVentana) selDemandaVentana.value = String(demandaVentana);
+        }
+        if (q.get('modo')) {
+          demandaModo = q.get('modo');
+          if (selDemandaModo) selDemandaModo.value = demandaModo;
+        }
+        if (chkDemanda) chkDemanda.checked = true;
+        encenderDemanda();
+      }
+    } catch (e) { /* URLSearchParams no disponible */ }
   }
 
   // ── modo flotante: el panel siempre vive como icono sobre la caja ─────────
