@@ -35,3 +35,13 @@ Dos cosas que el informe dice con honestidad, porque conviene que tu cliente las
 Se fue de verdad. La vieja sección «ACM» del panel de herramientas ya no existe: el análisis automático entrega por sí solo los precios diversos — venta rápida, objetivo, posicionamiento alto y cierre estimado — sin que tengas que ajustar nada a mano. Lo único que puedes agregar, si lo conoces, son los datos del inmueble real que la búsqueda no cubre: dormitorios, baños y subtipo (departamento, oficina o local). El tipo de inmueble ya no se repite: lo eliges una sola vez en «Características» y sirve para buscar comparables y para describir el sujeto a la vez.
 
 El ACM automático es función de asesor: necesitás sesión iniciada y tiempo activo en tu cuenta. Si tu búsqueda describe poco el inmueble, el estudio lo declara — cada supuesto que hace queda anotado en los avisos del informe, nada se inventa a escondidas.
+
+## El recorrido completo, en un minuto
+
+Grabamos el proceso real sobre un monoambiente en Equipetrol: dibujar la zona, describir el inmueble, buscar y recibir el informe con su precio estimado — 52 segundos de video.
+
+[![¿Cuánto vale el monoambiente de tu cliente? — ACM automático](/assets/images/posts/2026-11-29-acm-monoambiente-video.jpg)](https://youtube.com/shorts/eisndRrL42Y)
+
+<div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;max-width:420px;margin:1rem auto;border-radius:8px;">
+  <iframe src="https://www.youtube.com/embed/eisndRrL42Y" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Video: ACM automático en Statetty, monoambiente en Equipetrol"></iframe>
+</div>
