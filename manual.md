@@ -795,16 +795,32 @@ permalink: /manual/
     <!-- ============ BUSCAR AGENTES ============ -->
     <section id="buscar-agentes">
       <span class="kicker">OBJETIVO</span>
-      <h2>Buscar y contactar agentes <span class="badge badge-tg">Principalmente Telegram</span></h2>
+      <h2>Buscar y contactar agentes</h2>
       <div class="reqs"><span class="reqs-label">REQUISITOS</span>
-        <a class="req-chip" href="#crear-cuenta">Tener una cuenta creada en Telegram</a>
+        <a class="req-chip" href="#crear-cuenta">Tener una cuenta creada</a>
+        <a class="req-chip" href="#mas-tiempo">Tener tiempo de uso activo</a>
       </div>
-      <p class="lede">Escríbele al bot <code>/getagent</code> seguido del nombre o el ID del agente que
-      buscas.</p>
-      <p>Si hay una sola coincidencia, el bot te muestra su ficha completa: foto, datos y forma de
-      contacto. Si hay varias, te da una lista de hasta 25 para que elijas.</p>
-      <p>También puedes pedirle al bot el mapa de captaciones de un agente específico para ver todos los
-      inmuebles que ha subido.</p>
+      <p class="lede">Puedes buscar a cualquier agente registrado por nombre, agencia, ciudad o
+      teléfono.</p>
+
+      <div class="plat plat-web show">
+        <p>Abre <strong>Buscar agentes</strong> en el menú de usuario: el país ya viene marcado con el
+        tuyo y en la caja escribes lo que tengas a mano — un nombre, la inmobiliaria, un celular. Si
+        dejas el texto vacío, la búsqueda te muestra los agentes con más captaciones de ese país.</p>
+        <p>Si hay varias coincidencias verás la lista; al tocar una se abre su ficha con foto, agencia,
+        teléfonos con botón directo a WhatsApp, sus estadísticas y sus captaciones del mes. Si solo hay
+        una, la ficha se abre directo.</p>
+        <p>Desde la caja del mapa también funciona: escribe «agente» seguido del nombre (por ejemplo
+        «agente pérez») y el buscador se abre solo con el resultado cargado.</p>
+      </div>
+
+      <div class="plat plat-tg">
+        <p>Escríbele al bot <code>/getagent</code> seguido del nombre o el ID del agente que buscas.</p>
+        <p>Si hay una sola coincidencia, el bot te muestra su ficha completa: foto, datos y forma de
+        contacto. Si hay varias, te da una lista de hasta 25 para que elijas.</p>
+        <p>También puedes pedirle al bot el mapa de captaciones de un agente específico para ver todos
+        los inmuebles que ha subido.</p>
+      </div>
     </section>
 
     <!-- ============ ACTUALIZAR DATOS ============ -->
@@ -945,7 +961,7 @@ permalink: /manual/
         <tr><td>Publicar inmuebles propios</td><td class="yes">Sí</td><td class="no">No</td></tr>
         <tr><td>Alertas de WhatsApp por búsqueda</td><td class="no">No</td><td class="yes">Sí</td></tr>
         <tr><td>Encontrar compradores para tus captaciones</td><td class="yes">Sí</td><td class="yes">Sí</td></tr>
-        <tr><td>Buscar agentes</td><td class="no">Limitado</td><td class="yes">Sí</td></tr>
+        <tr><td>Buscar agentes</td><td class="yes">Sí</td><td class="yes">Sí</td></tr>
         <tr><td>Adquirir tiempo de uso</td><td class="yes">Sí</td><td class="yes">Sí</td></tr>
         <tr><td>Asistente conversacional</td><td class="yes">Buddy</td><td class="yes">Igor</td></tr>
       </table>
@@ -973,7 +989,7 @@ permalink: /manual/
     {title:"Publicar mis propios inmuebles", id:"publicar-inmuebles", kw:"vender publicar captación registrar inmueble subir fotos"},
     {title:"Recibir alertas por WhatsApp", id:"recibir-alertas", kw:"notificaciones avisos alertas grupos whatsapp"},
     {title:"Encontrar compradores para mis captaciones", id:"encontrar-compradores", kw:"leads clientes interesados compradores captaciones"},
-    {title:"Buscar y contactar agentes", id:"buscar-agentes", kw:"agente broker corredor getagent"},
+    {title:"Buscar y contactar agentes", id:"buscar-agentes", kw:"agente broker corredor getagent nombre inmobiliaria agencia teléfono celular ficha contactar"},
     {title:"Actualizar mis datos", id:"actualizar-datos", kw:"perfil datos editar cambiar información"},
     {title:"Adquirir más tiempo de uso", id:"mas-tiempo", kw:"pagar plan suscripción tiempo qr abonar"},
     {title:"Hablar con el asistente", id:"asistentes", kw:"igor buddy asistente chatbot ia"},

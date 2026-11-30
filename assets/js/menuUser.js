@@ -140,6 +140,12 @@
   // buildUserMenu()) y fndInm.js solo agrega su contenido adentro.
   var FNDINM_SLOT_ID = 'stt-fndinm-slot';
 
+  // "Buscar agentes" (fndAgente.js): mismo patrón que fndInm.js — slot
+  // propio debajo del de inmuebles, carga dinámica, gate hasTime.
+  var FNDAG_SCRIPT_URL = window.STT_FND_AG_URL || 'https://statetty.com/assets/js/fndAgente.js?v1';
+  var fndAgLoading = false;
+  var FNDAG_SLOT_ID = 'stt-fndag-slot';
+
   var STYLE_ID = 'stt-menu-user-styles';
   var TOOLBOX_STYLE_ID = 'stt-menu-user-toolbox-styles';
   var READY_FLAG = 'sttMenuUserReady';
@@ -761,6 +767,9 @@
       var fndInmSlot = document.createElement('div');
       fndInmSlot.id = FNDINM_SLOT_ID;
       dropdown.appendChild(fndInmSlot);
+      var fndAgSlot = document.createElement('div');
+      fndAgSlot.id = FNDAG_SLOT_ID;
+      dropdown.appendChild(fndAgSlot);
     }
 
     getMenuItems().forEach(function (item) {
@@ -979,6 +988,19 @@
     return slot;
   }
 
+  // Igual que reserveFndInmSlot pero para "Buscar agentes": va después del
+  // slot de inmuebles (ambos antes de los links sueltos de addToolboxLinks).
+  function reserveFndAgSlot() {
+    var existing = document.getElementById(FNDAG_SLOT_ID);
+    if (existing) return existing;
+    var toolbox = document.getElementById(TOOLBOX_BOX_ID);
+    if (!toolbox) return null;
+    var slot = document.createElement('div');
+    slot.id = FNDAG_SLOT_ID;
+    toolbox.appendChild(slot);
+    return slot;
+  }
+
   function addToolboxLinks() {
     if (document.getElementById(TOOLBOX_LINKS_ID)) return 1; // ya agregados
 
@@ -1049,6 +1071,47 @@
     });
   }
 
+  function loadFndAgScript(cb) {
+    if (window.STT_FND_AG && typeof window.STT_FND_AG.mount === 'function') {
+      cb();
+      return;
+    }
+    if (fndAgLoading) {
+      document.addEventListener('stt:fndag-loaded', function onLoaded() {
+        document.removeEventListener('stt:fndag-loaded', onLoaded);
+        cb();
+      });
+      return;
+    }
+    fndAgLoading = true;
+    var script = document.createElement('script');
+    script.src = FNDAG_SCRIPT_URL;
+    script.async = true;
+    script.onload = function () {
+      fndAgLoading = false;
+      document.dispatchEvent(new CustomEvent('stt:fndag-loaded'));
+      cb();
+    };
+    script.onerror = function () {
+      fndAgLoading = false;
+      console.error('[menuUser] No se pudo cargar fndAgente.js desde', FNDAG_SCRIPT_URL);
+    };
+    document.head.appendChild(script);
+  }
+
+  // "Buscar agentes" (fndAgente.js): mismo gate que "Buscar Inmuebles"
+  // (función de asesor, el backend responde 403 sin_tiempo sin hasTime).
+  function mountFndAg(usuario, mode) {
+    if (!usuario || !usuario.hasTime) return;
+    loadFndAgScript(function () {
+      if (!window.STT_FND_AG || typeof window.STT_FND_AG.mount !== 'function') return;
+      var slot = document.getElementById(FNDAG_SLOT_ID);
+      if (!slot) return;
+      var variant = mode === 'toolbox' ? 'toolbox' : 'standalone';
+      window.STT_FND_AG.mount(slot, usuario, { variant: variant });
+    });
+  }
+
   // ------------------------------------------------------------------
   // Inicialización
   // ------------------------------------------------------------------
@@ -1090,6 +1153,7 @@
       // quede arriba de los links sueltos (addToolboxLinks se agrega
       // siempre después, ver reserveFndInmSlot()).
       reserveFndInmSlot();
+      reserveFndAgSlot();
       n = addToolboxLinks();
       // El avatar del header es el trigger del panel: el menú completo vive
       // adentro. Si la página no tiene slot (raro en la home) el panel sigue
@@ -1112,6 +1176,8 @@
 
     // fndInm.js: independiente del modo (cta/toolbox); ver mountFndInm().
     mountFndInm(detail.usuario, mode);
+    // fndAgente.js ("Buscar agentes"): mismo criterio, ver mountFndAg().
+    mountFndAg(detail.usuario, mode);
   }
 
   // Fase 1.3: CTA de login Buddy cuando el usuario no está logueado.

@@ -1,0 +1,459 @@
+/**
+ * fndAgente.js — Statetty
+ * -----------------------------------------------------------------------
+ * Widget «🧑‍💼 Buscar agentes» del menú de usuario. Mismo contrato que
+ * fndInm.js: menuUser.js reserva el contenedor (slot en el dropdown —
+ * modo standalone — o sección del #toolbox — modo toolbox) y llama
+ * window.STT_FND_AG.mount(containerEl, usuario, { variant }).
+ *
+ * Contenido (igual en ambas variantes):
+ *   1. <select> de país (GET /statetty/agentes/paises; default = país
+ *      del usuario, mapeado nombre→ISO).
+ *   2. Input de texto libre + Buscar (y Enter). Vacío = modo explorar:
+ *      los agentes más activos del país elegido.
+ *   3. Resultados debajo: lista de tarjetas compactas → click abre la
+ *      ficha (GET /statetty/agentes/reporte/:id) en el mismo espacio;
+ *      un solo resultado abre la ficha directo.
+ *
+ * API pública para el respondedor (cajaAsistente.js):
+ *   STT_FND_AG.buscar(texto)          — busca con el país seleccionado.
+ *   STT_FND_AG.abrirYBuscar(texto)    — abre el contenedor, expande la
+ *                                       sección y dispara la búsqueda.
+ *
+ * Endpoints (todos authenticate + esAgenteActivo en nodeLab):
+ *   POST statetty/buscarAgentes {texto, pais}
+ *   GET  statetty/agentes/paises
+ *   GET  statetty/agentes/reporte/{id}
+ */
+(function () {
+  'use strict';
+
+  var SECTION_ID = 'fndAg-section';
+  var STYLE_ID = 'stt-fndag-styles';
+  var API = (window.STATETTY_CONFIG && STATETTY_CONFIG.WS_API_BASE) || 'https://api.statetty.com/api/';
+  var PAISES_FALLBACK = [{ codigo: 'BO', nombre: 'Bolivia' }, { codigo: 'PE', nombre: 'Perú' }];
+  var PAIS_A_ISO = { 'bolivia': 'BO', 'peru': 'PE', 'perú': 'PE' };
+
+  var _usuario = null;
+
+  // ------------------------------------------------------------------
+  // Auth (mismo criterio que fndInm.js: Bearer JWT Buddy)
+  // ------------------------------------------------------------------
+  function isJwtToken(value) {
+    return typeof value === 'string' &&
+      value.split('.').length === 3 &&
+      value.indexOf(' ') === -1;
+  }
+  function authHeaders(extra) {
+    var token = window.STT && typeof window.STT.getKey === 'function'
+      ? window.STT.getKey()
+      : (window.publicKey || null);
+    var h = extra ? Object.assign({}, extra) : {};
+    if (isJwtToken(token)) h['Authorization'] = 'Bearer ' + token;
+    return h;
+  }
+  function apiGet(path) {
+    return fetch(API + path, { headers: authHeaders() }).then(function (r) { return r.json(); });
+  }
+  function apiPost(path, body) {
+    return fetch(API + path, {
+      method: 'POST',
+      headers: authHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json(); });
+  }
+
+  // ------------------------------------------------------------------
+  // Utilidades
+  // ------------------------------------------------------------------
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = s == null ? '' : String(s);
+    return d.innerHTML;
+  }
+  function usd(n) {
+    return 'USD ' + Math.round(Number(n) || 0).toLocaleString('de-DE');
+  }
+  function waLink(numero) {
+    return 'https://wa.me/' + String(numero || '').replace(/\D/g, '');
+  }
+  function el(id) { return document.getElementById(id); }
+  function section() { return el(SECTION_ID); }
+
+  // ------------------------------------------------------------------
+  // Estilos (mínimos; paleta del toolbox / dropdown de menuUser)
+  // ------------------------------------------------------------------
+  function injectStyles() {
+    if (el(STYLE_ID)) return;
+    var css =
+      '#' + SECTION_ID + ',#' + SECTION_ID + ' *,#' + SECTION_ID + ' *::before,' +
+      '#' + SECTION_ID + ' *::after{box-sizing:border-box;}' +
+      '#' + SECTION_ID + '{color:#2b3a42;font-size:.85rem;}' +
+      '#' + SECTION_ID + ' .fndag-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px;}' +
+      '#' + SECTION_ID + ' .fndag-bar select{flex:0 0 auto;max-width:45%;}' +
+      '#' + SECTION_ID + ' .fndag-bar input{flex:1;min-width:110px;}' +
+      '#' + SECTION_ID + ' .fndag-res{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow-y:auto;}' +
+      '#' + SECTION_ID + ' .fndag-item{display:flex;gap:8px;align-items:center;padding:7px 8px;' +
+      'border:1px solid rgba(0,0,0,.12);border-radius:8px;cursor:pointer;background:#fff;}' +
+      '#' + SECTION_ID + ' .fndag-item:hover{border-color:#17baef;background:#f4fafd;}' +
+      '#' + SECTION_ID + ' .fndag-item img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#dde6ea;}' +
+      '#' + SECTION_ID + ' .fndag-item .fndag-avatar-fallback{width:38px;height:38px;border-radius:50%;flex:0 0 auto;' +
+      'background:#074f66;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;}' +
+      '#' + SECTION_ID + ' .fndag-item-txt{min-width:0;flex:1;}' +
+      '#' + SECTION_ID + ' .fndag-item-txt b{display:block;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+      '#' + SECTION_ID + ' .fndag-item-txt span{display:block;font-size:.75rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+      '#' + SECTION_ID + ' .fndag-item-n{flex:0 0 auto;font-size:.72rem;background:#e8f4fa;color:#074f66;' +
+      'border-radius:10px;padding:1px 7px;}' +
+      '#' + SECTION_ID + ' .fndag-ficha{border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff;padding:10px;}' +
+      '#' + SECTION_ID + ' .fndag-ficha-head{display:flex;gap:10px;align-items:center;margin-bottom:8px;}' +
+      '#' + SECTION_ID + ' .fndag-ficha-head img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#dde6ea;}' +
+      '#' + SECTION_ID + ' .fndag-ficha-head .fndag-avatar-fallback{width:56px;height:56px;border-radius:50%;background:#074f66;' +
+      'color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;}' +
+      '#' + SECTION_ID + ' .fndag-ficha-head b{font-size:.95rem;display:block;}' +
+      '#' + SECTION_ID + ' .fndag-ficha-head span{font-size:.76rem;opacity:.75;display:block;}' +
+      '#' + SECTION_ID + ' .fndag-phones{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;}' +
+      '#' + SECTION_ID + ' .fndag-phones a{display:inline-flex;align-items:center;gap:4px;text-decoration:none;' +
+      'border:1px solid #17baef;color:#074f66;border-radius:14px;padding:2px 10px;font-size:.78rem;background:#eaf7fd;}' +
+      '#' + SECTION_ID + ' .fndag-phones a:hover{background:#d3eefb;}' +
+      '#' + SECTION_ID + ' .fndag-bloque{margin:8px 0 0;font-size:.8rem;line-height:1.45;}' +
+      '#' + SECTION_ID + ' .fndag-bloque b{font-size:.78rem;opacity:.85;}' +
+      '#' + SECTION_ID + ' .fndag-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:6px;margin-top:6px;}' +
+      '#' + SECTION_ID + ' .fndag-stat{background:#f2f7fa;border-radius:8px;padding:5px 8px;text-align:center;}' +
+      '#' + SECTION_ID + ' .fndag-stat b{display:block;font-size:.9rem;}' +
+      '#' + SECTION_ID + ' .fndag-stat span{font-size:.68rem;opacity:.7;}' +
+      '#' + SECTION_ID + ' .fndag-barra{display:flex;align-items:center;gap:6px;font-size:.74rem;margin:2px 0;}' +
+      '#' + SECTION_ID + ' .fndag-barra i{display:block;height:8px;border-radius:4px;background:#17baef;min-width:2px;}' +
+      '#' + SECTION_ID + ' .fndag-barra em{font-style:normal;flex:0 0 88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
+      '#' + SECTION_ID + ' .fndag-barra b{flex:0 0 30px;text-align:right;font-weight:600;}' +
+      '#' + SECTION_ID + ' .fndag-nuevo{display:block;padding:4px 6px;border-radius:6px;text-decoration:none;color:#074f66;font-size:.78rem;}' +
+      '#' + SECTION_ID + ' .fndag-nuevo:hover{background:#f2f7fa;}' +
+      '#' + SECTION_ID + ' .fndag-tend{display:inline-block;margin-top:8px;border-radius:10px;padding:2px 10px;' +
+      'font-size:.74rem;background:#e6f6e8;color:#1c7c34;}' +
+      '#' + SECTION_ID + ' .fndag-tend.fndag-tend-baja{background:#fdeaea;color:#b03030;}' +
+      '#' + SECTION_ID + ' .fndag-msg{padding:8px 4px;font-size:.8rem;opacity:.8;}' +
+      '#' + SECTION_ID + ' .fndag-volver{background:none;border:none;color:#17baef;cursor:pointer;font-size:.78rem;padding:0 0 6px;}' +
+      // Standalone (dropdown del menú de usuario, fuera del mapa)
+      '#' + SECTION_ID + '.fndag-standalone{padding:2px 4px;}' +
+      '#' + SECTION_ID + ' .fndag-standalone-header{display:flex;align-items:center;gap:6px;width:100%;' +
+      'padding:8px 6px;cursor:pointer;font-weight:600;font-size:.85rem;color:#2b3a42;user-select:none;}' +
+      '#' + SECTION_ID + ' .fndag-standalone-caret{margin-left:auto;font-size:.7rem;transition:transform .15s ease;}' +
+      '#' + SECTION_ID + '.fndag-standalone-open .fndag-standalone-caret{transform:rotate(90deg);}' +
+      '#' + SECTION_ID + ' .fndag-standalone-body{display:none;padding:0 6px 8px;}' +
+      '#' + SECTION_ID + '.fndag-standalone-open .fndag-standalone-body{display:block;}';
+    var st = document.createElement('style');
+    st.id = STYLE_ID;
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  // ------------------------------------------------------------------
+  // Select de país
+  // ------------------------------------------------------------------
+  function paisPorDefecto(usuario) {
+    var p = String((usuario && usuario.pais) || '').toLowerCase().trim();
+    return PAIS_A_ISO[p] || 'BO';
+  }
+
+  function poblarPaises(defecto) {
+    var sel = el('fndag-pais');
+    if (!sel) return;
+    apiGet('statetty/agentes/paises').then(function (r) {
+      var lista = (r && r.ok && r.paises && r.paises.length) ? r.paises : PAISES_FALLBACK;
+      sel.innerHTML = lista.map(function (p) {
+        return '<option value="' + esc(p.codigo) + '"' + (p.codigo === defecto ? ' selected' : '') + '>' +
+          esc(p.nombre) + '</option>';
+      }).join('');
+    }).catch(function () {
+      sel.innerHTML = PAISES_FALLBACK.map(function (p) {
+        return '<option value="' + p.codigo + '"' + (p.codigo === defecto ? ' selected' : '') + '>' +
+          p.nombre + '</option>';
+      }).join('');
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // Resultados
+  // ------------------------------------------------------------------
+  function resEl() {
+    var sec = section();
+    return sec ? sec.querySelector('.fndag-res') : null;
+  }
+
+  function msg(html) {
+    var r = resEl();
+    if (r) r.innerHTML = '<div class="fndag-msg">' + html + '</div>';
+  }
+
+  function avatarHtml(foto, nombre, cls) {
+    if (foto) return '<img src="' + esc(foto) + '" alt="" loading="lazy" onerror="this.outerHTML=\'\'">';
+    var ini = String(nombre || '?').trim().charAt(0).toUpperCase() || '?';
+    return '<span class="fndag-avatar-fallback ' + (cls || '') + '">' + esc(ini) + '</span>';
+  }
+
+  function renderLista(resultados, count) {
+    var r = resEl();
+    if (!r) return;
+    var html = resultados.map(function (a) {
+      var detalle = [a.agencia, a.localidad].filter(Boolean).join(' · ') || 'Sin agencia';
+      return '<div class="fndag-item" data-agid="' + esc(a.id) + '" role="button" tabindex="0">' +
+        avatarHtml(a.foto, a.nombre) +
+        '<div class="fndag-item-txt"><b>' + esc(a.nombre || 'Sin nombre') + '</b>' +
+        '<span>' + esc(detalle) + '</span></div>' +
+        (a.inmueblesActivos ? '<span class="fndag-item-n">' + a.inmueblesActivos + ' activos</span>' : '') +
+        '</div>';
+    }).join('');
+    if (count > resultados.length) {
+      html += '<div class="fndag-msg">… y ' + (count - resultados.length) + ' más. Refina el texto para acotar.</div>';
+    }
+    r.innerHTML = html;
+    r.querySelectorAll('.fndag-item').forEach(function (it) {
+      function abrir() { ficha(it.getAttribute('data-agid'), true); }
+      it.addEventListener('click', abrir);
+      it.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); }
+      });
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // Ficha
+  // ------------------------------------------------------------------
+  function barra(it) {
+    var w = Math.max(2, Math.min(100, it.pct || 0));
+    return '<div class="fndag-barra"><em>' + esc(it.k) + '</em>' +
+      '<i style="width:' + w + '%"></i><b>' + (it.pct || 0) + '%</b></div>';
+  }
+
+  function fichaHtml(d) {
+    var a = d.agente || {}, st = d.stats || {};
+    var html = '<div class="fndag-ficha">';
+
+    html += '<div class="fndag-ficha-head">' + avatarHtml(a.foto, a.nombre) +
+      '<div style="min-width:0"><b>' + esc(a.nombre || 'Sin nombre') + '</b>' +
+      (d.agencia && d.agencia.nombre ? '<span>🏢 ' + esc(d.agencia.nombre) + '</span>' : '<span>Sin agencia registrada</span>') +
+      (d.perfil ? '<span>' + esc(d.perfil) + '</span>' : '') + '</div></div>';
+
+    if (d.phones && d.phones.length) {
+      html += '<div class="fndag-phones">' + d.phones.filter(function (p) { return p.numero; }).map(function (p) {
+        var digs = String(p.numero).replace(/\D/g, '');
+        return '<a href="' + waLink(p.numero) + '" target="_blank" rel="noopener">💬 ' + esc(p.numero) + '</a>' +
+          '<a href="tel:+' + digs + '">📞 Llamar</a>';
+      }).join('') + '</div>';
+    }
+
+    if (d.agencia && (d.agencia.direccion || (d.agencia.lat && d.agencia.lng))) {
+      html += '<div class="fndag-bloque">📍 ' + esc(d.agencia.direccion || [d.agencia.localidad, d.agencia.region].filter(Boolean).join(', '));
+      if (d.agencia.lat && d.agencia.lng) {
+        html += ' · <a href="https://www.google.com/maps?q=' + d.agencia.lat + ',' + d.agencia.lng +
+          '" target="_blank" rel="noopener">ver en el mapa</a>';
+      }
+      html += '</div>';
+    }
+
+    if (d.paralelas && d.paralelas.length) {
+      html += '<div class="fndag-bloque">🔗 También capta para: ' +
+        esc(d.paralelas.map(function (p) { return p.nombre; }).filter(Boolean).join(', ')) + '</div>';
+    }
+
+    html += '<div class="fndag-stats">';
+    var stats = [
+      [st.inmueblesTotal, 'inmuebles'], [st.inmueblesActivos, 'activos'],
+      [st.inmueblesVendidos, 'vendidos'], [st.inmueblesAlquilados, 'alquilados'],
+      [st.promedioCaptacionesMes ? st.promedioCaptacionesMes.toFixed(1) : null, 'captaciones/mes'],
+      [st.mesesActivo, 'meses registrados'],
+      [st.diasPromedioEnMercado ? Math.round(st.diasPromedioEnMercado) : null, 'días en mercado'],
+    ];
+    stats.forEach(function (s) {
+      if (s[0] == null || s[0] === 0) return;
+      html += '<div class="fndag-stat"><b>' + esc(s[0]) + '</b><span>' + s[1] + '</span></div>';
+    });
+    html += '</div>';
+
+    if (st.ticketMin || st.ticketMax) {
+      html += '<div class="fndag-bloque">💵 Ticket venta: ' + usd(st.ticketMin) + ' – ' + usd(st.ticketMax) +
+        ' (mediana ' + usd(st.ticketMediana) + ')</div>';
+    }
+
+    var c = d.cartera || {};
+    if ((c.tipos && c.tipos.length) || (c.negocios && c.negocios.length)) {
+      html += '<div class="fndag-bloque"><b>🏘️ Cartera</b>';
+      (c.tipos || []).slice(0, 5).forEach(function (t) { html += barra(t); });
+      (c.negocios || []).forEach(function (t) { html += barra(t); });
+      if (c.zonasTop && c.zonasTop[0]) html += '<div style="margin-top:2px">Zona principal: ' + esc(c.zonasTop[0].zona) + '</div>';
+      html += '</div>';
+    }
+
+    if (d.nuevos && d.nuevos.length) {
+      html += '<div class="fndag-bloque"><b>🆕 Nuevos este mes (' + d.nuevos.length + ')</b>' +
+        d.nuevos.map(function (p) {
+          return '<a class="fndag-nuevo" href="/inmueble/' + encodeURIComponent(p._id) + '" target="_blank" rel="noopener">' +
+            esc(p.tipoInmueble || 'Inmueble') + ' en ' + esc(String(p.tipoNegocio || '—').toLowerCase()) +
+            ' · ' + usd(p.precio) + ' · ' + esc(p.zona || '—') + '</a>';
+        }).join('') + '</div>';
+    }
+
+    if (d.tendencia) {
+      var signo = d.tendencia.variacion >= 0 ? '+' : '';
+      html += '<span class="fndag-tend' + (d.tendencia.variacion < 0 ? ' fndag-tend-baja' : '') + '">📈 ' +
+        d.tendencia.nuevosCount + ' este mes vs. ' + Number(d.tendencia.promedioMes).toFixed(1) +
+        ' promedio (' + signo + d.tendencia.variacion + '%)</span>';
+    }
+
+    html += '</div>';
+    return html;
+  }
+
+  var _ultimaLista = null;
+  function ficha(id, conVolver) {
+    if (!id) return;
+    msg('Cargando ficha…');
+    apiGet('statetty/agentes/reporte/' + encodeURIComponent(id)).then(function (r) {
+      var res = resEl();
+      if (!res) return;
+      if (!r || !r.ok || !r.data) {
+        res.innerHTML = '<div class="fndag-msg">No se pudo cargar la ficha de este agente.</div>';
+        return;
+      }
+      res.innerHTML =
+        (conVolver && _ultimaLista ? '<button type="button" class="fndag-volver">← Volver a la lista</button>' : '') +
+        fichaHtml(r.data);
+      var btn = res.querySelector('.fndag-volver');
+      if (btn) btn.addEventListener('click', function () {
+        renderLista(_ultimaLista.resultados, _ultimaLista.count);
+      });
+    }).catch(function () { msg('Error de conexión cargando la ficha.'); });
+  }
+
+  // ------------------------------------------------------------------
+  // Búsqueda
+  // ------------------------------------------------------------------
+  function buscar(texto) {
+    var input = el('fndag-texto'), sel = el('fndag-pais');
+    var q = (texto != null ? texto : (input && input.value) || '').trim();
+    if (input && texto != null) input.value = q;
+    var pais = sel ? sel.value : '';
+    msg('Buscando…');
+    return apiPost('statetty/buscarAgentes', { texto: q, pais: pais }).then(function (r) {
+      if (!r || !r.ok) {
+        msg(r && r.error === 'sin_tiempo'
+          ? 'El buscador de agentes requiere una cuenta con tiempo activo.'
+          : 'No se pudo buscar (' + esc(r && r.error || 'error') + ').');
+        return;
+      }
+      if (!r.resultados || !r.resultados.length) {
+        _ultimaLista = null;
+        msg('Sin coincidencias' + (q ? ' para «' + esc(q) + '»' : ' en este país') + '.');
+        return;
+      }
+      if (r.resultados.length === 1) {
+        _ultimaLista = null;
+        ficha(r.resultados[0].id, false);
+        return;
+      }
+      _ultimaLista = { resultados: r.resultados, count: r.count };
+      renderLista(r.resultados, r.count);
+    }).catch(function () { msg('Error de conexión buscando agentes.'); });
+  }
+
+  // ------------------------------------------------------------------
+  // Construcción
+  // ------------------------------------------------------------------
+  function buildBody(usuario) {
+    var body = document.createElement('div');
+    body.innerHTML =
+      '<div class="fndag-bar">' +
+        '<select id="fndag-pais" aria-label="País"><option value="' + paisPorDefecto(usuario) + '">…</option></select>' +
+        '<input type="text" id="fndag-texto" placeholder="nombre, agencia, teléfono…" aria-label="Buscar agente">' +
+        '<button type="button" id="fndag-btn">Buscar</button>' +
+      '</div>' +
+      '<div class="fndag-res"></div>';
+
+    var input = body.querySelector('#fndag-texto');
+    body.querySelector('#fndag-btn').addEventListener('click', function () { buscar(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); buscar(); }
+    });
+    // Selects/inputs dentro del menú no deben cerrar el dropdown ni el
+    // acordeón del toolbox al hacer click.
+    body.addEventListener('click', function (e) { e.stopPropagation(); });
+    return body;
+  }
+
+  function buildSection(usuario, opts) {
+    var variant = (opts && opts.variant === 'standalone') ? 'standalone' : 'toolbox';
+    var section = document.createElement('div');
+    section.id = SECTION_ID;
+
+    if (variant === 'toolbox') {
+      section.className = 'section';
+      var header = document.createElement('div');
+      header.className = 'section-header';
+      header.textContent = '🧑‍💼 Buscar agentes';
+      var body = document.createElement('div');
+      body.className = 'section-body';
+      body.appendChild(buildBody(usuario));
+      section.appendChild(header);
+      section.appendChild(body);
+    } else {
+      section.className = 'fndag-standalone';
+      var header = document.createElement('div');
+      header.className = 'fndag-standalone-header';
+      header.setAttribute('role', 'button');
+      header.setAttribute('tabindex', '0');
+      header.setAttribute('aria-expanded', 'false');
+      header.innerHTML = '<span>🧑‍💼 Buscar agentes</span><span class="fndag-standalone-caret">▸</span>';
+      var body = document.createElement('div');
+      body.className = 'fndag-standalone-body';
+      body.appendChild(buildBody(usuario));
+      function toggle() {
+        var open = section.classList.toggle('fndag-standalone-open');
+        header.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      header.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+      header.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+      section.appendChild(header);
+      section.appendChild(body);
+    }
+    return section;
+  }
+
+  // ------------------------------------------------------------------
+  // API pública
+  // ------------------------------------------------------------------
+  function mount(containerEl, usuario, opts) {
+    if (document.getElementById(SECTION_ID)) return false;
+    if (!containerEl) containerEl = document.getElementById('toolbox');
+    if (!containerEl) return false;
+    injectStyles();
+    _usuario = usuario || null;
+    containerEl.appendChild(buildSection(usuario, opts));
+    poblarPaises(paisPorDefecto(usuario));
+    return true;
+  }
+
+  // Abre el contenedor (toolbox o dropdown ya abierto por quien llama),
+  // expande la sección y dispara la búsqueda. Punto de entrada del
+  // comando {cmd:buscar_agentes:...} del respondedor.
+  function abrirYBuscar(texto) {
+    var sec = section();
+    if (!sec) return;
+    if (sec.classList.contains('section')) {
+      // Acordeón del toolbox: mismo efecto que el click en .section-header
+      // (mapa.js delega el toggle en document; agregamos .active directo).
+      document.querySelectorAll('#toolbox .section').forEach(function (s) { s.classList.remove('active'); });
+      sec.classList.add('active');
+    } else {
+      sec.classList.add('fndag-standalone-open');
+    }
+    var input = el('fndag-texto');
+    if (input) { input.value = texto || ''; input.focus(); }
+    buscar(texto || '');
+  }
+
+  window.STT_FND_AG = window.STT_FND_AG || {};
+  window.STT_FND_AG.mount = mount;
+  window.STT_FND_AG.buscar = buscar;
+  window.STT_FND_AG.abrirYBuscar = abrirYBuscar;
+})();

@@ -87,6 +87,14 @@
           case 'buscar': input.value = c.param || input.value; pasar = true; form.dispatchEvent(new Event('submit', {cancelable: true})); break;
           case 'resaltar': resaltar(c.param); break;
           case 'globo': globo('👆', c.param); resaltar(c.param); break;
+          case 'buscar_agentes':
+            if (window.STT_FND_AG && STT_FND_AG.abrirYBuscar) {
+              if (window.STT_TOOLBOX && STT_TOOLBOX.abrir) STT_TOOLBOX.abrir();
+              STT_FND_AG.abrirYBuscar(c.param || '');
+            } else {
+              globo('El buscador de agentes está en tu menú de usuario (requiere cuenta con tiempo activo).');
+            }
+            break;
         }
       } catch (e) {}
     });
