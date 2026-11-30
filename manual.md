@@ -807,9 +807,9 @@ permalink: /manual/
         <p>Abre <strong>Buscar agentes</strong> en el menú de usuario: el país ya viene marcado con el
         tuyo y en la caja escribes lo que tengas a mano — un nombre, la inmobiliaria, un celular. Si
         dejas el texto vacío, la búsqueda te muestra los agentes con más captaciones de ese país.</p>
-        <p>Si hay varias coincidencias verás la lista; al tocar una se abre su ficha con foto, agencia,
-        teléfonos con botón directo a WhatsApp, sus estadísticas y sus captaciones del mes. Si solo hay
-        una, la ficha se abre directo.</p>
+        <p>Si hay varias coincidencias verás la lista; al tocar una se abre su ficha con foto, agencia
+        (con su pin en el mapa de Statetty), teléfonos con botón directo a WhatsApp, sus estadísticas y
+        sus captaciones del mes. Si solo hay una, la ficha se abre directo.</p>
         <p>Desde la caja del mapa también funciona: escribe «agente» seguido del nombre (por ejemplo
         «agente pérez») y el buscador se abre solo con el resultado cargado.</p>
       </div>

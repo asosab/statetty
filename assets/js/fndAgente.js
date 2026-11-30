@@ -130,7 +130,12 @@
       '#' + SECTION_ID + ' .fndag-tend{display:inline-block;margin-top:8px;border-radius:10px;padding:2px 10px;' +
       'font-size:.74rem;background:#e6f6e8;color:#1c7c34;}' +
       '#' + SECTION_ID + ' .fndag-tend.fndag-tend-baja{background:#fdeaea;color:#b03030;}' +
+      '#' + SECTION_ID + ' .fndag-egg-cv{line-height:1.5;}' +
+      '#' + SECTION_ID + ' .fndag-egg-badge{display:inline-block;margin-top:2px;background:#074f66;color:#fff;' +
+      'border-radius:10px;padding:1px 8px;font-size:.7rem;font-weight:600;opacity:1 !important;}' +
       '#' + SECTION_ID + ' .fndag-msg{padding:8px 4px;font-size:.8rem;opacity:.8;}' +
+      // Pin de agencia sobre el mapa Leaflet (vive fuera de la sección)
+      '.fndag-pin{font-size:24px;line-height:30px;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.45);}' +
       '#' + SECTION_ID + ' .fndag-volver{background:none;border:none;color:#17baef;cursor:pointer;font-size:.78rem;padding:0 0 6px;}' +
       // Standalone (dropdown del menú de usuario, fuera del mapa)
       '#' + SECTION_ID + '.fndag-standalone{padding:2px 4px;}' +
@@ -235,17 +240,14 @@
 
     if (d.phones && d.phones.length) {
       html += '<div class="fndag-phones">' + d.phones.filter(function (p) { return p.numero; }).map(function (p) {
-        var digs = String(p.numero).replace(/\D/g, '');
-        return '<a href="' + waLink(p.numero) + '" target="_blank" rel="noopener">💬 ' + esc(p.numero) + '</a>' +
-          '<a href="tel:+' + digs + '">📞 Llamar</a>';
+        return '<a href="' + waLink(p.numero) + '" target="_blank" rel="noopener">💬 ' + esc(p.numero) + '</a>';
       }).join('') + '</div>';
     }
 
     if (d.agencia && (d.agencia.direccion || (d.agencia.lat && d.agencia.lng))) {
       html += '<div class="fndag-bloque">📍 ' + esc(d.agencia.direccion || [d.agencia.localidad, d.agencia.region].filter(Boolean).join(', '));
       if (d.agencia.lat && d.agencia.lng) {
-        html += ' · <a href="https://www.google.com/maps?q=' + d.agencia.lat + ',' + d.agencia.lng +
-          '" target="_blank" rel="noopener">ver en el mapa</a>';
+        html += ' · <a href="#" class="fndag-vermapa">ver en el mapa</a>';
       }
       html += '</div>';
     }
@@ -303,6 +305,82 @@
     return html;
   }
 
+  // ------------------------------------------------------------------
+  // Pin de la agencia en el mapa de Statetty (no se sale a Google Maps)
+  // ------------------------------------------------------------------
+  var _pinAg = null;
+  function pinAgenciaMapa(lat, lng, titulo, detalle) {
+    if (!window.map || !window.L) return false;
+    try { if (_pinAg) window.map.removeLayer(_pinAg); } catch (e) {}
+    _pinAg = window.L.marker([lat, lng], {
+      icon: window.L.divIcon({
+        className: 'fndag-pin', html: '🏢',
+        iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -26]
+      })
+    }).addTo(window.map);
+    _pinAg.bindPopup('<b>' + esc(titulo || 'Agencia') + '</b>' + (detalle ? '<br>' + esc(detalle) : ''));
+    var z = (window.map.getZoom && window.map.getZoom()) || 0;
+    window.map.flyTo([lat, lng], Math.max(z, 16), { duration: 1.2 });
+    setTimeout(function () { if (_pinAg) _pinAg.openPopup(); }, 1250);
+    return true;
+  }
+
+  // Variante standalone fuera del mapa: enlace profundo a la portada.
+  // STT_GEO ya centra con ?lat&lng&z; ?pin= es la etiqueta del marcador
+  // que intentarPinDeUrl() pinta cuando el mapa termina de cargar.
+  function urlMapaAgencia(ag) {
+    var txt = ag.nombre || 'Agencia';
+    var dir = ag.direccion || [ag.localidad, ag.region].filter(Boolean).join(', ');
+    return '/?lat=' + ag.lat + '&lng=' + ag.lng + '&z=16&pin=' +
+      encodeURIComponent(txt + (dir ? ' · ' + dir : ''));
+  }
+
+  function intentarPinDeUrl(intentos) {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var lat = parseFloat(q.get('lat')), lng = parseFloat(q.get('lng'));
+      var txt = q.get('pin');
+      if (!isFinite(lat) || !isFinite(lng) || !txt) return;
+      if (!window.map || !window.L) {
+        if (intentos > 0) setTimeout(function () { intentarPinDeUrl(intentos - 1); }, 600);
+        return;
+      }
+      var parts = txt.split('·');
+      pinAgenciaMapa(lat, lng, (parts[0] || '').trim(), (parts.slice(1).join('·') || '').trim());
+    } catch (e) {}
+  }
+
+  // ------------------------------------------------------------------
+  // Huevo de pascua: el fundador no es asesor — su ficha es su perfil.
+  // ------------------------------------------------------------------
+  var FUNDADOR_DIGS = '74189700';
+  function esFundador(d) {
+    try {
+      var nom = String((d.agente && d.agente.nombre) || '')
+        .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (/alejandro\s+sosa/.test(nom)) return true;
+      return (d.phones || []).some(function (p) {
+        return String(p.numero || '').replace(/\D/g, '').indexOf(FUNDADOR_DIGS) !== -1;
+      });
+    } catch (e) { return false; }
+  }
+
+  function eggHtml() {
+    return '<div class="fndag-ficha">' +
+      '<div class="fndag-ficha-head"><img src="/assets/images/asosab.jpg" alt="Alejandro Sosa Briceño">' +
+      '<div style="min-width:0"><b>Alejandro Sosa Briceño</b>' +
+      '<span class="fndag-egg-badge">CEO y fundador de Statetty</span></div></div>' +
+      '<div class="fndag-phones">' +
+      '<a href="https://wa.me/59174189700" target="_blank" rel="noopener">💬 +591 74189700</a></div>' +
+      '<div class="fndag-bloque fndag-egg-cv">Ingeniero de software y constructor de productos. ' +
+      'Fundó Statetty en 2024 para poner los datos del mercado al servicio de los agentes. ' +
+      'Fue asesor asociado de RE/MAX Central Bolivia, cofundó GrazePoint (premio «App with the ' +
+      'Greatest Local Impact» del NASA Space Apps Challenge 2026) y dirigió el call center del ' +
+      'Gobierno Municipal de Santa Cruz durante la pandemia.</div>' +
+      '<a class="fndag-nuevo" href="https://asosab.github.io/cv/" target="_blank" rel="noopener">Currículum completo →</a>' +
+      '</div>';
+  }
+
   var _ultimaLista = null;
   function ficha(id, conVolver) {
     if (!id) return;
@@ -316,10 +394,18 @@
       }
       res.innerHTML =
         (conVolver && _ultimaLista ? '<button type="button" class="fndag-volver">← Volver a la lista</button>' : '') +
-        fichaHtml(r.data);
+        (esFundador(r.data) ? eggHtml() : fichaHtml(r.data));
       var btn = res.querySelector('.fndag-volver');
       if (btn) btn.addEventListener('click', function () {
         renderLista(_ultimaLista.resultados, _ultimaLista.count);
+      });
+      var lnk = res.querySelector('.fndag-vermapa');
+      if (lnk) lnk.addEventListener('click', function (e) {
+        e.preventDefault();
+        var ag = r.data.agencia || {};
+        if (!pinAgenciaMapa(ag.lat, ag.lng, ag.nombre, ag.direccion)) {
+          window.location.href = urlMapaAgencia(ag);
+        }
       });
     }).catch(function () { msg('Error de conexión cargando la ficha.'); });
   }
@@ -430,6 +516,7 @@
     _usuario = usuario || null;
     containerEl.appendChild(buildSection(usuario, opts));
     poblarPaises(paisPorDefecto(usuario));
+    intentarPinDeUrl(8);
     return true;
   }
 
