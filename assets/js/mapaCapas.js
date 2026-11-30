@@ -504,6 +504,7 @@
     if (c.copa != null) partes.push('copa satélite ' + c.copa + ' %');
     if (c.gvi != null) partes.push('verde en calle ' + c.gvi + (c.gviPuntos ? ' (' + c.gviPuntos + ' obs.)' : ''));
     if (c.arboles) partes.push(c.arboles + ' árboles censados');
+    if (c.lst != null) partes.push('superficie ' + c.lst + ' °C');
     if (!partes.length) return 'sin detalle';
     return partes.join(' · ');
   }
