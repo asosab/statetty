@@ -294,6 +294,7 @@ $(document).ready(function () {
       else if ((fullUrl || '').includes("infocasas.com"))     brand = 'ic';
       else if ((fullUrl || '').includes("santa-cruz.estate")) brand = 'sce';
       else if ((fullUrl || '').includes("bolivia.kw.com"))     brand = 'kw';
+      else if ((fullUrl || '').includes("tubalcon"))           brand = 'tubalcon';
       else brand = 'statetty';
 
       var icon = new L.Icon({

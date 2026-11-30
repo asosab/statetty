@@ -35,7 +35,7 @@
   var TOP_N=10;
   var SIN_PAIS='__sin_pais__', SIN_INMOB='__sin_inmob__', SIN_AG='__sin__';
   var PAISES={BO:'Bolivia',PE:'Perú'};
-  var MARCAS={remax:'RE/MAX',c21:'Century 21',uc:'Ultra Casas',ic:'InfoCasas',kw:'Keller Williams',bieni:'Bien Inmuebles',bien:'Bien Inmuebles',idi:'IDI',sce:'Santa Cruz Estate',capital:'Capital Corporación',si:'Sin Intermediarios',laenc:'La Encontré',nexoi:'Nexo Inmobiliario',houstyle:'Houstyle',uno:'Uno',elfaro:'El Faro',statetty:'Statetty'};
+  var MARCAS={remax:'RE/MAX',c21:'Century 21',uc:'Ultra Casas',ic:'InfoCasas',kw:'Keller Williams',bieni:'Bien Inmuebles',bien:'Bien Inmuebles',idi:'IDI',sce:'Santa Cruz Estate',capital:'Capital Corporación',si:'Sin Intermediarios',laenc:'La Encontré',nexoi:'Nexo Inmobiliario',houstyle:'Houstyle',uno:'Uno',elfaro:'El Faro',tub:'Tu Balcón',statetty:'Statetty'};
 
   function etiquetaMes(ym){
     var p=String(ym).split('-');

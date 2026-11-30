@@ -194,7 +194,7 @@ var PUNTEROS = {
   bo_ic: 'ic', pe_ic: 'ic',
   bo_capital: 'capital', bo_kw: 'kw', bo_sce: 'sce',
   bo_si: 'si', pe_laenc: 'laenc', pe_nexoi: 'nexoi',
-  bo_houstyle: 'houstyle'
+  bo_houstyle: 'houstyle', bo_tub: 'tubalcon'
 };
 
 // Marcas chicas: sin brocker propio en la BD, se reconocen por otros medios.
@@ -237,6 +237,7 @@ function _marcaPorUrl(hay) {
   if (hay.indexOf('laencontre.com') > -1) return 'laenc';
   if (hay.indexOf('nexoinmobiliario.pe') > -1) return 'nexoi';
   if (hay.indexOf('kw.com') > -1 || hay.indexOf('kwbolivia.com') > -1) return 'kw';
+  if (hay.indexOf('tubalcon') > -1) return 'tubalcon';
   return null;
 }
 
