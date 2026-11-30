@@ -4,7 +4,7 @@ title: "El índice verde de Santa Cruz, explicado como un paper"
 date: 2026-11-30
 categories: investigacion, metodologia
 comments: true
-description: "Método completo del índice verde de Statetty: medición satelital de copas, medición callejera sobre 3.400 panoramas, la escala del índice y lo que encontramos en los 16 distritos de Santa Cruz. Acceso libre."
+description: "Método completo del índice verde de Statetty: medición satelital de copas, medición callejera sobre 3.400 panoramas, la escala del índice y lo que encontramos en los 16 distritos de Santa Cruz."
 image: "posts/2026-11-30-indice-verde-paper-mapa.png"
 tags: [statetty, indice verde, metodologia, santa cruz, investigacion, datos abiertos]
 published: true
@@ -12,9 +12,7 @@ published: true
 
 ![Mapa del índice verde compuesto de Santa Cruz de la Sierra: cada hexágono es una zona de la ciudad coloreada de rojo a verde según su índice](/assets/images/posts/2026-11-30-indice-verde-paper-mapa.png)
 
-Este es el paper del índice verde. No va a una revista: va aquí, abierto, para que cualquiera pueda leer cómo se midió, con qué datos y qué límites tiene. Todo lo que se describe ya corre en Statetty — en el mapa, en la ficha de cada inmueble y en el buscador.
-
-**Resumen.** Medimos el verde urbano de Santa Cruz de la Sierra por dos vías que no se parecen: la copa arbórea vista desde el satélite y el verde que un peatón tiene delante. Cruzamos ambas en un índice de 0 a 100 por zona de la ciudad. La medición satelital cubrió los 16 distritos; la callejera analizó 3.443 panoramas en 15 de ellos. El resultado principal: donde el satélite ve mucho verde, la calle no siempre lo confirma — la correlación entre ambas medidas es débil (r = 0,39) y eso, justamente, es lo que hace útil medir las dos.
+Medimos el verde urbano de Santa Cruz de la Sierra por dos vías que no se parecen: la copa arbórea vista desde el satélite y el verde que un peatón tiene delante. Cruzamos ambas en un índice de 0 a 100 por zona de la ciudad. La medición satelital cubrió los 16 distritos; la callejera analizó 3.443 panoramas en 15 de ellos. El resultado principal: donde el satélite ve mucho verde, la calle no siempre lo confirma — la correlación entre ambas medidas es débil (r = 0,39) y eso, justamente, es lo que hace útil medir las dos.
 
 ## Dos verdes que no son el mismo
 
@@ -78,15 +76,6 @@ La correlación es r = 0,39: existe, pero es débil. Las zonas rojas son las int
 - La mediana anual favorece lo permanente; cultivos de ciclo corto cuentan menos de lo que un turista vería en febrero.
 - En el campo, «copa» incluye cultivo y monte; el índice está pensado para la mancha urbana, aunque medimos todo.
 - Un punto cada 100 metros deja huecos en pasajes peatonales y zonas sin calle registrada en OSM.
-
-## Acceso libre
-
-Todo esto ya está disponible sin pagar nada ni registrarse:
-
-- En el **mapa**, menú Capas: «Verde satélite» y «Verde en calle» se pueden superponer para comparar.
-- En la **ficha de cada inmueble**, la línea «Verde de la zona» con su percentil frente a la ciudad.
-- En el **buscador**, los deslizantes «Verde de copas mínimo» y «Verde en calle mínimo» para filtrar inmuebles por entorno.
-- Dos endpoints públicos: `/api/statetty/verde/celdas` (los datos por zona dentro de un rectángulo) y `/api/statetty/verde/punto` (la zona de una coordenada con su percentil).
 
 La ciudad próxima será Lima; la cadena ya corre distrito por distrito y el método es el mismo. Si te dedicas a esto y quieres los datos crudos por celda, escríbenos.
 
