@@ -1,0 +1,173 @@
+---
+layout: default
+title: Radar de requerimientos
+description: Demanda declarada en grupos de WhatsApp de inmuebles — qué se busca, dónde y con qué presupuesto, semana a semana.
+---
+
+<style>
+  .radar-wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px; font-family: 'Lato', sans-serif; color: #334155; }
+  .radar-wrap h1 { font-family: 'Montserrat', sans-serif; color: #074f66; font-size: 1.9rem; margin-bottom: 4px; }
+  .radar-sub { color: #64748b; margin-bottom: 24px; }
+  .radar-kpis { display: flex; flex-wrap: wrap; gap: 14px; margin: 20px 0; }
+  .radar-kpi { flex: 1; min-width: 140px; background: #f5f7f9; border-radius: 12px; padding: 16px; text-align: center; }
+  .radar-kpi b { display: block; font-size: 1.6rem; color: #074f66; font-family: 'Montserrat', sans-serif; }
+  .radar-kpi span { color: #64748b; font-size: .85rem; }
+  .radar-card { background: #fff; border: 1px solid #e6e6e6; border-radius: 14px; padding: 18px; margin: 22px 0; }
+  .radar-card h2 { font-family: 'Montserrat', sans-serif; font-size: 1.15rem; color: #074f66; margin: 0 0 4px; }
+  .radar-card p.nota { color: #64748b; font-size: .88rem; margin: 0 0 10px; }
+  .radar-chart { width: 100%; min-height: 320px; }
+  .radar-barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .radar-barra select { padding: 7px 10px; border: 1px solid #d8dee2; border-radius: 8px; font-family: inherit; color: #334155; background: #fff; }
+  .radar-vacio { color: #94a3b8; text-align: center; padding: 60px 20px; }
+  #mapaMacro { height: 420px; border-radius: 12px; }
+  .radar-cta { text-align: center; margin: 28px 0; }
+  .radar-cta a { display: inline-block; background: #17baef; color: #fff; padding: 12px 30px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+</style>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<div class="radar-wrap">
+  <h1>Radar de requerimientos</h1>
+  <div class="radar-sub" id="radarSub">Cargando la semana…</div>
+
+  <div class="radar-kpis" id="radarKpis"></div>
+
+  <div class="radar-barra">
+    <label>Semana <select id="selSemana"></select></label>
+    <label>Presupuestos de <select id="selNegocio">
+      <option value="">todos los negocios</option>
+      <option value="alquiler">alquiler</option>
+      <option value="venta">venta</option>
+      <option value="anticretico">anticrético</option>
+    </select></label>
+  </div>
+
+  <div class="radar-card"><h2>Qué se busca</h2><p class="nota">Distribución por tipo de inmueble y operación, en porcentaje; el número al final son pedidos de la semana.</p><div id="g1" class="radar-chart"></div></div>
+  <div class="radar-card"><h2>Qué zonas aceleran o frenan</h2><p class="nota">El punto lleno marca la semana; el hueco, el ritmo de 30 días.</p><div id="g2" class="radar-chart"></div></div>
+  <div class="radar-card"><h2>Cuánto presupuestan</h2><p class="nota">Del percentil 25 al 75; la marca oscura es la mediana.</p><div id="g3" class="radar-chart"></div></div>
+  <div class="radar-card"><h2>Dónde se concentra</h2><p class="nota">Celdas de la ciudad con 5 o más pedidos en la semana. La intensidad pondera cada zona por su tamaño.</p><div id="mapaMacro"></div></div>
+  <div class="radar-card"><h2>Cómo viene la demanda</h2><p class="nota">Pedidos por semana y operación.</p><div id="g7" class="radar-chart"></div></div>
+  <div class="radar-card"><h2>Qué piden además del tipo</h2><div id="g4" class="radar-chart"></div></div>
+  <div class="radar-card"><h2>A qué hora se publica</h2><div id="g5" class="radar-chart"></div></div>
+  <div class="radar-card"><h2>Perfil de los grupos</h2><div id="g8" class="radar-chart" style="min-height:300px"></div></div>
+
+  <div class="radar-cta"><a href="/mapa/?capa=demandaWA">Ver la capa completa en el mapa</a></div>
+  <p class="nota" style="text-align:center;color:#94a3b8;font-size:.85rem;">
+    Es demanda declarada: lo que los asesores escriben en los grupos, no transacciones ni precios de cierre.
+    Las filas con menos de 5 pedidos no se publican.
+  </p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/h3-js@4.4.0/dist/h3-js.umd.js"></script>
+<script src="/assets/js/radarOpciones.js"></script>
+<script>
+(function () {
+  var charts = {}, mapa = null, capaMacro = null;
+  var datosSemanas = {}, semanaSel = null;
+
+  function cargarJSON(url) {
+    return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+
+  function montar(id, datos, opts) {
+    var el = document.getElementById(id);
+    if (!el || !window.echarts || !window.RadarOpciones) return;
+    var spec = RadarOpciones.opcion(id, datos, opts);
+    if (!spec) { el.parentNode.style.display = 'none'; return; }
+    el.parentNode.style.display = '';
+    el.style.height = Math.min(Math.max(spec.alto, 280), 560) + 'px';
+    if (charts[id]) charts[id].dispose();
+    charts[id] = echarts.init(el, null, { renderer: id === 'g5' ? 'canvas' : 'svg' });
+    charts[id].setOption(spec.option);
+  }
+
+  function kpis(r) {
+    var k = r.kpis || {}, c = r.calidad || {};
+    var html = '';
+    function t(v, e) { return '<div class="radar-kpi"><b>' + v + '</b><span>' + e + '</span></div>'; }
+    html += t(k.req7d != null ? k.req7d : '—', 'pedidos en 7 días');
+    html += t(k.varPct != null ? (k.varPct > 0 ? '+' : '') + k.varPct + '%' : '—', 'vs semana anterior');
+    html += t(k.promedio4s != null ? k.promedio4s : '—', 'promedio semanal 30d');
+    html += t(c.grupos != null ? c.grupos : '—', 'grupos estudiados');
+    document.getElementById('radarKpis').innerHTML = html;
+    document.getElementById('radarSub').textContent =
+      'Semana ' + (r.semana && r.semana.iso || '') + ' · ' + (r.semana ? r.semana.desde + ' a ' + r.semana.hasta : '') +
+      ' · ' + (c.requerimientosUnicos != null ? c.requerimientosUnicos + ' pedidos únicos' : '');
+  }
+
+  function mapaMacro(r) {
+    if (!window.L || !window.h3) return;
+    if (!mapa) {
+      mapa = L.map('mapaMacro').setView([-17.7833, -63.1821], 11);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(mapa);
+    }
+    if (capaMacro) { mapa.removeLayer(capaMacro); capaMacro = null; }
+    var celdas = r.macromapa || [];
+    if (!celdas.length) return;
+    var max = 0;
+    celdas.forEach(function (c) { if (c.nEq > max) max = c.nEq; });
+    capaMacro = L.layerGroup(celdas.map(function (c) {
+      var op = max ? 0.15 + 0.55 * (c.nEq / max) : 0.3;
+      var pol = L.polygon(h3.cellToBoundary(c.h3, true), {
+        color: '#074f66', weight: 1, fillColor: '#17baef', fillOpacity: op
+      });
+      pol.bindTooltip(c.n + ' pedidos');
+      return pol;
+    }));
+    capaMacro.addTo(mapa);
+    var b = celdas.reduce(function (acc, c) {
+      h3.cellToBoundary(c.h3, true).forEach(function (p) { acc.extend(p); });
+      return acc;
+    }, L.latLngBounds([]));
+    if (b.isValid()) mapa.fitBounds(b.pad(0.15));
+  }
+
+  function pintar() {
+    var r = datosSemanas[semanaSel];
+    if (!r) return;
+    kpis(r);
+    var negocio = document.getElementById('selNegocio').value || null;
+    montar('g1', r);
+    montar('g2', r);
+    montar('g3', r, { negocio: negocio });
+    montar('g4', r);
+    montar('g5', r);
+    montar('g8', r);
+    var semanas = Object.keys(datosSemanas).sort().map(function (k) { return datosSemanas[k]; });
+    montar('g7', { semanas: semanas });
+    mapaMacro(r);
+  }
+
+  cargarJSON('/assets/data/radar/index.json').then(function (idx) {
+    var lista = (idx && idx.semanas) || [];
+    if (!lista.length) {
+      document.getElementById('radarSub').textContent = 'Todavía no hay semanas publicadas. El primer radar sale el próximo lunes.';
+      document.querySelector('.radar-kpis').innerHTML = '<div class="radar-vacio">Sin datos todavía</div>';
+      return;
+    }
+    return Promise.all(lista.slice(-26).map(function (s) {
+      return cargarJSON('/assets/data/radar/' + s.archivo).then(function (d) {
+        if (d) datosSemanas[s.semana] = d;
+      });
+    })).then(function () {
+      var sel = document.getElementById('selSemana');
+      Object.keys(datosSemanas).sort().reverse().forEach(function (iso) {
+        var o = document.createElement('option');
+        o.value = iso; o.textContent = iso;
+        sel.appendChild(o);
+      });
+      semanaSel = Object.keys(datosSemanas).sort().reverse()[0];
+      sel.value = semanaSel;
+      sel.addEventListener('change', function () { semanaSel = sel.value; pintar(); });
+      document.getElementById('selNegocio').addEventListener('change', pintar);
+      pintar();
+    });
+  });
+
+  window.addEventListener('resize', function () {
+    Object.keys(charts).forEach(function (id) { charts[id].resize(); });
+  });
+})();
+</script>
