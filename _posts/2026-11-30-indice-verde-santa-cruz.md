@@ -85,6 +85,24 @@ Ojo con la escala: esto es temperatura de la superficie — lo que siente la pla
 
 Convertido a escenario: si los barrios con menos del 10 % de copa alcanzaran el 30–40 % — el umbral donde el enfriamiento de aire se vuelve sustancial según la literatura — ganarían de 2 a 3 °C de alivio en las horas calientes. Nuestro coeficiente (−0,5 °C por cada +10 %) queda por debajo del de la literatura (−0,9 °C por +10 % en siete ciudades estadounidenses): medimos la mediana anual completa, no solo los días más calurosos, que es cuando el efecto es mayor.
 
+## Santa Cruz contra el mundo
+
+La vara que usamos para la calle es la misma idea que el proyecto Treepedia del MIT aplicó a 34 ciudades del mundo. El podio de esa tabla: Tampa marca 36,1; Breda y Singapur empatan en 29,3; Oslo llega a 28,8; Sídney y Vancouver a 25,9. Y en la cola: París 8,8, Quito 10,8, São Paulo 11,7.
+
+Santa Cruz registra **7,8 de mediana** en verde de calle: la parte baja de la tabla, por debajo incluso de París, ciudad famosa por su cemento. Y sin embargo su mejor zona toca 27,5 — el nivel de Sídney y Vancouver. La ciudad no es un promedio plano; es un abismo entre barrios. Salvedad honesta: no es la misma máquina ni las mismas fotos que las del MIT, pero la brecha entre ciudades es más ancha que la diferencia entre métodos.
+
+Sudamérica ya tiene su propia radiografía: un estudio publicado en 2024 midió la copa urbana de 888 ciudades del continente con imágenes de alta resolución. Promedio: alrededor de 20 %, con extremos de 0,76 a 69,5 %. Solo 357 ciudades — la mitad de la población — superan ese 20 %. La mediana de copa de Santa Cruz ronda el 32 %, por encima del promedio continental.
+
+¿Y Lima? La capital menos verde de Sudamérica: 2,76 m² de áreas verdes por habitante contra los 9 que recomienda la OMS, con un déficit de 4.710 hectáreas y casi tres millones y medio de árboles que le faltan. De sus 43 distritos solo tres cumplen el estándar. Por eso es la próxima ciudad de la cadena.
+
+El arbolado, además, es negocio medible. En Portland, los árboles de vereda sumaron 8.870 dólares al precio de venta de las casas y les recortaron días de espera para venderse. En Perth, un solo árbol de hoja ancha en la acera valió 16.889 dólares australianos. En Sídney, un árbol a 10–20 metros del lote sube el precio unos 30.000 dólares — aunque pegado a la casa lo baja hasta 70.000. La prima promedio documentada ronda el 7 % del valor del inmueble.
+
+Ese idioma es el que el sector habló esta semana en su propia casa: el 26 de noviembre, en el 5to Congreso de Desarrollos e Inversiones Inmobiliarias en el Hotel Marriott, el ingeniero forestal Juan Emilio Bragado (Fundación ACUDE y Urbanizadora 360) presentó «Ciudades que respiran» — el arbolado como infraestructura que sube plusvalía y baja el consumo de aire acondicionado en torno a 30 %, no como decoración. El índice verde convierte ese argumento en número medible: zona por zona, proyecto por proyecto.
+
+Los urbanistas lo venían pidiendo hace años. Cecil Konijnendijk, el investigador más citado en bosques urbanos, lo resumió en la regla 3-30-300: cada casa debería poder ver 3 árboles, vivir en un barrio con 30 % de copa y tener un parque a menos de 300 metros. Su frase de cabecera: «los árboles son tan importantes como la vivienda, las calles o los negocios». Un análisis en *Nature Communications* sobre 2,5 millones de edificios en ocho ciudades mostró que casi todos incumplen el «30» — solo Singapur y Seattle pasan el umbral en más de un quinto de sus edificios. Y un estudio de Barcelona sobre 93 ciudades europeas estimó que alcanzar el 30 % de copa evitaría 2.644 muertes por calor cada verano: el 40 % de las atribuibles a la isla de calor.
+
+Santa Cruz ahora tiene su propia vara, con datos propios, en las tres medidas que importan: copa, calle y calor.
+
 ## Limitaciones, dichas de frente
 
 - **Las capturas de Google del centro son de 2014–2015.** Guardamos la fecha de cada panorama y quedan registradas; en zonas de expansión la cobertura es más reciente. Cuando Google renueve, repetimos.
@@ -96,4 +114,4 @@ Convertido a escenario: si los barrios con menos del 10 % de copa alcanzaran el 
 
 La ciudad próxima será Lima; la cadena ya corre distrito por distrito y el método es el mismo. Si te dedicas a esto y quieres los datos crudos por celda, escríbenos.
 
-*Fuentes y referencias: Sentinel-2 L2A vía catálogo STAC de Element 84; Landsat 8/9 Collection 2 L2 (banda térmica ST_B10) vía catálogo STAC de Microsoft Planetary Computer; red vial de OpenStreetMap vía Overpass; panoramas de Google Street View; escala GVI según el proyecto Treepedia del MIT Senseable City Lab; referencia de terreno: catastro visual de copas del distrito 11 de García-Paz; relación copa↔temperatura: Ziter et al. 2019 (PNAS) y Schwaab et al. 2021 (Nature Communications).*
+*Fuentes y referencias: Sentinel-2 L2A vía catálogo STAC de Element 84; Landsat 8/9 Collection 2 L2 (banda térmica ST_B10) vía catálogo STAC de Microsoft Planetary Computer; red vial de OpenStreetMap vía Overpass; panoramas de Google Street View; ranking GVI del proyecto Treepedia del MIT Senseable City Lab; copa urbana de 888 ciudades sudamericanas (ISPRS Journal of Photogrammetry and Remote Sensing, 2024); áreas verdes de Lima: INEI y La República (2026); valor inmobiliario del arbolado: Donovan & Butry 2010 (Portland), Pandit et al. 2013 (Perth), UTS 2026 (Sídney); regla 3-30-300: Konijnendijk (Journal of Forestry Research 2022) y Nature Communications 2024; mortalidad evitable con 30 % de copa: estudio de 93 ciudades europeas (Barcelona); referencia de terreno: catastro visual de copas del distrito 11 de García-Paz; relación copa↔temperatura: Ziter et al. 2019 (PNAS) y Schwaab et al. 2021 (Nature Communications); charla «Ciudades que respiran», Juan Emilio Bragado, 5to Congreso de Desarrollos e Inversiones Inmobiliarias, Santa Cruz, 26-nov-2026.*
