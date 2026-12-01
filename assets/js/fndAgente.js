@@ -461,6 +461,12 @@
       }
       var parts = txt.split('·');
       pinAgenciaMapa(lat, lng, (parts[0] || '').trim(), (parts.slice(1).join('·') || '').trim());
+      // El pin es efímero: se pinta una vez y se quita de la URL para que
+      // una recarga no lo vuelva a traer. lat/lng/z quedan — el mapa ya
+      // los consumió (y guarda su posición aparte, como siempre).
+      q.delete('pin');
+      var resto = q.toString();
+      try { history.replaceState(null, '', window.location.pathname + (resto ? '?' + resto : '')); } catch (e) {}
     } catch (e) {}
   }
 
