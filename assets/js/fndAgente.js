@@ -106,7 +106,7 @@
       'border-radius:10px;padding:1px 7px;}' +
       '#' + SECTION_ID + ' .fndag-ficha{border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff;padding:10px;}' +
       '#' + SECTION_ID + ' .fndag-ficha-head{display:flex;gap:10px;align-items:center;margin-bottom:8px;}' +
-      '#' + SECTION_ID + ' .fndag-ficha-head img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#dde6ea;}' +
+      '#' + SECTION_ID + ' .fndag-ficha-head img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#dde6ea;cursor:zoom-in;}' +
       '#' + SECTION_ID + ' .fndag-ficha-head .fndag-avatar-fallback{width:56px;height:56px;border-radius:50%;background:#074f66;' +
       'color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;}' +
       '#' + SECTION_ID + ' .fndag-ficha-head b{font-size:.95rem;display:block;}' +
@@ -187,6 +187,28 @@
   function msg(html) {
     var r = resEl();
     if (r) r.innerHTML = '<div class="fndag-msg">' + html + '</div>';
+  }
+
+  // Foto a pantalla completa ("modo cine"): el mismo overlay de las fotos
+  // de inmuebles — showFullImage vive en mapaToolbox.html; fuera del mapa
+  // se inyecta uno igual (#fndag-cine), un click lo cierra.
+  function fotoCine(src) {
+    if (!src) return;
+    if (typeof window.showFullImage === 'function') return window.showFullImage(src);
+    var ov = document.getElementById('fndag-cine');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'fndag-cine';
+      ov.style.cssText = 'display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;' +
+        'background:rgba(0,0,0,.9);z-index:99999;justify-content:center;align-items:center;cursor:pointer;';
+      var im = document.createElement('img');
+      im.style.cssText = 'max-width:95vw;max-height:95vh;object-fit:contain;';
+      ov.appendChild(im);
+      ov.addEventListener('click', function () { ov.style.display = 'none'; });
+      document.body.appendChild(ov);
+    }
+    ov.querySelector('img').src = src;
+    ov.style.display = 'flex';
   }
 
   function avatarHtml(foto, nombre, cls) {
@@ -399,6 +421,8 @@
       if (btn) btn.addEventListener('click', function () {
         renderLista(_ultimaLista.resultados, _ultimaLista.count);
       });
+      var fotoHead = res.querySelector('.fndag-ficha-head img');
+      if (fotoHead) fotoHead.addEventListener('click', function () { fotoCine(fotoHead.src); });
       var lnk = res.querySelector('.fndag-vermapa');
       if (lnk) lnk.addEventListener('click', function (e) {
         e.preventDefault();
