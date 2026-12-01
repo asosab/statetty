@@ -12,6 +12,12 @@ published: true
 
 ![El mapa de Statetty con la malla del índice verde activa sobre Santa Cruz de la Sierra: cada hexágono es una zona coloreada de rojo a verde según su índice, con anillos marcando el verde de calle](/assets/images/posts/2026-11-30-indice-verde-santa-cruz-mapa.jpg)
 
+¿Sin tiempo para leer? Este estudio también es el capítulo 22 de [Statetty Podcast](https://open.spotify.com/episode/0iS9xbjEwx9cPR7xdZwDgi) — sale al aire el miércoles 2 de diciembre a las 6 de la mañana:
+
+<iframe style="border-radius:8px" src="https://open.spotify.com/embed/episode/0iS9xbjEwx9cPR7xdZwDgi?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Podcast: El índice verde de Santa Cruz"></iframe>
+
+{% include nl-suscripcion.html %}
+
 Medimos el verde urbano de Santa Cruz de la Sierra por dos vías que no se parecen: la copa arbórea vista desde el satélite y el verde que un peatón tiene delante. Cruzamos ambas en un índice de 0 a 100 por zona de la ciudad. La medición satelital cubrió los 16 distritos; la callejera analizó 3.443 panoramas en 15 de ellos. El resultado principal: donde el satélite ve mucho verde, la calle no siempre lo confirma — la correlación entre ambas medidas es débil (r = 0,39) y eso, justamente, es lo que hace útil medir las dos. También medimos la temperatura de superficie por zona: la copa enfría (r = −0,74) y cada 10 puntos de copa valen medio grado menos.
 
 ## Dos verdes que no son el mismo
