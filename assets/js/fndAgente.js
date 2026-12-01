@@ -137,6 +137,21 @@
       // Pin de agencia sobre el mapa Leaflet (vive fuera de la sección)
       '.fndag-pin{font-size:24px;line-height:30px;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.45);}' +
       '#' + SECTION_ID + ' .fndag-volver{background:none;border:none;color:#17baef;cursor:pointer;font-size:.78rem;padding:0 0 6px;}' +
+      // Paginador + caja de exportación (solo admin)
+      '#' + SECTION_ID + ' .fndag-pager{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:4px 0;}' +
+      '#' + SECTION_ID + ' .fndag-pager button{min-width:26px;padding:2px 6px;border:1px solid rgba(0,0,0,.15);' +
+      'border-radius:6px;background:#fff;cursor:pointer;font-size:.78rem;color:#2b3a42;}' +
+      '#' + SECTION_ID + ' .fndag-pager button:hover{border-color:#17baef;}' +
+      '#' + SECTION_ID + ' .fndag-pager button.fndag-pag-act{background:#074f66;color:#fff;border-color:#074f66;}' +
+      '#' + SECTION_ID + ' .fndag-pager button:disabled{opacity:.35;cursor:default;}' +
+      '#' + SECTION_ID + ' .fndag-admin{border:1px dashed rgba(0,0,0,.2);border-radius:8px;background:#faf7ee;' +
+      'padding:6px 8px;font-size:.76rem;}' +
+      '#' + SECTION_ID + ' .fndag-admin b{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;opacity:.6;margin-bottom:4px;}' +
+      '#' + SECTION_ID + ' .fndag-admin button{margin-right:6px;padding:3px 10px;border:1px solid rgba(0,0,0,.18);' +
+      'border-radius:12px;background:#fff;cursor:pointer;font-size:.76rem;color:#2b3a42;}' +
+      '#' + SECTION_ID + ' .fndag-admin button:hover{border-color:#17baef;background:#f4fafd;}' +
+      '#' + SECTION_ID + ' .fndag-admin textarea{width:100%;margin-top:6px;min-height:110px;font-size:.74rem;' +
+      'border:1px solid rgba(0,0,0,.15);border-radius:6px;resize:vertical;background:#fff;}' +
       // Standalone (dropdown del menú de usuario, fuera del mapa)
       '#' + SECTION_ID + '.fndag-standalone{padding:2px 4px;}' +
       '#' + SECTION_ID + ' .fndag-standalone-header{display:flex;align-items:center;gap:6px;width:100%;' +
@@ -158,6 +173,14 @@
     var p = String((usuario && usuario.pais) || '').toLowerCase().trim();
     return PAIS_A_ISO[p] || 'BO';
   }
+
+  // Solo admin: hasta 100 resultados con paginador y caja de exportación.
+  // El servidor repite el chequeo (role admin) — esto solo oculta la UI.
+  function esAdmin() {
+    return !!(_usuario && _usuario.role === 'admin');
+  }
+  var POR_PAGINA_ADMIN = 20;
+  var _ultimaBusqueda = null; // {texto, pais} — lo reusan el paginador y las exportaciones
 
   function poblarPaises(defecto) {
     var sel = el('fndag-pais');
@@ -217,7 +240,7 @@
     return '<span class="fndag-avatar-fallback ' + (cls || '') + '">' + esc(ini) + '</span>';
   }
 
-  function renderLista(resultados, count) {
+  function renderLista(resultados, count, pagina, paginas) {
     var r = resEl();
     if (!r) return;
     var html = resultados.map(function (a) {
@@ -229,8 +252,22 @@
         (a.inmueblesActivos ? '<span class="fndag-item-n">' + a.inmueblesActivos + ' activos</span>' : '') +
         '</div>';
     }).join('');
-    if (count > resultados.length) {
+    var mostrados = Math.min(count || resultados.length, esAdmin() ? 100 : count || resultados.length);
+    if (!paginas && count > resultados.length) {
       html += '<div class="fndag-msg">… y ' + (count - resultados.length) + ' más. Refina el texto para acotar.</div>';
+    }
+    if (esAdmin() && paginas > 1) {
+      html += '<div class="fndag-pager">';
+      for (var p = 1; p <= paginas; p++) {
+        html += '<button type="button" data-pag="' + p + '"' +
+          (p === pagina ? ' class="fndag-pag-act"' : '') + (p === pagina ? ' disabled' : '') + '>' + p + '</button>';
+      }
+      html += '</div>';
+    }
+    if (esAdmin()) {
+      html += '<div class="fndag-admin"><b>Admin · ' + mostrados + ' de ' + count + '</b>' +
+        '<button type="button" data-exp="txt">📋 Lista texto</button>' +
+        '<button type="button" data-exp="csv">⬇ Contactos Google</button></div>';
     }
     r.innerHTML = html;
     r.querySelectorAll('.fndag-item').forEach(function (it) {
@@ -239,6 +276,61 @@
       it.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); }
       });
+    });
+    r.querySelectorAll('.fndag-pager button').forEach(function (b) {
+      b.addEventListener('click', function () { buscar(null, parseInt(b.getAttribute('data-pag'), 10)); });
+    });
+    r.querySelectorAll('.fndag-admin button').forEach(function (b) {
+      b.addEventListener('click', function () { exportarResultados(b.getAttribute('data-exp'), r); });
+    });
+  }
+
+  // Exportación admin: una sola llamada con porPagina=100 trae todo el
+  // resultado (con phoneNums); el texto lista «nombre — celular» y el CSV
+  // sigue el formato que importa Google Contacts.
+  function exportarResultados(modo, res) {
+    if (!_ultimaBusqueda) return;
+    var box = res.querySelector('.fndag-admin');
+    apiPost('statetty/buscarAgentes', {
+      texto: _ultimaBusqueda.texto, pais: _ultimaBusqueda.pais, pagina: 1, porPagina: 100
+    }).then(function (r2) {
+      var lista = (r2 && r2.ok && r2.resultados) || [];
+      if (!box) return;
+      var viejo = box.querySelector('textarea');
+      if (viejo) viejo.remove();
+      if (modo === 'txt') {
+        var lineas = lista.map(function (a) {
+          var cel = (a.phoneNums || []).join(' / ') || 'sin celular';
+          return (a.nombre || 'Sin nombre') + ' — ' + cel;
+        });
+        var ta = document.createElement('textarea');
+        ta.readOnly = true;
+        ta.value = lineas.join('\n');
+        box.appendChild(ta);
+        ta.select();
+        try { navigator.clipboard.writeText(ta.value); } catch (e) {}
+      } else {
+        var maxTel = Math.max(1, Math.max.apply(null, lista.map(function (a) {
+          return (a.phoneNums || []).length;
+        })));
+        var head = ['Name'];
+        for (var i = 1; i <= maxTel; i++) head.push('Phone ' + i + ' - Value');
+        var filas = [head.join(',')].concat(lista.map(function (a) {
+          var tels = (a.phoneNums || []).map(function (n) {
+            return '+' + String(n).replace(/\D/g, '');
+          });
+          while (tels.length < maxTel) tels.push('');
+          return ['"' + String(a.nombre || '').replace(/"/g, '""') + '"']
+            .concat(tels.map(function (t) { return '"' + t + '"'; })).join(',');
+        }));
+        var blob = new Blob([filas.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+        var a2 = document.createElement('a');
+        a2.href = URL.createObjectURL(blob);
+        a2.download = 'agentes-statetty.csv';
+        document.body.appendChild(a2);
+        a2.click();
+        setTimeout(function () { URL.revokeObjectURL(a2.href); a2.remove(); }, 400);
+      }
     });
   }
 
@@ -419,7 +511,7 @@
         (esFundador(r.data) ? eggHtml() : fichaHtml(r.data));
       var btn = res.querySelector('.fndag-volver');
       if (btn) btn.addEventListener('click', function () {
-        renderLista(_ultimaLista.resultados, _ultimaLista.count);
+        renderLista(_ultimaLista.resultados, _ultimaLista.count, _ultimaLista.pagina, _ultimaLista.paginas);
       });
       var fotoHead = res.querySelector('.fndag-ficha-head img');
       if (fotoHead) fotoHead.addEventListener('click', function () { fotoCine(fotoHead.src); });
@@ -437,13 +529,16 @@
   // ------------------------------------------------------------------
   // Búsqueda
   // ------------------------------------------------------------------
-  function buscar(texto) {
+  function buscar(texto, pagina) {
     var input = el('fndag-texto'), sel = el('fndag-pais');
     var q = (texto != null ? texto : (input && input.value) || '').trim();
     if (input && texto != null) input.value = q;
     var pais = sel ? sel.value : '';
+    _ultimaBusqueda = { texto: q, pais: pais };
     msg('Buscando…');
-    return apiPost('statetty/buscarAgentes', { texto: q, pais: pais }).then(function (r) {
+    var body = { texto: q, pais: pais };
+    if (esAdmin()) { body.pagina = pagina || 1; body.porPagina = POR_PAGINA_ADMIN; }
+    return apiPost('statetty/buscarAgentes', body).then(function (r) {
       if (!r || !r.ok) {
         msg(r && r.error === 'sin_tiempo'
           ? 'El buscador de agentes requiere una cuenta con tiempo activo.'
@@ -455,13 +550,13 @@
         msg('Sin coincidencias' + (q ? ' para «' + esc(q) + '»' : ' en este país') + '.');
         return;
       }
-      if (r.resultados.length === 1) {
+      if (r.resultados.length === 1 && !(r.paginas > 1)) {
         _ultimaLista = null;
         ficha(r.resultados[0].id, false);
         return;
       }
-      _ultimaLista = { resultados: r.resultados, count: r.count };
-      renderLista(r.resultados, r.count);
+      _ultimaLista = { resultados: r.resultados, count: r.count, pagina: r.pagina || 1, paginas: r.paginas || 1 };
+      renderLista(r.resultados, r.count, r.pagina, r.paginas);
     }).catch(function () { msg('Error de conexión buscando agentes.'); });
   }
 

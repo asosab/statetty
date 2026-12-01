@@ -142,7 +142,7 @@
 
   // "Buscar agentes" (fndAgente.js): mismo patrón que fndInm.js — slot
   // propio debajo del de inmuebles, carga dinámica, gate hasTime.
-  var FNDAG_SCRIPT_URL = window.STT_FND_AG_URL || 'https://statetty.com/assets/js/fndAgente.js?v4';
+  var FNDAG_SCRIPT_URL = window.STT_FND_AG_URL || 'https://statetty.com/assets/js/fndAgente.js?v5';
   var fndAgLoading = false;
   var FNDAG_SLOT_ID = 'stt-fndag-slot';
 

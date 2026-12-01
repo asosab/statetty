@@ -813,6 +813,9 @@ permalink: /manual/
         coincidencia, la ficha se abre directo.</p>
         <p>Desde la caja del mapa también funciona: escribe «agente» seguido del nombre (por ejemplo
         «agente pérez») y el buscador se abre solo con el resultado cargado.</p>
+        <p>La cuenta de administrador ve además un paginador con hasta 100 resultados y una caja
+        debajo de la lista para exportarla: como texto o como archivo que Google Contacts importa
+        directo.</p>
       </div>
 
       <div class="plat plat-tg">
