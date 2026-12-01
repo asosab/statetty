@@ -5,12 +5,12 @@ date: 2026-11-30
 categories: investigacion, metodologia
 comments: true
 description: "Método completo del índice verde de Statetty: medición satelital de copas, medición callejera sobre 3.400 panoramas, la escala del índice, la temperatura de superficie por zona y lo que encontramos en los 16 distritos de Santa Cruz."
-image: "posts/2026-11-30-indice-verde-santa-cruz-mapa.png"
+image: "posts/2026-11-30-indice-verde-santa-cruz-mapa.jpg"
 tags: [statetty, indice verde, metodologia, santa cruz, investigacion, datos abiertos]
 published: true
 ---
 
-![Mapa del índice verde compuesto de Santa Cruz de la Sierra: cada hexágono es una zona de la ciudad coloreada de rojo a verde según su índice](/assets/images/posts/2026-11-30-indice-verde-santa-cruz-mapa.png)
+![El mapa de Statetty con la malla del índice verde activa sobre Santa Cruz de la Sierra: cada hexágono es una zona coloreada de rojo a verde según su índice, con anillos marcando el verde de calle](/assets/images/posts/2026-11-30-indice-verde-santa-cruz-mapa.jpg)
 
 Medimos el verde urbano de Santa Cruz de la Sierra por dos vías que no se parecen: la copa arbórea vista desde el satélite y el verde que un peatón tiene delante. Cruzamos ambas en un índice de 0 a 100 por zona de la ciudad. La medición satelital cubrió los 16 distritos; la callejera analizó 3.443 panoramas en 15 de ellos. El resultado principal: donde el satélite ve mucho verde, la calle no siempre lo confirma — la correlación entre ambas medidas es débil (r = 0,39) y eso, justamente, es lo que hace útil medir las dos. También medimos la temperatura de superficie por zona: la copa enfría (r = −0,74) y cada 10 puntos de copa valen medio grado menos.
 
