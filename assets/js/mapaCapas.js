@@ -965,6 +965,7 @@
     }
     demandaActivo = true;
     if (!capaDemanda) capaDemanda = L.layerGroup().addTo(mapa);
+    repintarLeyenda();
     actualizarDemanda();
   }
 
