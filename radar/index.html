@@ -110,7 +110,7 @@ description: Demanda declarada en grupos de WhatsApp de inmuebles — qué se bu
     celdas.forEach(function (c) { if (c.nEq > max) max = c.nEq; });
     capaMacro = L.layerGroup(celdas.map(function (c) {
       var op = max ? 0.15 + 0.55 * (c.nEq / max) : 0.3;
-      var pol = L.polygon(h3.cellToBoundary(c.h3, true), {
+      var pol = L.polygon(h3.cellToBoundary(c.h3), {
         color: '#074f66', weight: 1, fillColor: '#17baef', fillOpacity: op
       });
       pol.bindTooltip(c.n + ' pedidos');
@@ -118,7 +118,7 @@ description: Demanda declarada en grupos de WhatsApp de inmuebles — qué se bu
     }));
     capaMacro.addTo(mapa);
     var b = celdas.reduce(function (acc, c) {
-      h3.cellToBoundary(c.h3, true).forEach(function (p) { acc.extend(p); });
+      h3.cellToBoundary(c.h3).forEach(function (p) { acc.extend(p); });
       return acc;
     }, L.latLngBounds([]));
     if (b.isValid()) mapa.fitBounds(b.pad(0.15));

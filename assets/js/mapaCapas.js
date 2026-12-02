@@ -792,7 +792,7 @@
 
   function h3Coords(id) {
     if (!window.h3) return null;
-    return h3.cellToBoundary(id, true);   // [[lat,lng]…] (GeoJSON order = lat,lng en h3 v4 con flag true)
+    return h3.cellToBoundary(id);   // [[lat,lng]…] — con flag true sería GeoJSON [lng,lat] y L.polygon los invertiría
   }
 
   function detalleCelda(c) {
