@@ -7,7 +7,7 @@ comments: true
 description: "Al lanzar una búsqueda los botones de dibujo de la caja se desactivan solos, así un clic despistado en el mapa ya no dibuja figuras por error. El texto de ayuda solo aparece con el botón encendido o al pasar el puntero por encima."
 image: "posts/2026-11-21-botones-dibujo-se-apagan.png"
 tags: [statetty, mapa, busqueda, usabilidad]
-hashtags: [mejora, mapa, usabilidad]
+hashtags: [mejora, menor, mapa, usabilidad]
 published: true
 ---
 

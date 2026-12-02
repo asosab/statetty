@@ -7,7 +7,7 @@ comments: true
 description: "La caja de búsqueda ya no se queda en el centro de la pantalla cuando inicias sesión: se corre abajo sola y deja el mapa libre."
 image: "posts/2026-11-10-caja-baja.png"
 tags: [statetty, mapa, buscador]
-hashtags: [mejora, mapa, usabilidad]
+hashtags: [mejora, menor, mapa, usabilidad]
 published: true
 ---
 
