@@ -261,6 +261,8 @@
       u.busquedas=tg.busquedas||null;
       u.seleccionados=tg.seleccionados||null;
       u.dfotos=tg.dfotos||null;
+      u.codigosUsados=tg.codigosUsados||null;
+      u.geoAccesos=tg.geoAccesos||null;
     }
     // Campos Buddy siempre presentes
     if(buddy){

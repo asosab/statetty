@@ -28,7 +28,7 @@ async function fetchBuscarMapa(token) {
       method: 'POST',
       cache: 'no-store',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
-      body: JSON.stringify({ ultima: true })
+      body: JSON.stringify({ ultima: true, pos: window.STT_CODIGO_POS || undefined })
     });
   } catch (e) {
     console.error('[fetchBuscarMapa] Error de red al hacer fetch:', e);

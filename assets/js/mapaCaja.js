@@ -190,6 +190,7 @@
           circunferencia: fig ? fig.circunferencia : [],
           lat: centro ? centro.lat : undefined,
           lng: centro ? centro.lng : undefined,
+          pos: window.STT_CODIGO_POS || undefined,   // regalo con geovalla: habilita el gate geo
         }, {
           onMeta: function (meta) {
             metaRef = meta;
@@ -246,6 +247,7 @@
           circunferencia: fig ? fig.circunferencia : [],  // [{ lat, lng, radio }] radio en metros
           lat: centro ? centro.lat : undefined,   // si el texto no resuelve zona ni hay
           lng: centro ? centro.lng : undefined,   // figuras, se busca el país de esta vista
+          pos: window.STT_CODIGO_POS || undefined,
         }),
       })
     .then(function (r) {

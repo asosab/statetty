@@ -316,6 +316,7 @@ permalink: /manual/
     <ol>
       <li class="item"><a href="#actualizar-datos">Actualizar mis datos</a></li>
       <li class="item"><a href="#mas-tiempo">Adquirir más tiempo de uso</a></li>
+      <li class="item"><a href="#codigo-regalo">Canjear un código de regalo</a></li>
     </ol>
 
     <p class="group-label">Ayuda</p>
@@ -875,6 +876,31 @@ permalink: /manual/
       </div>
     </section>
 
+    <section id="codigo-regalo">
+      <span class="kicker">MI CUENTA</span>
+      <h2>Canjear un código de regalo <span class="badge badge-web">Solo web</span></h2>
+      <div class="reqs"><span class="reqs-label">REQUISITOS</span>
+        <a class="req-chip" href="#crear-cuenta">Tener una cuenta creada</a>
+      </div>
+      <div class="plat plat-web show">
+        <p class="lede" style="margin-top:0">Si alguien te pasa un enlace
+        <code>statetty.com/i/…</code> o <code>statetty.com/?code=…</code> (también vale escanear su QR),
+        al abrirlo aparece una tarjeta sobre el mapa que te cuenta qué regala: cuántos días, entre qué
+        fechas sirve y cuántos cupos quedan.</p>
+        <p>Si ya tienes sesión iniciada, el regalo se acredita solo. Si no, la tarjeta te pide iniciar
+        sesión o registrarte: el código queda guardado en tu navegador y se canjea en cuanto entras.
+        Los días se suman al tiempo que ya tengas.</p>
+        <p>Algunos códigos valen solo dentro de una zona marcada en el mapa. Esos se canjean desde
+        cualquier lugar, pero el regalo funciona únicamente mientras tu equipo esté dentro de la zona
+        (permiso de ubicación activo). Si el código está vencido, sin cupos o desactivado, la tarjeta
+        te lo dice en vez de canjearlo.</p>
+      </div>
+      <div class="plat plat-tg">
+        <p class="lede" style="margin-top:0">Los códigos de regalo solo se canjean desde la web: abre el
+        enlace en el navegador de tu teléfono o de tu computadora.</p>
+      </div>
+    </section>
+
     <!-- ============ ASISTENTES ============ -->
     <section id="asistentes">
       <span class="kicker">AYUDA</span>
@@ -967,6 +993,7 @@ permalink: /manual/
         <tr><td>Encontrar compradores para tus captaciones</td><td class="yes">Sí</td><td class="yes">Sí</td></tr>
         <tr><td>Buscar agentes</td><td class="yes">Sí</td><td class="yes">Sí</td></tr>
         <tr><td>Adquirir tiempo de uso</td><td class="yes">Sí</td><td class="yes">Sí</td></tr>
+        <tr><td>Canjear códigos de regalo</td><td class="yes">Sí</td><td class="no">Solo desde la web</td></tr>
         <tr><td>Asistente conversacional</td><td class="yes">Buddy</td><td class="yes">Igor</td></tr>
       </table>
     </section>
@@ -996,6 +1023,7 @@ permalink: /manual/
     {title:"Buscar y contactar agentes", id:"buscar-agentes", kw:"agente broker corredor getagent nombre inmobiliaria agencia teléfono celular ficha contactar"},
     {title:"Actualizar mis datos", id:"actualizar-datos", kw:"perfil datos editar cambiar información"},
     {title:"Adquirir más tiempo de uso", id:"mas-tiempo", kw:"pagar plan suscripción tiempo qr abonar"},
+    {title:"Canjear un código de regalo", id:"codigo-regalo", kw:"código regalo promocional canjear cupón qr enlace invitación días gratis geovalla zona"},
     {title:"Hablar con el asistente", id:"asistentes", kw:"igor buddy asistente chatbot ia"},
     {title:"Preguntas frecuentes", id:"soporte", kw:"faq ayuda dudas soporte"}
   ];
