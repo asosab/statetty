@@ -26,10 +26,63 @@
   function token() { return window.STT && STT.getToken ? STT.getToken() : null; }
   function usuario() { return window.STT && STT.getUsuario ? STT.getUsuario() : null; }
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
-  function fFecha(iso) {
+  function fFecha(iso, tz) {
     if (!iso) return '—';
     var d = new Date(iso);
-    return isFinite(d) ? d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+    if (!isFinite(d)) return '—';
+    var o = { day: 'numeric', month: 'long', year: 'numeric' };
+    if (tz) o.timeZone = tz;
+    return d.toLocaleDateString('es-ES', o);
+  }
+  // ── ventana de canje en la zona del código (info.tz / info.zona) ─────────
+  function _partes(d, tz) {
+    var p = {};
+    var o = { hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' };
+    if (tz) o.timeZone = tz;
+    try {
+      new Intl.DateTimeFormat('en-US', o).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    } catch (e) { p = null; }
+    return p;
+  }
+  function hAmPm(d, tz) {
+    var p = _partes(d, tz); if (!p) return '';
+    var h = (+p.hour) % 24;
+    var h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + ':' + p.minute + (h < 12 ? 'am' : 'pm');
+  }
+  function diaLargo(d, tz) {
+    var o = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+    if (tz) o.timeZone = tz;
+    try { return d.toLocaleDateString('es-ES', o); } catch (e) { return fFecha(d); }
+  }
+  function mismoDia(a, b, tz) {
+    var pa = _partes(a, tz), pb = _partes(b, tz);
+    return pa && pb && pa.year === pb.year && pa.month === pb.month && pa.day === pb.day;
+  }
+  // "entre las 9:00am y 10:00am del lunes 7 de diciembre de 2026 (hora Bolivia)"
+  function txtVentana(act, tz, zona) {
+    if (!act) return '';
+    var d0 = act.desde ? new Date(act.desde) : null;
+    var d1 = act.hasta ? new Date(act.hasta) : null;
+    if (d0 && !isFinite(d0)) d0 = null;
+    if (d1 && !isFinite(d1)) d1 = null;
+    if (!d0 && !d1) return '';
+    var z = zona ? ' (hora ' + zona + ')' : '';
+    if (d0 && d1) {
+      if (mismoDia(d0, d1, tz)) {
+        return 'entre las ' + hAmPm(d0, tz) + ' y las ' + hAmPm(d1, tz) + ' del ' + diaLargo(d0, tz) + z;
+      }
+      return 'desde el ' + diaLargo(d0, tz) + ' a las ' + hAmPm(d0, tz)
+        + ' hasta el ' + diaLargo(d1, tz) + ' a las ' + hAmPm(d1, tz) + z;
+    }
+    if (d0) return 'a partir del ' + diaLargo(d0, tz) + ' a las ' + hAmPm(d0, tz) + z;
+    return 'hasta el ' + diaLargo(d1, tz) + ' a las ' + hAmPm(d1, tz) + z;
+  }
+  // "lunes 7 de diciembre de 2026 a las 9:00am (hora Bolivia)" — para estados pendiente
+  function txtDesde(act, tz, zona) {
+    var d0 = act && act.desde ? new Date(act.desde) : null;
+    if (!d0 || !isFinite(d0)) return '';
+    return diaLargo(d0, tz) + ' a las ' + hAmPm(d0, tz) + (zona ? ' (hora ' + zona + ')' : '');
   }
 
   // ── GPS del equipo ───────────────────────────────────────────────────────
@@ -159,20 +212,21 @@
       + '<div class="po-escanea">Escaneá el código con tu celular</div>';
     var regalo = info.tipo === 'dias'
       ? 'Te regala <b>' + esc(info.dias) + ' día' + (info.dias === 1 ? '' : 's') + '</b> de uso de Statetty.'
-      : 'Te da acceso a Statetty del <b>' + fFecha(info.fInicio) + '</b> al <b>' + fFecha(info.fFin) + '</b>.';
+      : 'Te da acceso a Statetty del <b>' + fFecha(info.fInicio, info.tz) + '</b> al <b>' + fFecha(info.fFin, info.tz) + '</b>.';
     h += '<div class="po-reg">' + regalo + '</div>';
     if (info.cuposRestantes != null) {
       h += '<div class="po-dato">' + (info.cuposRestantes > 0 ? 'Quedan <b>' + info.cuposRestantes + '</b> cupos.' : 'No quedan cupos.') + '</div>';
     }
-    if (info.activacion && (info.activacion.desde || info.activacion.hasta)) {
-      h += '<div class="po-dato">Se puede canjear ' + fFecha(info.activacion.desde) + ' → ' + fFecha(info.activacion.hasta) + '</div>';
+    var ventana = txtVentana(info.activacion, info.tz, info.zona);
+    if (ventana) {
+      h += '<div class="po-dato">Puedes activarlo en tu cuenta ' + esc(ventana) + '.</div>';
     }
     if (info.tieneGeovalla) h += '<div class="po-dato">📍 Válido solo dentro de la zona marcada para este regalo.</div>';
     if (info.soloInvitados) h += '<div class="po-dato">🔒 Solo para invitados de la lista.</div>';
     if (info.estado === 'inactivo') h += '<div class="po-mal">Este regalo fue desactivado.</div>';
     else if (info.estado === 'vencido') h += '<div class="po-mal">Este regalo ya venció.</div>';
     else if (info.estado === 'agotado') h += '<div class="po-mal">Los cupos de este regalo se agotaron.</div>';
-    else if (info.estado === 'pendiente') h += '<div class="po-dato">Habilita el ' + fFecha(info.activacion.desde) + '.</div>';
+    else if (info.estado === 'pendiente') h += '<div class="po-dato">Habilita el ' + esc(txtDesde(info.activacion, info.tz, info.zona)) + '.</div>';
     h += '<div class="po-url">' + esc(url) + '</div></div>';
     po.innerHTML = h;
     document.body.appendChild(po);
@@ -203,11 +257,12 @@
     var cuerpo = _box.querySelector('#stt-crg-cuerpo');
     var regalo = info.tipo === 'dias'
       ? 'Te regala <b>' + esc(info.dias) + ' día' + (info.dias === 1 ? '' : 's') + '</b> de uso.'
-      : 'Te da acceso del <b>' + fFecha(info.fInicio) + '</b> al <b>' + fFecha(info.fFin) + '</b>.';
+      : 'Te da acceso del <b>' + fFecha(info.fInicio, info.tz) + '</b> al <b>' + fFecha(info.fFin, info.tz) + '</b>.';
     var h = '<div>' + regalo + '</div>';
     if (info.cuposRestantes != null) h += '<div class="crg-mini">Quedan ' + info.cuposRestantes + ' cupos.</div>';
-    if (info.activacion && (info.activacion.desde || info.activacion.hasta)) {
-      h += '<div class="crg-mini">Se puede canjear ' + fFecha(info.activacion.desde) + ' → ' + fFecha(info.activacion.hasta) + '</div>';
+    var ventana = txtVentana(info.activacion, info.tz, info.zona);
+    if (ventana) {
+      h += '<div class="crg-mini">Puedes activarlo en tu cuenta ' + esc(ventana) + '.</div>';
     }
     if (info.tieneGeovalla) {
       h += '<div class="crg-mini">📍 Válido solo dentro de una zona' + (info.geovalla && info.geovalla.desc ? ' (' + esc(info.geovalla.desc) + ')' : '') + '. '
@@ -219,7 +274,7 @@
     if (info.estado === 'inactivo') h += '<div class="crg-err">Este regalo fue desactivado.</div>';
     else if (info.estado === 'vencido') h += '<div class="crg-err">Este regalo ya venció.</div>';
     else if (info.estado === 'agotado') h += '<div class="crg-err">Ya se agotaron los cupos de este regalo.</div>';
-    else if (info.estado === 'pendiente') h += '<div class="crg-mini">Todavía no habilita; podés canjearlo a partir del ' + fFecha(info.activacion.desde) + '.</div>';
+    else if (info.estado === 'pendiente') h += '<div class="crg-mini">Todavía no habilita; podés canjearlo a partir del ' + esc(txtDesde(info.activacion, info.tz, info.zona)) + '.</div>';
     else h += '<div class="crg-mini" id="stt-crg-estado">Esperando tu sesión…</div>';
     h += '<div class="crg-btns" id="stt-crg-btns"></div>';
     cuerpo.innerHTML = h;

@@ -925,7 +925,9 @@ permalink: /manual/
         de usuarios, por una ventana en que es canjeable y por una geovalla dibujada en el mapa.
         Además puede llevar una <strong>lista de teléfonos invitados</strong>: el admin pega un texto
         cualquiera (la lista de agentes de una agencia, por ejemplo) y el sistema extrae los números;
-        solo esos celulares pueden canjear, aunque falte el código de país.</p>
+        solo esos celulares pueden canjear, aunque falte el código de país. Todas las fechas y horas
+        del formulario se leen en el <strong>país elegido</strong>: «canjeable 9:00–10:00, Bolivia»
+        significa 9:00 de la mañana en La Paz, en cualquier parte del mundo.</p>
 
         <p><strong>Qué regala cada código:</strong> una cantidad de días que se suman al corte del
         usuario, o un acceso entre dos fechas fijas (si alguien lo canjea antes de que arranque el
@@ -938,7 +940,7 @@ permalink: /manual/
         <strong>Códigos</strong> con su historial. Cada canje avisa al administrador por Telegram.</p>
 
         <div class="flow" aria-label="Diagrama de flujo de los códigos de regalo">
-          <div class="fp">🎁 Admin crea el código en el Dashboard<br><small>días | rango fijo · cupo · ventana de canje · geovalla opcional</small></div>
+          <div class="fp">🎁 Admin crea el código en el Dashboard<br><small>días | rango fijo · cupo · ventana de canje (hora del país elegido) · geovalla opcional</small></div>
           <div class="fa">↓ <em>se generan: código + <code>/i/{8 al azar}</code> + QR</em></div>
           <div class="fp">Visitante abre <code>statetty.com/?code=…</code> (o el <code>/i/…</code> o el QR)</div>
           <div class="fa">↓ <em>consulta pública; código inexistente → no abre nada</em></div>
