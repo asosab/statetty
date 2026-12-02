@@ -146,7 +146,9 @@
     var st = document.createElement('style');
     st.id = 'stt-crg-css';
     st.textContent =
-      '#stt-crg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1190;'
+      // 120000: por encima de mensajes y modales del mapa (9999–100000), por
+      // debajo de la capa de sistema (auth/sesiones/dashboard ~2147483000).
+      '#stt-crg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:120000;'
       + 'max-width:min(420px,92vw);background:#fff;border:1px solid #d9ecf5;border-radius:14px;'
       + 'box-shadow:0 8px 30px rgba(0,0,0,.25);padding:14px 16px;font:14px/1.45 Lato,Arial,sans-serif;color:#1f2d33}'
       + '#stt-crg h3{margin:0 26px 6px 0;color:#074f66;font-size:16px}'
@@ -182,7 +184,7 @@
     var st = document.createElement('style');
     st.id = 'stt-crg-pcss';
     st.textContent =
-      '#stt-crg-poster{position:fixed;inset:0;z-index:1250;background:#f4fafd;overflow:auto;'
+      '#stt-crg-poster{position:fixed;inset:0;z-index:120000;background:#f4fafd;overflow:auto;'
       + 'display:flex;align-items:center;justify-content:center;font:16px/1.5 Lato,Arial,sans-serif;color:#1f2d33}'
       + '#stt-crg-poster .po{max-width:480px;width:92%;text-align:center;padding:24px 12px 40px}'
       + '#stt-crg-poster h1{color:#074f66;font-size:26px;margin:0 0 4px}'
@@ -194,7 +196,7 @@
       + '#stt-crg-poster .po-dato{font-size:14px;color:#4a6572;margin:4px 0}'
       + '#stt-crg-poster .po-mal{background:#fdeceb;color:#b3261e;border-radius:10px;padding:12px;font-weight:700;margin-top:12px}'
       + '#stt-crg-poster .po-url{font-size:12px;color:#7b8f99;word-break:break-all;margin-top:14px}'
-      + '#stt-crg-poster .po-x{position:fixed;top:10px;right:14px;background:none;border:none;font-size:22px;color:#7b8f99;cursor:pointer;z-index:1251}';
+      + '#stt-crg-poster .po-x{position:fixed;top:10px;right:14px;background:none;border:none;font-size:22px;color:#7b8f99;cursor:pointer;z-index:120001}';
     document.head.appendChild(st);
   }
 
