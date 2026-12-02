@@ -37,7 +37,8 @@
   var selTipo = null, chkRuido = null, chkRutas = null,
       chkVerdeSat = null, chkVerdeCalle = null, chkNse = null;
   var chkTemp = null, chkAmp = null, chkLluvia = null;
-  var chkDemanda = null, selDemandaVentana = null, selDemandaModo = null;
+  var chkDemanda = null, selDemandaVentana = null, selDemandaRelleno = null;
+  var chkDemandaPiden = null, chkDemandaOpac = null;
   var chkDivDist = null, chkDivArea = null, chkDivLim = null, chkDivConc = null;
   var estRuido = null, leyendaBox = null;
   var panelCapas = null, panelHome = null;
@@ -285,6 +286,7 @@
     var algo = false;
     if (ruidoActivo) { filasLeyendaRuido(); algo = true; }
     if (nseActivo) { filasLeyendaNse(); algo = true; }
+    if (demandaActivo) { filasLeyendaDemanda(); algo = true; }
     leyendaBox.style.display = algo ? '' : 'none';
   }
 
@@ -740,13 +742,15 @@
   // ── capa de demanda WhatsApp (radar semanal, plan radar-wa-semanal §9) ─────
   // Toda la capa exige sesión activa (hasTime): sin sesión el checkbox invita a
   // iniciar sesión y el servidor responde sin_tiempo. Celdas H3 por ventana
-  // 7/30/90d y modos: intensidad (nEq ponderado por área), piden (centro de
-  // celda coloreado por operación dominante), presupuesto (mediana USD),
-  // oportunidad (demanda/oferta). Click en celda → detalle POST /waRadar/area.
+  // 7/30/90d con vistas combinables: relleno intensidad|presupuesto|oportunidad|
+  // ninguno (nEq ponderado, mediana USD, índice demanda/oferta), marcadores
+  // «qué piden» encima y opacidad opcional por pedidos. Click → /waRadar/area.
   var capaDemanda = null;
   var demandaActivo = false;
-  var demandaModo = 'intensidad';   // intensidad|piden|presupuesto|oportunidad
-  var demandaVentana = 7;           // 7|30|90
+  var demandaRelleno = 'intensidad'; // intensidad|presupuesto|oportunidad|ninguno
+  var demandaPiden = false;          // marcadores por operación dominante encima
+  var demandaOpacidad = false;       // opacidad por pedidos con relleno presupuesto|oportunidad
+  var demandaVentana = 7;            // 7|30|90
   var peticionDemanda = 0;
   var NEGOCIO_COLOR = { venta: '#8b5cf6', alquiler: '#17baef', anticretico: '#eebf3f' };
 
@@ -763,14 +767,14 @@
     return cortes;
   }
 
-  function colorDemanda(c, cortes, modo) {
-    if (modo === 'presupuesto') {
+  function colorDemanda(c, cortes, relleno) {
+    if (relleno === 'presupuesto') {
       if (c.medianaUSD == null) return '#cbd5e1';   // gris: n<5
       var idx = 0;
       while (idx < cortes.length && c.medianaUSD > cortes[idx]) idx++;
       return ['#dbeafe', '#93c5fd', '#60a5fa', '#3b82f6', '#1d4ed8'][idx];
     }
-    if (modo === 'oportunidad') {
+    if (relleno === 'oportunidad') {
       if (c.indice == null) return '#e5e7eb';
       // divergente naranja→azul centrada en ~1: >1 más demanda que oferta (azul)
       if (c.indice >= 2) return '#1d4ed8';
@@ -783,8 +787,12 @@
     return '#17baef';
   }
 
-  function opacidadDemanda(c, cortes, modo) {
-    if (modo !== 'intensidad') return 0.55;
+  function opacidadDemanda(c, cortes, relleno) {
+    // Intensidad siempre gradúa por nEq; con relleno presupuesto|oportunidad la
+    // opacidad por pedidos es opcional (checkbox «Opacidad por pedidos»).
+    var porPedidos = relleno === 'intensidad' ||
+      (demandaOpacidad && (relleno === 'presupuesto' || relleno === 'oportunidad'));
+    if (!porPedidos) return 0.55;
     var v = c.nEq || c.n || 0, idx = 0;
     while (idx < cortes.length && v > cortes[idx]) idx++;
     return 0.35 + idx * 0.1;   // 0,35–0,75 (§9.11)
@@ -836,20 +844,29 @@
     if (!mapa || !window.h3) { avisarRuido('Falta la librería de celdas (h3).', true); return; }
     if (!capaDemanda) capaDemanda = L.layerGroup().addTo(mapa);
     capaDemanda.clearLayers();
-    var modo = demandaModo;
-    var valores = celdas.map(function (c) { return modo === 'presupuesto' ? c.medianaUSD : (modo === 'intensidad' ? (c.nEq || c.n) : 0); });
-    var cortes = cuantiles(valores, 5);
+    var relleno = demandaRelleno;
+    var cortesColor = cuantiles(celdas.map(function (c) { return relleno === 'presupuesto' ? c.medianaUSD : (c.nEq || c.n); }), 5);
+    var cortesOpac = cuantiles(celdas.map(function (c) { return c.nEq || c.n; }), 5);
     var pintadas = 0;
     celdas.forEach(function (c) {
-      var coords = h3Coords(c.h3);
-      if (!coords) return;
       var tooltip = '<b>' + (c.n || 0) + ' pedidos</b>' +
         (c.negocioTop ? ' · ' + c.negocioTop : '') +
         (c.tipoTop ? ' · ' + c.tipoTop : '') +
         (c.medianaUSD != null ? '<br>mediana $us ' + c.medianaUSD.toLocaleString('es-BO') : '') +
         (c.indice != null ? '<br>índice demanda/oferta ' + c.indice : '') +
         '<br><i>click para el detalle</i>';
-      if (modo === 'piden') {
+      if (relleno !== 'ninguno') {
+        var coords = h3Coords(c.h3);
+        if (coords) {
+          var col = colorDemanda(c, cortesColor, relleno);
+          L.polygon(coords, {
+            color: col, weight: 0.7, opacity: 0.9,
+            fillColor: col, fillOpacity: opacidadDemanda(c, cortesOpac, relleno)
+          }).bindTooltip(tooltip, { sticky: true })
+            .on('click', function () { detalleCelda(c); }).addTo(capaDemanda);
+        }
+      }
+      if (demandaPiden) {
         var centro = h3.cellToLatLng(c.h3);
         L.circleMarker(centro, {
           radius: Math.max(4, Math.sqrt(c.n || 1) * 4),
@@ -857,38 +874,71 @@
           fillColor: NEGOCIO_COLOR[c.negocioTop] || '#64748b', fillOpacity: 0.8
         }).bindTooltip(tooltip, { sticky: true })
           .on('click', function () { detalleCelda(c); }).addTo(capaDemanda);
-      } else {
-        var col = colorDemanda(c, cortes, modo);
-        L.polygon(coords, {
-          color: col, weight: 0.7, opacity: 0.9,
-          fillColor: col, fillOpacity: opacidadDemanda(c, cortes, modo)
-        }).bindTooltip(tooltip, { sticky: true })
-          .on('click', function () { detalleCelda(c); }).addTo(capaDemanda);
       }
       pintadas++;
     });
     if (!pintadas) {
       avisarRuido('Pocos requerimientos en esta zona para la ventana elegida (umbral n≥' + ((resp && resp.umbral) || 3) + ').', true);
+      repintarLeyenda();
       return;
     }
-    var descModo = { intensidad: 'intensidad ponderada por área', piden: 'operación dominante', presupuesto: 'mediana presupuestada', oportunidad: 'índice demanda/oferta' };
-    avisarRuido(pintadas + ' celdas · ' + descModo[modo] + ' · ventana ' + demandaVentana + 'd · click en una celda para el detalle.', false);
+    var descRelleno = { intensidad: 'intensidad ponderada por área', presupuesto: 'mediana presupuestada', oportunidad: 'índice demanda/oferta' };
+    var partes = [];
+    if (relleno !== 'ninguno') partes.push(descRelleno[relleno]);
+    if (demandaOpacidad && (relleno === 'presupuesto' || relleno === 'oportunidad')) partes.push('opacidad por pedidos');
+    if (demandaPiden) partes.push('puntos por operación dominante');
+    avisarRuido(pintadas + ' celdas · ' + partes.join(' + ') + ' · ventana ' + demandaVentana + 'd · click en una celda para el detalle.', false);
+    repintarLeyenda();
+  }
+
+  function filasLeyendaDemanda() {
+    var chip = function (color, label) {
+      var row = document.createElement('div');
+      row.className = 'stt-capas-leyenda-row';
+      row.innerHTML = '<span class="stt-capas-chip" style="background:' + color + '"></span>' + label;
+      leyendaBox.appendChild(row);
+    };
+    if (demandaRelleno === 'intensidad') chip('#17baef', 'Demanda WA · más opaco = más pedidos');
+    if (demandaRelleno === 'presupuesto') {
+      chip('#1d4ed8', 'Presupuesto mediano alto');
+      chip('#dbeafe', 'Presupuesto mediano bajo');
+      chip('#cbd5e1', 'Pocos presupuestos (n<5)');
+    }
+    if (demandaRelleno === 'oportunidad') {
+      chip('#1d4ed8', 'Más demanda que oferta');
+      chip('#ea580c', 'Más oferta que demanda');
+      chip('#e5e7eb', 'Demanda baja para el índice');
+    }
+    if (demandaPiden) {
+      chip(NEGOCIO_COLOR.venta, 'Piden venta');
+      chip(NEGOCIO_COLOR.alquiler, 'Piden alquiler');
+      chip(NEGOCIO_COLOR.anticretico, 'Piden anticrético');
+    }
   }
 
   function actualizarDemanda() {
     if (!demandaActivo || !mapa) return;
     if (!sesionActiva()) { apagarDemanda(); avisarRuido('Inicia sesión con una cuenta activa para ver la demanda.', true); return; }
+    if (demandaRelleno === 'ninguno' && !demandaPiden) {
+      if (capaDemanda) capaDemanda.clearLayers();
+      avisarRuido('Elegí un relleno o marcá «Qué piden» para ver la demanda.', true);
+      repintarLeyenda();
+      return;
+    }
     var fig = figurasActuales();
     var bb = bboxDeZona(fig);
     var res = resDemandaPorZoom();
-    var dims = demandaVentana + '|' + demandaModo + '|' + res;
+    // El modo al servidor solo decide si calcula `indice` (oportunidad); los
+    // checkboxes de pintado no cambian la respuesta → mismo bucket de cache.
+    var modoApi = demandaRelleno === 'oportunidad' ? 'oportunidad' : 'intensidad';
+    var dims = demandaVentana + '|' + modoApi + '|' + res;
     peticionDemanda++;
     var miReq = peticionDemanda;
     avisarRuido('Cargando demanda…', false);
     FUENTE_DEMANDA.obtener({ bbox: bb, fig: fig, dims: dims }, function (bbF) {
       var q = 'minLng=' + bbF.minLng + '&minLat=' + bbF.minLat +
               '&maxLng=' + bbF.maxLng + '&maxLat=' + bbF.maxLat +
-              '&ventana=' + demandaVentana + '&modo=' + demandaModo + '&res=' + res;
+              '&ventana=' + demandaVentana + '&modo=' + modoApi + '&res=' + res;
       return getAuthed(API_DEMANDA_CELDAS + '?' + q)
         .then(function (r) { if (!r.ok) { var e = new Error('http'); e.status = r.status; throw e; } return r.json(); })
         .then(function (d) {
@@ -924,6 +974,19 @@
     if (chkDemanda) chkDemanda.checked = false;
     if (capaDemanda && mapa) { capaDemanda.clearLayers(); mapa.removeLayer(capaDemanda); }
     capaDemanda = null;
+    repintarLeyenda();
+  }
+
+  // «Opacidad por pedidos» solo aplica cuando el relleno es presupuesto u
+  // oportunidad: con intensidad ya es inherente y con ninguno no hay hexágonos.
+  // demandaOpacidad es la fuente de verdad; el checkbox la refleja.
+  function sincronizarOpacidad() {
+    var ok = demandaRelleno === 'presupuesto' || demandaRelleno === 'oportunidad';
+    if (!ok) demandaOpacidad = false;
+    if (chkDemandaOpac) {
+      chkDemandaOpac.disabled = !ok;
+      chkDemandaOpac.checked = !!demandaOpacidad;
+    }
   }
 
   // ── división administrativa ──────────────────────────────────────────────
@@ -1295,10 +1358,12 @@
         '<label title="Ventana de tiempo de la demanda">Ventana <select id="stt-capa-demanda-ventana">' +
           '<option value="7">7 días</option><option value="30">30 días</option><option value="90">90 días</option>' +
         '</select></label>' +
-        '<label title="Modo de lectura: Intensidad = dónde se busca · Qué piden = operación dominante por celda · Presupuesto = mediana $us · Oportunidad = demanda/oferta">Modo <select id="stt-capa-demanda-modo">' +
-          '<option value="intensidad">Intensidad</option><option value="piden">Qué piden</option>' +
-          '<option value="presupuesto">Presupuesto</option><option value="oportunidad">Oportunidad</option>' +
+        '<label title="Relleno de las celdas: Intensidad = dónde se busca · Presupuesto = mediana $us · Oportunidad = demanda/oferta · Ninguno = solo puntos">Relleno <select id="stt-capa-demanda-relleno">' +
+          '<option value="intensidad">Intensidad</option><option value="presupuesto">Presupuesto</option>' +
+          '<option value="oportunidad">Oportunidad</option><option value="ninguno">Ninguno</option>' +
         '</select></label>' +
+        '<label title="Puntos por celda: tamaño = pedidos, color = operación dominante. Se suma al relleno elegido."><input type="checkbox" id="stt-capa-demanda-piden"> Qué piden</label>' +
+        '<label title="Con relleno Presupuesto u Oportunidad: más opaco = más pedidos en la celda"><input type="checkbox" id="stt-capa-demanda-opacidad"> Opacidad por pedidos</label>' +
         '<div class="stt-capas-estado" id="stt-capa-estado"></div>' +
         '<div class="stt-capas-leyenda" id="stt-capas-leyenda"></div>';
       selTipo = div.querySelector('#stt-capa-tipo');
@@ -1362,7 +1427,9 @@
       });
       chkDemanda = div.querySelector('#stt-capa-demanda');
       selDemandaVentana = div.querySelector('#stt-capa-demanda-ventana');
-      selDemandaModo = div.querySelector('#stt-capa-demanda-modo');
+      selDemandaRelleno = div.querySelector('#stt-capa-demanda-relleno');
+      chkDemandaPiden = div.querySelector('#stt-capa-demanda-piden');
+      chkDemandaOpac = div.querySelector('#stt-capa-demanda-opacidad');
       chkDemanda.addEventListener('change', function () {
         if (chkDemanda.checked) encenderDemanda(); else apagarDemanda();
       });
@@ -1370,10 +1437,20 @@
         demandaVentana = Number(selDemandaVentana.value) || 7;
         if (demandaActivo) actualizarDemanda();
       });
-      selDemandaModo.addEventListener('change', function () {
-        demandaModo = selDemandaModo.value || 'intensidad';
+      selDemandaRelleno.addEventListener('change', function () {
+        demandaRelleno = selDemandaRelleno.value || 'intensidad';
+        sincronizarOpacidad();
         if (demandaActivo) actualizarDemanda();
       });
+      chkDemandaPiden.addEventListener('change', function () {
+        demandaPiden = chkDemandaPiden.checked;
+        if (demandaActivo) actualizarDemanda();
+      });
+      chkDemandaOpac.addEventListener('change', function () {
+        demandaOpacidad = chkDemandaOpac.checked;
+        if (demandaActivo) actualizarDemanda();
+      });
+      sincronizarOpacidad();
       return div;
     };
     control.addTo(mapa);
@@ -1426,8 +1503,10 @@
     document.addEventListener('stt:rutas-dibujadas', function () {
       if (chkRutas && !chkRutas.checked) { chkRutas.checked = true; encenderRed(); }
     });
-    // Enlace profundo §9.10: ?capa=demandaWA|demanda&modo=…&ventana=…
-    // (Telegram, blog y cascada). Sin sesión, encenderDemanda pide iniciarla.
+    // Enlace profundo §9.10: ?capa=demandaWA|demanda&relleno=…&piden=1&
+    // opacidad=1&ventana=… (Telegram, blog y cascada). Compat: ?modo=piden se
+    // mapea a relleno=ninguno+marcadores; intensidad/presupuesto/oportunidad al
+    // relleno homónimo. Sin sesión, encenderDemanda pide iniciarla.
     try {
       var q = new URLSearchParams(window.location.search);
       var capaQ = (q.get('capa') || '').toLowerCase();
@@ -1436,10 +1515,17 @@
           demandaVentana = Number(q.get('ventana')) || 7;
           if (selDemandaVentana) selDemandaVentana.value = String(demandaVentana);
         }
-        if (q.get('modo')) {
-          demandaModo = q.get('modo');
-          if (selDemandaModo) selDemandaModo.value = demandaModo;
-        }
+        var rellenos = ['intensidad', 'presupuesto', 'oportunidad', 'ninguno'];
+        var modoQ = (q.get('modo') || '').toLowerCase();
+        if (modoQ === 'piden') { demandaRelleno = 'ninguno'; demandaPiden = true; }
+        else if (rellenos.includes(modoQ)) demandaRelleno = modoQ;
+        var rellQ = (q.get('relleno') || '').toLowerCase();
+        if (rellenos.includes(rellQ)) demandaRelleno = rellQ;
+        if (q.get('piden') === '1') demandaPiden = true;
+        if (q.get('opacidad') === '1') demandaOpacidad = true;
+        if (selDemandaRelleno) selDemandaRelleno.value = demandaRelleno;
+        if (chkDemandaPiden) chkDemandaPiden.checked = demandaPiden;
+        sincronizarOpacidad();
         if (chkDemanda) chkDemanda.checked = true;
         encenderDemanda();
       }

@@ -639,10 +639,11 @@ permalink: /manual/
         norma que lo aprobó.</p></div>
         <div class="card"><h4>Demanda WhatsApp</h4><p>Qué busca la gente según los pedidos que los
         asesores publican en los grupos de WhatsApp, sin nombres ni teléfonos: marcá
-        «Requerimientos» y elegí la ventana (7, 30 o 90 días) y la vista —intensidad por zona,
-        operación dominante, presupuesto mediano u oportunidad (demanda contra oferta activa).
-        Al tocar una celda o un punto se abre el detalle de pedidos, precios y características
-        de la zona. Requiere sesión con tiempo activo.</p></div>
+        «Requerimientos» y elegí la ventana (7, 30 o 90 días) y el relleno de las celdas
+        —intensidad, presupuesto mediano u oportunidad (demanda contra oferta activa)—, que
+        podés combinar con los puntos de «Qué piden» y con la opacidad por pedidos. Al tocar
+        una celda o un punto se abre el detalle de pedidos, precios y características de la
+        zona. Requiere sesión con tiempo activo.</p></div>
       </div>
       <p>El segundo icono, 🏙️, abre <strong>Equipamientos</strong>: marca las categorías que quieras ver
       —salud, educación, seguridad, cultura, deporte, esparcimiento, abastecimiento, transporte,
