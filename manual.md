@@ -922,7 +922,10 @@ permalink: /manual/
         <p class="lede" style="margin-top:0">Desde el Dashboard (<strong>🎁 Códigos de regalo</strong>)
         el administrador crea enlaces <code>statetty.com/i/…</code> que regalan tiempo de uso a quien
         los abre. Cada código nace con su shortlink de 8 caracteres y su QR, puede limitarse por cupo
-        de usuarios, por una ventana en que es canjeable y por una geovalla dibujada en el mapa.</p>
+        de usuarios, por una ventana en que es canjeable y por una geovalla dibujada en el mapa.
+        Además puede llevar una <strong>lista de teléfonos invitados</strong>: el admin pega un texto
+        cualquiera (la lista de agentes de una agencia, por ejemplo) y el sistema extrae los números;
+        solo esos celulares pueden canjear, aunque falte el código de país.</p>
 
         <p><strong>Qué regala cada código:</strong> una cantidad de días que se suman al corte del
         usuario, o un acceso entre dos fechas fijas (si alguien lo canjea antes de que arranque el
@@ -945,7 +948,7 @@ permalink: /manual/
             <div class="fb-c"><span>No</span> → la tarjeta pide login/registro<br><small>el código espera 72 h en el navegador y canjea al entrar</small></div>
             <div class="fb-c"><span>Sí</span> → canje automático</div>
           </div>
-          <div class="fa">↓ <em>valida: activo · dentro de la ventana · cupo atómico · no repetido</em></div>
+          <div class="fa">↓ <em>valida: activo · dentro de la ventana · cupo atómico · no repetido · teléfono invitado si hay lista</em></div>
           <div class="fb">
             <div class="fb-h">Al acreditar</div>
             <div class="fb-c"><b>días</b> → se suman al corte de tiempo</div>
