@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statetty — Edición semanal · mock de rediseño del newsletter</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Mock estático: propuesta de rediseño del newsletter de Statetty como portada de revista de lujo, con cada artículo hipervinculado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #16130e;
+    --ink-soft: #4a4335;
+    --paper: #f5efe3;
+    --paper-2: #efe7d6;
+    --gold: #a8853b;
+    --gold-soft: #c9ab63;
+    --line: rgba(22, 19, 14, .18);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Montserrat', Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); }
+  a { color: inherit; }
+
+  /* ── aviso mock ─────────────────────────────────────────────── */
+  .mockbar {
+    background: var(--ink); color: var(--paper);
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    text-align: center; padding: 7px 14px;
+  }
+  .mockbar a { color: var(--gold-soft); }
+
+  /* ── masthead ───────────────────────────────────────────────── */
+  .masthead {
+    text-align: center; padding: 34px 20px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead .kicker {
+    font-size: 11px; letter-spacing: .34em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .masthead h1 {
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(3.4rem, 12vw, 7.5rem);
+    line-height: .9; letter-spacing: .06em;
+  }
+  .masthead .datos {
+    display: flex; justify-content: center; gap: 26px; flex-wrap: wrap;
+    margin-top: 14px; font-size: 11px; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+
+  /* ── portada (cover) ────────────────────────────────────────── */
+  .cover {
+    position: relative; max-width: 1080px; margin: 26px auto 0;
+    padding: 0 18px;
+  }
+  .cover-marco {
+    position: relative; border: 1px solid var(--ink);
+    box-shadow: 0 30px 60px -30px rgba(22,19,14,.55);
+  }
+  .cover a.imgwrap { display: block; position: relative; overflow: hidden; }
+  .cover img {
+    display: block; width: 100%; height: 560px; object-fit: cover;
+    filter: saturate(.82) contrast(1.05);
+  }
+  .cover .velo {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(22,19,14,.34) 0%, rgba(22,19,14,0) 34%, rgba(22,19,14,.08) 55%, rgba(22,19,14,.82) 100%);
+  }
+  /* líneas de portada */
+  .coverline {
+    position: absolute; z-index: 2; max-width: 240px;
+    color: #fff; text-decoration: none;
+  }
+  .coverline .num {
+    display: inline-block; font-family: var(--serif); font-style: italic;
+    color: var(--gold-soft); font-size: 1.05rem; margin-right: 4px;
+  }
+  .coverline .t {
+    font-family: var(--serif); font-weight: 600;
+    font-size: 1.28rem; line-height: 1.14;
+    text-shadow: 0 1px 12px rgba(0,0,0,.55);
+  }
+  .coverline .etq {
+    display: block; font-size: 10px; letter-spacing: .24em;
+    text-transform: uppercase; color: var(--gold-soft); margin-bottom: 5px;
+  }
+  .coverline:hover .t { text-decoration: underline; text-underline-offset: 4px; }
+  .cl-1 { top: 26px; left: 26px; }
+  .cl-2 { top: 26px; right: 26px; text-align: right; }
+  .cl-3 { top: 168px; left: 26px; }
+  .cl-4 { top: 168px; right: 26px; text-align: right; }
+
+  /* titular principal sobre la imagen */
+  .portada-titulo {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 30px 34px 34px; color: #fff; text-decoration: none; display: block;
+  }
+  .portada-titulo .etq {
+    font-size: 11px; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--gold-soft); margin-bottom: 10px;
+  }
+  .portada-titulo h2 {
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(1.9rem, 4.6vw, 3.4rem); line-height: 1.02;
+    max-width: 18ch; text-shadow: 0 2px 18px rgba(0,0,0,.5);
+  }
+  .portada-titulo .lede {
+    font-family: var(--serif); font-style: italic; font-size: 1.15rem;
+    color: rgba(255,255,255,.92); margin-top: 12px; max-width: 56ch;
+  }
+  .portada-titulo .cta {
+    display: inline-block; margin-top: 16px;
+    font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--ink); background: var(--gold-soft);
+    padding: 11px 22px; border-radius: 2px;
+  }
+  .portada-titulo .cta.pod { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.75); margin-left: 8px; }
+  .portada-titulo:hover h2 { text-decoration: underline; text-underline-offset: 6px; }
+
+  /* ── índice / contenido ─────────────────────────────────────── */
+  .indice { max-width: 980px; margin: 0 auto; padding: 54px 20px 20px; }
+  .indice .cab {
+    display: flex; align-items: baseline; justify-content: space-between;
+    border-bottom: 3px double var(--ink); padding-bottom: 12px; margin-bottom: 4px;
+  }
+  .indice .cab h3 {
+    font-family: var(--serif); font-weight: 700; font-size: 2rem;
+    font-style: italic;
+  }
+  .indice .cab span { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+
+  .fila {
+    display: grid; grid-template-columns: 64px 1fr auto; gap: 18px;
+    align-items: center; padding: 20px 6px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none; transition: background .15s;
+  }
+  .fila:hover { background: var(--paper-2); }
+  .fila .num {
+    font-family: var(--serif); font-style: italic; font-weight: 500;
+    font-size: 2.1rem; color: var(--gold); text-align: center;
+  }
+  .fila .etq {
+    font-size: 10px; font-weight: 700; letter-spacing: .26em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 5px;
+  }
+  .fila h4 {
+    font-family: var(--serif); font-weight: 600; font-size: 1.5rem;
+    line-height: 1.15;
+  }
+  .fila p {
+    font-family: var(--serif); font-style: italic;
+    color: var(--ink-soft); font-size: 1.02rem; margin-top: 5px; max-width: 62ch;
+  }
+  .fila .mini { width: 110px; height: 74px; object-fit: cover; border: 1px solid var(--line); }
+  .fila .flecha { font-family: var(--serif); font-size: 1.4rem; color: var(--gold); margin-left: 10px; }
+
+  /* ── colofón ────────────────────────────────────────────────── */
+  .colofon {
+    text-align: center; padding: 46px 20px 60px;
+  }
+  .colofon .regla { width: 64px; border-top: 1px solid var(--gold); margin: 0 auto 22px; }
+  .colofon p { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--ink-soft); }
+  .colofon a.blog {
+    display: inline-block; margin-top: 18px;
+    font-size: 11px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+    border: 1px solid var(--ink); padding: 13px 30px; border-radius: 2px;
+  }
+  .colofon a.blog:hover { background: var(--ink); color: var(--paper); }
+  .colofon .legal { margin-top: 30px; font-family: var(--sans); font-style: normal; font-size: 10.5px; letter-spacing: .12em; color: #9a9078; }
+
+  @media (max-width: 720px) {
+    .cover img { height: 430px; }
+    .coverline { max-width: 160px; }
+    .coverline .t { font-size: 1rem; }
+    .cl-3, .cl-4 { top: 120px; }
+    .fila { grid-template-columns: 44px 1fr; }
+    .fila .mini, .fila .flecha { display: none; }
+    .fila h4 { font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mockbar">Mock · propuesta de estilo para el newsletter de <a href="https://statetty.com">statetty.com</a> — cada artículo es hipervínculo</div>
+
+<header class="masthead">
+  <div class="kicker">El semanario inmobiliario</div>
+  <h1>STATETTY</h1>
+  <div class="datos">
+    <span>Edición Nº 12</span>
+    <span>Semana del 24 al 30 de noviembre</span>
+    <span>Santa Cruz de la Sierra</span>
+  </div>
+</header>
+
+<section class="cover">
+  <div class="cover-marco">
+    <a class="imgwrap" href="https://statetty.com/bolivia-2027/">
+      <img src="https://statetty.com/assets/images/posts/2026-11-27-bolivia-2027.jpg" alt="Bolivia 2027">
+      <div class="velo"></div>
+    </a>
+
+    <a class="coverline cl-1" href="https://statetty.com/tubalcon-nueva-fuente/">
+      <span class="etq">Novedad · Fuentes</span>
+      <span class="t"><span class="num">02</span>Tu Balcón ya aparece en Statetty</span>
+    </a>
+    <a class="coverline cl-2" href="https://statetty.com/buscar-agentes-web/">
+      <span class="etq">Novedad · Agentes</span>
+      <span class="t"><span class="num">03</span>El buscador de agentes ya está en la web</span>
+    </a>
+    <a class="coverline cl-3" href="https://statetty.com/indice-verde/">
+      <span class="etq">Novedad · Mapa</span>
+      <span class="t"><span class="num">06</span>Índice verde: la sombra de cada zona</span>
+    </a>
+    <a class="coverline cl-4" href="https://statetty.com/acm-automatico/">
+      <span class="etq">Novedad · ACM</span>
+      <span class="t"><span class="num">04</span>El ACM se arma solo desde tu búsqueda</span>
+    </a>
+
+    <a class="portada-titulo" href="https://statetty.com/bolivia-2027/">
+      <div class="etq">Artículo de portada · con podcast</div>
+      <h2>Bolivia 2027: lo que se nos viene, según los cinco que lo miden de cerca</h2>
+      <div class="lede">Recesión, confianza del consumidor, el gas que se acaba y la crisis moral debajo de todo — el panel que abrió el 5to Congreso de Expo Real Estate, cruzado con los números oficiales.</div>
+      <span class="cta">Leer la edición</span><span class="cta pod">▶ Escuchar el podcast</span>
+    </a>
+  </div>
+</section>
+
+<section class="indice">
+  <div class="cab">
+    <h3>En esta edición</h3>
+    <span>10 piezas</span>
+  </div>
+
+  <a class="fila" href="https://statetty.com/bolivia-2027/">
+    <span class="num">01</span>
+    <span>
+      <span class="etq">Artículo · Economía — con podcast</span>
+      <h4>Bolivia 2027: lo que se nos viene, según los cinco que lo miden de cerca</h4>
+      <p>Macroeconomía, mercados, energía y finanzas sobre la mesa, cruzadas con los números oficiales.</p>
+    </span>
+    <img class="mini" src="https://statetty.com/assets/images/posts/2026-11-27-bolivia-2027.jpg" alt="">
+    <span class="flecha">→</span>
+  </a>
+
+  <a class="fila" href="https://statetty.com/tubalcon-nueva-fuente/">
+    <span class="num">02</span>
+    <span>
+      <span class="etq">Novedad · Fuentes</span>
+      <h4>Tu Balcón Inmobiliaria ya aparece en Statetty</h4>
+      <p>Sus inmuebles y sus 64 asesores entran al inventario sin configurar nada.</p>
+    </span>
+    <img class="mini" src="https://statetty.com/assets/images/posts/2026-11-30-tubalcon.png" alt="">
+    <span class="flecha">→</span>
+  </a>
+
+  <a class="fila" href="https://statetty.com/buscar-agentes-web/">
+    <span class="num">03</span>
+    <span>
+      <span class="etq">Novedad · Agentes</span>
+      <h4>El buscador de agentes ya está en la web</h4>
+      <p>Por nombre, agencia o teléfono, con ficha completa y contacto directo por WhatsApp.</p>
+    </span>
+    <img class="mini" src="https://statetty.com/assets/images/posts/2026-11-30-buscar-agentes.png" alt="">
+    <span class="flecha">→</span>
+  </a>
+
+  <a class="fila" href="https://statetty.com/acm-automatico/">
+    <span class="num">04</span>
+    <span>
+      <span class="etq">Novedad · ACM</span>
+      <h4>ACM automático: el estudio de mercado que se arma desde tu búsqueda</h4>
+      <p>Un toggle y sale el análisis comparativo completo, en PDF listo para el cliente.</p>
+    </span>
+    <img class="mini" src="https://statetty.com/assets/images/posts/2026-11-28-acm-automatico.png" alt="">
+    <span class="flecha">→</span>
+  </a>
+
+  <a class="fila" href="https://statetty.com/acm-metodologia/">
+    <span class="num">05</span>
+    <span>
+      <span class="etq">Artículo · Metodología</span>
+      <h4>Cómo calcula el ACM de Statetty: la metodología completa</h4>
+      <p>Pools de comparables, regresión de la tierra, escenarios de precio y lo que el informe no declara.</p>
+    </span>
+    <img class="mini" src="https://statetty.com/assets/images/posts/2026-11-29-acm-metodologia.jpg" alt="">
+    <span class="flecha">→</span>
+  </a>
+
+  <a class="fila" href="https://statetty.com/indice-verde/">
+    <span class="num">06</span>
+    <span>
+      <span class="etq">Novedad · Mapa</span>
+      <h4>Índice verde: cuánta sombra tiene cada zona de Santa Cruz</h4>
+      <p>Medido desde satélite y desde la calle; la ficha del inmueble también muestra su verde.</p>
+    </span>
+    <img class="mini" src="https://statetty.com/assets/images/posts/2026-11-27-indice-verde.png" alt="">
+    <span class="flecha">→</span>
+  </a>
+
+  <a class="fila" href="https://statetty.com/nivel-socioeconomico-manzano/">
+    <span class="num">07</span>
+    <span>
+      <span class="etq">Novedad · Datos</span>
+      <h4>Nivel socioeconómico por manzano</h4>
+      <p>El decil de ingreso estimado del Censo 2024, cruzado con el precio real del m² por zona.</p>
+    </span>
+    <img class="mini" src="https://statetty.com/assets/images/posts/2026-11-28-nse-manzanos.png" alt="">
+    <span class="flecha">→</span>
+  </a>
+
+  <a class="fila" href="https://statetty.com/division-administrativa/">
+    <span class="num">08</span>
+    <span>
+      <span class="etq">Novedad · Mapa</span>
+      <h4>División administrativa en el mapa</h4>
+      <p>Distritos, área urbana y límites municipales de la Guía Urbana oficial.</p>
+    </span>
+    <img class="mini" src="https://statetty.com/assets/images/posts/2026-11-29-division-administrativa.png" alt="">
+    <span class="flecha">→</span>
+  </a>
+
+  <a class="fila" href="https://statetty.com/excluir-infocasas/">
+    <span class="num">09</span>
+    <span>
+      <span class="etq">Mejora · Búsqueda</span>
+      <h4>Las búsquedas nuevas excluyen InfoCasas por defecto</h4>
+      <p>El campo «Debe excluir» arranca cargado; borrar la palabra los devuelve.</p>
+    </span>
+    <img class="mini" src="https://statetty.com/assets/images/posts/2026-11-29-blacklist-infocasas.png" alt="">
+    <span class="flecha">→</span>
+  </a>
+
+  <a class="fila" href="https://statetty.com/renapsi/">
+    <span class="num">10</span>
+    <span>
+      <span class="etq">Artículo · Regulación — con podcast</span>
+      <h4>RENAPSI: el registro que vino a ordenar a los agentes de Bolivia</h4>
+      <p>Lo que el reglamento dice de verdad, lo que preguntó el sector y lo que aún no está claro.</p>
+    </span>
+    <img class="mini" src="https://statetty.com/assets/images/posts/2026-11-27-renapsi.jpg" alt="">
+    <span class="flecha">→</span>
+  </a>
+</section>
+
+<footer class="colofon">
+  <div class="regla"></div>
+  <p>Statetty · bienes raíces, datos y territorio</p>
+  <a class="blog" href="https://statetty.com/blog/">Ver todo el blog</a>
+  <p class="legal">Mock de diseño — el contenido es real y cada pieza enlaza a su publicación en statetty.com</p>
+</footer>
+
+</body>
+</html>
