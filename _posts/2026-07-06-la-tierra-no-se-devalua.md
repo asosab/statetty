@@ -6,6 +6,7 @@ categories: mercado, analisis
 comments: true
 description: "Por qué los terrenos y lotes se consolidan como refugio de valor en Bolivia, Perú y el resto de Suramérica, y cómo sustentar esa recomendación con datos en lugar de intuición."
 tags: [terrenos, lotes, inversion, bolivia, peru, suramerica, refugio de valor, dolar, mercado inmobiliario, acm]
+hashtags: [articulo, conPodcast, mercado, inversion]
 published: true
 image: "radar_tierras.png"
 ---

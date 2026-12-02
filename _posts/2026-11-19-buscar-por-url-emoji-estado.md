@@ -7,6 +7,7 @@ comments: true
 description: "El formulario Buscar Inmuebles tiene un campo nuevo para pegar el enlace de una propiedad. Y el mapa ahora te dice de un vistazo si el inmueble sigue activo."
 image: "posts/2026-11-19-buscar-por-url.png"
 tags: [statetty, mapa, busqueda, usuarios, URL]
+hashtags: [novedad, busqueda, inmuebles]
 published: true
 ---
 

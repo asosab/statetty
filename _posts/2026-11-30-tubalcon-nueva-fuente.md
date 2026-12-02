@@ -7,6 +7,7 @@ comments: true
 description: "Sumamos una fuente nueva a las búsquedas de Santa Cruz: los inmuebles y agentes de Tu Balcón Inmobiliaria empiezan a llegar a los resultados sin que tengas que configurar nada."
 image: "posts/2026-11-30-tubalcon.png"
 tags: [statetty, fuentes, tubalcon, santa cruz]
+hashtags: [novedad, fuentes, tubalcon, santaCruz]
 published: true
 ---
 

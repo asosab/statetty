@@ -7,6 +7,7 @@ comments: true
 description: "Entrabas desde el celular y te tocaba loguearte de nuevo en la laptop. Corregido: tu cuenta queda abierta en cada navegador hasta que tú la cierres."
 image: "posts/2026-11-09-login-codigo.png"
 tags: [statetty, cuenta, sesión]
+hashtags: [mejora, cuenta, sesion]
 published: true
 ---
 

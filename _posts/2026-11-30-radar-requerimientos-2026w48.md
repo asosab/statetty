@@ -7,6 +7,7 @@ comments: true
 description: "Demanda declarada en grupos de WhatsApp de inmuebles: 306 pedidos en 7 días (-74.5% vs semana anterior)."
 image: "posts/2026-11-30-radar-2026w48-og.png"
 tags: [statetty, radar, requerimientos, demanda, whatsapp, santa cruz]
+hashtags: [articulo, radar, demanda, whatsapp, santaCruz]
 published: false
 ---
 

@@ -7,6 +7,7 @@ comments: true
 description: "El mapa de Statetty ahora colorea cada manzano según su decil de ingreso estimado, calculado a partir del Censo 2024 del INE y cruzado con el precio por metro cuadrado de la oferta real de la zona."
 image: "posts/2026-11-28-nse-manzanos.png"
 tags: [capas, censo 2024, INE, nivel socioeconómico, mapa]
+hashtags: [novedad, mapa, capas, censo, datos]
 published: true
 ---
 

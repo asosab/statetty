@@ -7,6 +7,7 @@ comments: true
 description: "El panel Equipamientos del mapa suma las categorías oficiales de la Guía Urbana del Gobierno Municipal: salud, educación, seguridad, cultura, deporte, esparcimiento, abastecimiento, transporte y más, con dirección, barrio y distrito."
 image: "posts/2026-11-28-equipamientos-guia-urbana.png"
 tags: [statetty, mapa, equipamientos, guía urbana, santa cruz]
+hashtags: [novedad, mapa, equipamientos]
 published: true
 ---
 

@@ -6,6 +6,7 @@ categories: herramientas, avm, acm
 comments: true
 description: "Los Modelos Automatizados de Valuación (AVM) llevan el ACM al siguiente nivel con IA, big data y algoritmos predictivos. Descubrí cómo funcionan, sus límites y cuándo conviene combinarlos con tu ACM de Statetty"
 tags: [avm, inteligencia artificial, valoración de propiedades, acm, machine learning, herramientas]
+hashtags: [articulo, conPodcast, acm, avm, tasacion]
 published: true
 image: "Statetty_AVM.png"
 ---

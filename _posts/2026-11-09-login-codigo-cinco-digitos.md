@@ -7,6 +7,7 @@ comments: true
 description: "Cambiamos el enlace de acceso por un código de 5 dígitos que llega a tu correo. Te contamos qué cambió y qué tienes que hacer (casi nada)."
 image: "posts/2026-11-09-login-codigo.png"
 tags: [statetty, login, acceso, cuenta, seguridad]
+hashtags: [novedad, cuenta, login, seguridad]
 published: true
 ---
 

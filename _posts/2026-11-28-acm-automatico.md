@@ -7,6 +7,7 @@ comments: true
 description: "El buscador de inmuebles ahora genera el Análisis Comparativo de Mercado completo con un solo toggle: competencia activa, historial de retiros, datos de la zona y precio estimado, en un PDF listo para tu cliente."
 image: "posts/2026-11-28-acm-automatico.png"
 tags: [ACM, tasación, valor de mercado, informe, PDF]
+hashtags: [novedad, acm, tasacion, mapa]
 published: true
 ---
 

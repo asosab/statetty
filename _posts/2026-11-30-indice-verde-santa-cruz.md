@@ -7,6 +7,7 @@ comments: true
 description: "Método completo del índice verde de Statetty: medición satelital de copas, medición callejera sobre 3.400 panoramas, la escala del índice, la temperatura de superficie por zona y lo que encontramos en los 16 distritos de Santa Cruz."
 image: "posts/2026-11-30-indice-verde-santa-cruz-mapa.jpg"
 tags: [statetty, indice verde, metodologia, santa cruz, investigacion, datos abiertos]
+hashtags: [articulo, conPodcast, indiceVerde, datos, santaCruz]
 published: true
 ---
 

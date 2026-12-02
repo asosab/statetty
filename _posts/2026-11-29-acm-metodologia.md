@@ -7,6 +7,7 @@ comments: true
 description: "De dónde sale el valor estimado del ACM: los pools de comparables, la regresión potencial de la tierra, la construcción neta, los escenarios de precio, el nivel de confianza y todo lo que el informe declara y lo que no."
 image: "posts/2026-11-29-acm-metodologia.jpg"
 tags: [ACM, tasación, metodología, valor de mercado, comparables, regresión]
+hashtags: [articulo, acm, tasacion, metodologia]
 published: true
 ---
 

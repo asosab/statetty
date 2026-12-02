@@ -6,6 +6,7 @@ categories: novedades, producto
 comments: true
 description: "Cuando un visitante pide hablar con un asesor, Statetty lo deriva al que menos prospectos recibió últimamente. Antes contábamos todo el historial; ahora solo pesan los últimos 7 días."
 tags: [statetty, asesores, prospectos, whatsapp]
+hashtags: [novedad, prospectos, whatsapp]
 published: true
 ---
 

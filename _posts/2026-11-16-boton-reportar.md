@@ -7,6 +7,7 @@ comments: true
 description: "Si tienes sesión iniciada, verás una cámara 📸 abajo a la derecha en cualquier pantalla. Al tocarla se captura la página y puedes escribir qué pasó o qué mejorarías."
 image: "posts/2026-11-16-boton-reportar.png"
 tags: [statetty, reporte, soporte, usuarios]
+hashtags: [novedad, soporte]
 published: true
 ---
 

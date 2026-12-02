@@ -7,6 +7,7 @@ comments: true
 description: "Si en la ficha de un inmueble del mapa te aparece el botón «Desactivar inmueble», es porque tu cuenta tiene confianza máxima: puedes marcar como inactivo un aviso que ya comprobaste que no está disponible."
 image: "posts/2026-11-23-desactivar-inmueble.png"
 tags: [statetty, mapa, inmuebles, confianza]
+hashtags: [novedad, inmuebles, mapa]
 published: true
 ---
 

@@ -7,6 +7,7 @@ comments: true
 description: "Video de un minuto: el menú Buscar Inmuebles tiene Copiar y Pegar búsqueda — el JSON viaja por WhatsApp con filtros y área dibujada, y del otro lado se pega tal cual."
 image: "posts/2026-11-22-copiar-pegar-video.jpg"
 tags: [statetty, busqueda, compartir, soporte, whatsapp, video]
+hashtags: [novedad, conVideo, busqueda, compartir]
 published: true
 ---
 

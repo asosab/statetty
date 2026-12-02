@@ -7,6 +7,7 @@ comments: true
 description: "Al limpiar una búsqueda o empezar una nueva, el campo «Debe excluir» arranca con «infocasas» cargado: esos avisos quedan fuera de los resultados salvo que borres la palabra."
 image: "posts/2026-11-29-blacklist-infocasas.png"
 tags: [statetty, busqueda, filtros, infocasas]
+hashtags: [mejora, busqueda, filtros, infocasas]
 published: true
 ---
 

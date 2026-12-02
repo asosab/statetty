@@ -7,6 +7,7 @@ comments: true
 description: "Video de un minuto: el botón de binoculares de Mis captaciones revisa los mensajes de más de 100 grupos de WhatsApp y te muestra quién buscó un inmueble como el tuyo en los últimos 10 días, con el mensaje de contacto ya escrito."
 image: "posts/2026-11-25-binoculares-video.jpg"
 tags: [statetty, captaciones, whatsapp, requerimientos, video]
+hashtags: [novedad, conVideo, captaciones, whatsapp]
 published: true
 ---
 

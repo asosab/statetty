@@ -7,6 +7,7 @@ comments: true
 description: "Video de un minuto: el lápiz del mapa dibuja polígonos click a click, el área se cierra sola desde el tercer punto y la caja muestra cuántos inmuebles contiene y a qué precios."
 image: "posts/2026-11-22-poligono-video.jpg"
 tags: [statetty, mapa, poligono, busqueda, video]
+hashtags: [novedad, conVideo, mapa, poligono]
 published: true
 ---
 

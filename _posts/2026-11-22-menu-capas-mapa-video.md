@@ -7,6 +7,7 @@ comments: true
 description: "Video de un minuto: el nuevo menú Capas del mapa, con el selector de mapa base, el ruido urbano por cuadra, todas las rutas de micros y el clima por zona."
 image: "posts/2026-11-22-menu-capas-video.jpg"
 tags: [statetty, mapa, capas, ruido, micros, clima, video]
+hashtags: [novedad, conVideo, mapa, capas]
 published: true
 ---
 

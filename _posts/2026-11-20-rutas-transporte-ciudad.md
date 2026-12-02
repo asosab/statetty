@@ -7,6 +7,7 @@ comments: true
 description: "Statetty ahora muestra todas las rutas de transporte público que pasan a menos de 50 metros de cualquier punto del mapa, y permite comparar rutas por nombre. Una herramienta nueva para evaluar locales, fachadas y zonas."
 image: "posts/2026-11-20-rutas-micros-cruce.png"
 tags: [statetty, mapa, rutas, micros, transporte, agentes]
+hashtags: [novedad, mapa, transporte, capas]
 published: true
 ---
 

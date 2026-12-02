@@ -7,6 +7,7 @@ comments: true
 description: "Nueva herramienta en construcción junto al menú de Capas: el panel Equipamientos muestra puntos de servicio de la ciudad. La primera categoría ya está en el aire: aparcamientos de Santa Cruz de la Sierra, con nombre y puntaje ponderado de Google."
 image: "posts/2026-11-24-equipamientos-aparcamientos.png"
 tags: [statetty, mapa, equipamientos, aparcamientos, santa cruz]
+hashtags: [novedad, mapa, equipamientos]
 published: true
 ---
 

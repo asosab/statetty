@@ -6,6 +6,7 @@ categories: herramientas, whatsapp
 comments: true
 description: "Construí tu red de grupos, buscá con palabras clave, entregá tu oferta en segundos. La guía completa para trabajar WhatsApp de forma profesional antes de automatizarlo."
 tags: [whatsapp, monitoreo, grupos, alertas, automatización, productividad, google drive, bitly]
+hashtags: [articulo, conPodcast, whatsapp, requerimientos, agentes]
 published: true
 image: "statetty_phone.jpg"
 ---

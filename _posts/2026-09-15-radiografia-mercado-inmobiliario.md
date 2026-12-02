@@ -6,6 +6,7 @@ categories: mercado-inmobiliario, analisis-de-datos
 comments: true
 description: "Analizamos más de 99.000 anuncios inmobiliarios activos en Bolivia y Perú para entender qué se vende, dónde y a qué precio. Datos, gráficas y conclusiones para agentes inmobiliarios."
 tags: [mercado inmobiliario, bienes raíces, datos, bolivia, peru, tendencias inmobiliarias, agentes inmobiliarios, precios inmobiliarios]
+hashtags: [articulo, conPodcast, mercado, datos, bolivia, peru]
 published: true
 image: "posts/260915-grafica-01.png"
 ---

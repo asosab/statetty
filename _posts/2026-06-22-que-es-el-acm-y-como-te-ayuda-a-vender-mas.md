@@ -6,6 +6,7 @@ categories: herramientas, acm
 comments: true
 description: "El Análisis Comparativo de Mercado (ACM) es la herramienta clave para fijar precios competitivos. Aprendé a calcularlo paso a paso y descubrí cómo Statetty lo hace en segundos"
 tags: [acm, análisis de mercado, precios, valoración de propiedades, herramientas]
+hashtags: [articulo, conPodcast, acm, tasacion]
 published: true
 image: "posts/2026-06-22-acm-tutorial.jpg"
 ---

@@ -7,6 +7,7 @@ comments: true
 description: "Cada ficha de Statetty suma rutas de micros cercanas, clima actual y pronóstico de 7 días, el ciclo anual de sensación térmica y el índice de ruido del lugar — para el prospecto que decide y para el agente que asesora."
 image: "posts/2026-11-21-ficha-entorno.png"
 tags: [statetty, ficha, inmueble, clima, ruido, micros, agentes]
+hashtags: [novedad, ficha, clima, transporte, ruido]
 published: true
 ---
 

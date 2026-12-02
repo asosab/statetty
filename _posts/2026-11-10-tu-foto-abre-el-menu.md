@@ -7,6 +7,7 @@ comments: true
 description: "Se fue el engranaje: las herramientas del mapa y tu cuenta ahora viven en el mismo menú, que se abre tocando tu foto de perfil."
 image: "posts/2026-11-10-foto-abre-menu.png"
 tags: [statetty, mapa, menú, agentes]
+hashtags: [novedad, cuenta, menu]
 published: true
 ---
 

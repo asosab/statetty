@@ -24,6 +24,7 @@ permalink: /posts.json
   "imagen": {% if post.image %}{{ post.image | prepend: site.imageFolder | prepend: site.url | jsonify }}{% else %}null{% endif %},
   "categorias": {{ post.categories | jsonify }},
   "tags": {{ post.tags | jsonify }},
+  "hashtags": {{ post.hashtags | jsonify }},
   "podcast": {% if epid == '' %}null{% else %}{{ epid | jsonify }}{% endif %},
   "podcastUrl": {% if epid == '' %}null{% else %}{{ 'https://open.spotify.com/episode/' | append: epid | jsonify }}{% endif %}
 }

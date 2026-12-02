@@ -6,6 +6,7 @@ categories: mercado, estrategia, tecnología
 comments: true
 description: "El 27 de abril de 2026, Real Brokerage anunció la adquisición de RE/MAX Holdings por 880 millones de dólares. Lo que eso significa para el mercado inmobiliario y para Statetty."
 tags: [real brokerage, remax, mercado inmobiliario, bolivia, tecnología, estrategia]
+hashtags: [articulo, conPodcast, fuentes, remax, mercado]
 published: true
 image: "statettyTatuaje.png"
 ---

@@ -6,6 +6,7 @@ categories: novedades, producto
 comments: true
 description: "El aviso «waphone_duplicado» que frenaba el alta desde la web ya no es un callejón sin salida: si el registro viejo con tu número quedó a medias, tu cuenta lo adopta sola."
 tags: [statetty, cuenta, registro, whatsapp]
+hashtags: [novedad, cuenta, whatsapp, registro]
 published: true
 ---
 

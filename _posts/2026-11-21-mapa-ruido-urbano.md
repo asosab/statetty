@@ -7,6 +7,7 @@ comments: true
 description: "Statetty suma un mapa de ruido urbano construido a partir de las 120 rutas de micros de Santa Cruz: qué zonas concentran el bullicio, cuáles quedan realmente tranquilas y cómo incide la velocidad permitida en cada anillo."
 image: "posts/2026-11-21-mapa-ruido.png"
 tags: [statetty, mapa, ruido, micros, transporte, santa-cruz, agentes]
+hashtags: [novedad, mapa, ruido, capas]
 published: true
 ---
 

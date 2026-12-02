@@ -7,6 +7,7 @@ comments: true
 description: "El panel Capas del mapa suma la división administrativa oficial de la Guía Urbana municipal: polígonos de los 13 distritos más el industrial, perímetro del área urbana con sus ampliaciones, límite jurisdiccional y los límites conciliados con Cotoca y La Guardia."
 image: "posts/2026-11-29-division-administrativa.png"
 tags: [statetty, mapa, capas, guía urbana, distritos, santa cruz]
+hashtags: [novedad, mapa, capas]
 published: true
 ---
 

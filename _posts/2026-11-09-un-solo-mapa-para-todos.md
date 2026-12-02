@@ -7,6 +7,7 @@ comments: true
 description: "La página principal y el mapa de resultados se unieron en uno solo. Si tienes tiempo activo verás tus datos completos ahí mismo, sin saltar de página."
 image: "posts/2026-11-09-un-solo-mapa.png"
 tags: [statetty, mapa, buscador, inmuebles]
+hashtags: [novedad, mapa, busqueda]
 published: true
 ---
 

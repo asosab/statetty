@@ -7,6 +7,7 @@ comments: true
 description: "El mapa ya no vuelve a donde lo dejaste: arranca siempre en tu ubicación, con GPS si le das permiso. Solo con sesión iniciada verás tu última búsqueda."
 image: "posts/2026-11-14-mapa-donde-estas.png"
 tags: [statetty, mapa, buscador, inmuebles]
+hashtags: [mejora, mapa, geolocalizacion]
 published: true
 ---
 

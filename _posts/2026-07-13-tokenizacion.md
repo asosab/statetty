@@ -6,6 +6,7 @@ categories: tecnologia, mercado
 comments: true
 description: "Qué es la tokenización inmobiliaria, cómo está regulada país por país en Suramérica, y qué necesita Bolivia para sumarse a esta revolución. Explicado sin jerga técnica."
 tags: [tokenizacion, blockchain, inversion, bolivia, peru, suramerica, proptech, activos digitales, regulacion, real estate]
+hashtags: [articulo, conPodcast, tecnologia, mercado]
 published: true
 image: "tokenizacion.jpg"
 ---

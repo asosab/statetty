@@ -6,6 +6,7 @@ categories: tecnologia, mercado
 comments: true
 description: "Qué es el PropTech, qué áreas del real estate transforma, dónde se ubica Bolivia frente al resto de Sudamérica y qué lugar ocupa América Latina en la evolución tecnológica mundial. Con Statetty como ejemplo concreto de digitalización aplicada."
 tags: [proptech, digitalizacion, inteligencia artificial, automatizacion, bolivia, sudamerica, santa cruz, real estate, inmobiliaria, innovacion]
+hashtags: [articulo, conPodcast, tecnologia, proptech]
 published: true
 image: "proptech-latam.png"
 ---

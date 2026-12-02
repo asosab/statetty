@@ -7,6 +7,7 @@ comments: true
 description: "Nueva capa en el mapa: el índice verde muestra cuánta sombra tiene cada zona de Santa Cruz de la Sierra, medida desde satélite y desde la calle. La ficha de cada inmueble también muestra el verde de su zona."
 image: "posts/2026-11-27-indice-verde.png"
 tags: [statetty, mapa, indice verde, arboles, santa cruz]
+hashtags: [novedad, mapa, indiceVerde, capas]
 published: true
 ---
 

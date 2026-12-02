@@ -7,6 +7,7 @@ comments: true
 description: "El lápiz del mapa ahora dibuja polígonos punto a punto: cada click deja un vértice y el área se cierra sola desde el tercero. Deshacer quita puntos de a uno y cada figura muestra superficie, borde y los inmuebles que contiene."
 image: "posts/2026-11-22-poligono-click-a-click.png"
 tags: [statetty, mapa, poligono, busqueda]
+hashtags: [novedad, mapa, poligono]
 published: true
 ---
 

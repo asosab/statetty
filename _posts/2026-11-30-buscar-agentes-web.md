@@ -7,6 +7,7 @@ comments: true
 description: "El buscador de agentes que vivía solo en Telegram llega al menú de usuario de statetty.com: por nombre, agencia o teléfono, con ficha completa y contacto directo por WhatsApp."
 image: "posts/2026-11-30-buscar-agentes.png"
 tags: [statetty, agentes, buscador, web]
+hashtags: [novedad, agentes, busqueda]
 published: true
 ---
 

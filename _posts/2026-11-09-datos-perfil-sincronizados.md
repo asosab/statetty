@@ -6,6 +6,7 @@ categories: novedades, producto
 comments: true
 description: "Edita tu nombre, teléfono o foto en la web o en el bot de Telegram: el cambio queda en toda tu cuenta, estés donde estés."
 tags: [statetty, cuenta, perfil, telegram, web]
+hashtags: [mejora, cuenta, perfil]
 published: true
 ---
 

@@ -7,6 +7,7 @@ comments: true
 description: "El buscador del engranaje del mapa ahora pinta los resultados en el momento, sin recargar la página ni hacerte esperar de más."
 image: "posts/2026-11-10-buscar-sin-recargar.png"
 tags: [statetty, mapa, búsqueda, agentes]
+hashtags: [mejora, mapa, busqueda]
 published: true
 ---
 

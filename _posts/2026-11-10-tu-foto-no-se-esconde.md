@@ -7,6 +7,7 @@ comments: true
 description: "Al acercar el mapa la barra de arriba se retira y se llevaba tu foto de perfil, la puerta al menú. Ahora la foto se queda flotando en la esquina hasta que la barra vuelve."
 image: "posts/2026-11-10-foto-no-se-esconde.png"
 tags: [statetty, mapa, menú, agentes]
+hashtags: [correccion, cuenta, menu]
 published: true
 ---
 

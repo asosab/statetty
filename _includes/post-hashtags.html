@@ -1,0 +1,7 @@
+{%- if page.hashtags -%}
+<p class="post-hashtags">
+  {%- for h in page.hashtags -%}
+  <span class="post-hashtag">#{{ h }}</span>
+  {%- endfor -%}
+</p>
+{%- endif -%}

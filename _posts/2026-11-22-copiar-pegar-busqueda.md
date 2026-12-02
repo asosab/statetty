@@ -7,6 +7,7 @@ comments: true
 description: "El menú Buscar inmuebles suma dos botones: «Copiar búsqueda» lleva al portapapeles el JSON completo de la búsqueda (filtros y área dibujada) y «Pegar búsqueda» carga un JSON compartido en el formulario, validando antes que traiga datos aplicables."
 image: "posts/2026-11-22-copiar-pegar-busqueda.png"
 tags: [statetty, busqueda, compartir, soporte]
+hashtags: [novedad, busqueda, compartir]
 published: true
 ---
 

@@ -7,6 +7,7 @@ comments: true
 description: "Para quien todavía no conoce la app: Statetty escucha los grupos de WhatsApp donde los asesores piden inmuebles, encuentra quién busca lo que vos captaste, te ayuda a llevar un prospecto de la primera llamada a la visita y genera PDFs comparativos profesionales. Todo desde el celular o la laptop."
 image: "posts/2026-11-26-que-es-statetty-portada.jpg"
 tags: [statetty, asesor inmobiliario, whatsapp, captaciones, video]
+hashtags: [novedad, conVideo, producto]
 published: true
 ---
 

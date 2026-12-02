@@ -7,6 +7,7 @@ comments: true
 description: "Las búsquedas de cuentas con tiempo activo pintan los primeros inmuebles apenas llegan, en grupos de a cincuenta, en vez de esperar a que terminen todos."
 image: "posts/2026-11-10-resultados-tandas.png"
 tags: [statetty, mapa, búsqueda, agentes]
+hashtags: [mejora, mapa, busqueda]
 published: true
 ---
 

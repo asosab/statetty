@@ -7,6 +7,7 @@ comments: true
 description: "El menú del engranaje ya no tapa el mapa en el celular: ahora tiene botón de cerrar propio, ancho fijo y se puede seguir usando el mapa con el panel abierto."
 image: "posts/2026-11-10-panel-herramientas.png"
 tags: [statetty, mapa, herramientas, agentes]
+hashtags: [novedad, mapa, herramientas]
 published: true
 ---
 

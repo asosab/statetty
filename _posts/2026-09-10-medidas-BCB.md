@@ -6,6 +6,7 @@ categories: Mercado Inmobiliario, Economía, Política Monetaria
 comments: true
 description: "El BCB restringió liquidez bancaria y frenó la compra de dólares. Aquí te explicamos, como asesor inmobiliario, qué debes saber para asesorar mejor a tus clientes en este nuevo escenario."
 tags: [BCB, Mercado Inmobiliario, Tipo de Cambio, Créditos Hipotecarios, Economía Bolivia, Asesores Inmobiliarios]
+hashtags: [articulo, conPodcast, economia, regulacion, bolivia]
 published: true
 image: "politica_cambiaria.jpg"
 ---

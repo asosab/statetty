@@ -7,6 +7,7 @@ comments: true
 description: "El buscador ya no arranca siempre en Santa Cruz: detecta tu ciudad por tu conexión, recuerda dónde lo dejaste y acepta enlaces con zona."
 image: "posts/2026-11-09-mapa-ciudad.png"
 tags: [statetty, mapa, buscador, inmuebles]
+hashtags: [novedad, mapa, geolocalizacion]
 published: true
 ---
 

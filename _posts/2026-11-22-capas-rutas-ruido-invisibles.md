@@ -7,6 +7,7 @@ comments: true
 description: "Si marcaste «Rutas de micros» o «Ruido» en el panel Capas y el mapa siguió igual, no fue tu sesión ni falta de datos: una regla de estilo vieja dejaba las capas pintadas pero invisibles. Ya está corregido."
 image: "posts/2026-11-22-capas-rutas-se-ven.png"
 tags: [statetty, mapa, rutas, micros, ruido, correccion]
+hashtags: [correccion, mapa, capas]
 published: true
 ---
 
