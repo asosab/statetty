@@ -236,6 +236,18 @@ permalink: /manual/
   table.matrix th{color:var(--navy); font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.02em; text-transform:none;}
   table.matrix td.yes{color:#3E6B2C; font-weight:700;}
   table.matrix td.no{color:#B4491C;}
+  /* diagrama de flujo (sección admin) */
+  .flow{margin:14px 0; display:flex; flex-direction:column; gap:6px;}
+  .fp{background:#f4fafd; border:1px solid #d9ecf5; border-radius:10px; padding:10px 12px; font-size:.92rem;}
+  .fp small{color:#7b8f99;}
+  .fa{color:#17baef; text-align:center; font-size:.9rem;}
+  .fa em{color:#7b8f99; font-size:.78rem; font-style:normal;}
+  .fb{border:1px dashed #c4d4da; border-radius:10px; padding:8px 10px; background:#fffdf4;}
+  .fb-h{font-weight:700; color:#074f66; font-size:.82rem; margin-bottom:4px;}
+  .fb-c{font-size:.85rem; margin:5px 0 5px 10px; padding-left:8px; border-left:3px solid #17baef;}
+  .fb-c span,.fb-c b{color:#074f66;}
+  .fb-c small{color:#7b8f99;}
+  [data-adm][hidden]{display:none !important;}
 
   .note{
     border-left:3px solid var(--gold); background:#FBF6EA; padding:12px 16px;
@@ -317,6 +329,7 @@ permalink: /manual/
       <li class="item"><a href="#actualizar-datos">Actualizar mis datos</a></li>
       <li class="item"><a href="#mas-tiempo">Adquirir más tiempo de uso</a></li>
       <li class="item"><a href="#codigo-regalo">Canjear un código de regalo</a></li>
+      <li class="item" data-adm hidden><a href="#codigos-admin">Códigos de regalo — admin</a></li>
     </ol>
 
     <p class="group-label">Ayuda</p>
@@ -901,6 +914,55 @@ permalink: /manual/
       </div>
     </section>
 
+    <!-- ============ ADMIN (oculto hasta verificar sesión admin) ============ -->
+    <section id="codigos-admin" data-adm hidden>
+      <span class="kicker">ADMINISTRACIÓN</span>
+      <h2>Códigos de regalo — administración <span class="badge badge-web">Solo admin</span></h2>
+      <div>
+        <p class="lede" style="margin-top:0">Desde el Dashboard (<strong>🎁 Códigos de regalo</strong>)
+        el administrador crea enlaces <code>statetty.com/i/…</code> que regalan tiempo de uso a quien
+        los abre. Cada código nace con su shortlink de 8 caracteres y su QR, puede limitarse por cupo
+        de usuarios, por una ventana en que es canjeable y por una geovalla dibujada en el mapa.</p>
+
+        <p><strong>Qué regala cada código:</strong> una cantidad de días que se suman al corte del
+        usuario, o un acceso entre dos fechas fijas (si alguien lo canjea antes de que arranque el
+        rango, queda anotado como «programado» y el sistema lo acredita solo al llegar la fecha).
+        Si el código tiene geovalla, el regalo no toca el corte general: funciona solo mientras el
+        equipo del usuario esté dentro de la zona, y desaparece si el código se desactiva.</p>
+
+        <p>La ficha de cada código muestra quién lo canjeó, los intentos rechazados y sus
+        estadísticas; en la ficha de cada usuario del Dashboard aparece la pestaña
+        <strong>Códigos</strong> con su historial. Cada canje avisa al administrador por Telegram.</p>
+
+        <div class="flow" aria-label="Diagrama de flujo de los códigos de regalo">
+          <div class="fp">🎁 Admin crea el código en el Dashboard<br><small>días | rango fijo · cupo · ventana de canje · geovalla opcional</small></div>
+          <div class="fa">↓ <em>se generan: código + <code>/i/{8 al azar}</code> + QR</em></div>
+          <div class="fp">Visitante abre <code>statetty.com/?code=…</code> (o el <code>/i/…</code> o el QR)</div>
+          <div class="fa">↓ <em>consulta pública; código inexistente → no abre nada</em></div>
+          <div class="fp">Infobox sobre el mapa: qué regala, cupos, fechas, zona</div>
+          <div class="fb">
+            <div class="fb-h">¿Con sesión?</div>
+            <div class="fb-c"><span>No</span> → la tarjeta pide login/registro<br><small>el código espera 72 h en el navegador y canjea al entrar</small></div>
+            <div class="fb-c"><span>Sí</span> → canje automático</div>
+          </div>
+          <div class="fa">↓ <em>valida: activo · dentro de la ventana · cupo atómico · no repetido</em></div>
+          <div class="fb">
+            <div class="fb-h">Al acreditar</div>
+            <div class="fb-c"><b>días</b> → se suman al corte de tiempo</div>
+            <div class="fb-c"><b>rango fijo</b> → acceso solo dentro de [inicio → fin]<br><small>canje anticipado queda «programado», un job lo activa al inicio</small></div>
+            <div class="fb-c"><b>con geovalla</b> → acceso vigente solo dentro de la zona<br><small>el GPS del equipo habilita la búsqueda completa</small></div>
+            <div class="fb-c"><b>rechazo</b> → mensaje con el motivo<br><small>vencido, agotado, desactivado o ya usado; queda en el histórico</small></div>
+          </div>
+          <div class="fa">↓</div>
+          <div class="fp">Telegram al admin: quién canjeó, celular e IDs<br><small>al usuario, su nuevo tiempo aparece en su cuenta</small></div>
+        </div>
+
+        <p style="margin-top:10px"><strong>En vivo:</strong> el administrador puede editar
+        cupos, fechas y la geovalla, o desactivar el código en cualquier momento — el canje y el
+        acceso geo responden de inmediato. El canje solo existe por web; Telegram solo notifica.</p>
+      </div>
+    </section>
+
     <!-- ============ ASISTENTES ============ -->
     <section id="asistentes">
       <span class="kicker">AYUDA</span>
@@ -1024,6 +1086,7 @@ permalink: /manual/
     {title:"Actualizar mis datos", id:"actualizar-datos", kw:"perfil datos editar cambiar información"},
     {title:"Adquirir más tiempo de uso", id:"mas-tiempo", kw:"pagar plan suscripción tiempo qr abonar"},
     {title:"Canjear un código de regalo", id:"codigo-regalo", kw:"código regalo promocional canjear cupón qr enlace invitación días gratis geovalla zona"},
+    {title:"Códigos de regalo — administración", id:"codigos-admin", adm:true, kw:"admin dashboard códigos regalo crear cupo geovalla shortlink qr flujo"},
     {title:"Hablar con el asistente", id:"asistentes", kw:"igor buddy asistente chatbot ia"},
     {title:"Preguntas frecuentes", id:"soporte", kw:"faq ayuda dudas soporte"}
   ];
@@ -1060,6 +1123,7 @@ permalink: /manual/
     var q = norm(searchInput.value.trim());
     if(q === ''){ closeResults(); return; }
     var matches = searchIndex.filter(function(item){
+      if (item.adm && !window.__sttManualAdmin) return false;
       return norm(item.title).indexOf(q) !== -1 || norm(item.kw).indexOf(q) !== -1;
     });
     renderResults(matches);
@@ -1124,4 +1188,25 @@ permalink: /manual/
     });
   }, { rootMargin: '-20% 0px -70% 0px' });
   sections.forEach(function(s){ if(s) obs.observe(s); });
+</script>
+
+<script>
+// Secciones marcadas data-adm: solo se revelan (contenido, índice y buscador)
+// cuando la sesión verificada es de un administrador.
+(function(){
+  function esAdmin(){
+    var u=(window.STT&&STT.getUsuario&&STT.getUsuario())||null;
+    return !!(u&&(u.isAdmin===true||u.role==='admin'));
+  }
+  function revelar(){
+    if(!esAdmin())return;
+    window.__sttManualAdmin=true;
+    document.querySelectorAll('[data-adm]').forEach(function(el){el.hidden=false;});
+  }
+  document.addEventListener('statetty:auth-ready',revelar);
+  if(window.STT&&window.STT.ready&&typeof window.STT.ready.then==='function'){
+    window.STT.ready.then(revelar).catch(function(){});
+  }
+  revelar();
+})();
 </script>
