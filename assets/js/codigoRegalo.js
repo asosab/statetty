@@ -109,6 +109,83 @@
     document.head.appendChild(st);
   }
   function cerrarBox() { if (_box) { _box.remove(); _box = null; } }
+
+  // ── modo cartel (?v=t): QR grande para escanear desde celulares ─────────
+  // El QR se dibuja en el cliente (qrcode-generator por CDN, carga lazy).
+  var _qrCb = null;
+  function qrListo(cb) {
+    if (window.qrcode) return cb();
+    if (_qrCb) { var prev = _qrCb; _qrCb = function () { prev(); cb(); }; return; }
+    _qrCb = cb;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+    s.onload = function () { var f = _qrCb; _qrCb = null; if (f) f(); };
+    s.onerror = function () { _qrCb = null; };
+    document.head.appendChild(s);
+  }
+
+  function cssPoster() {
+    if (document.getElementById('stt-crg-pcss')) return;
+    var st = document.createElement('style');
+    st.id = 'stt-crg-pcss';
+    st.textContent =
+      '#stt-crg-poster{position:fixed;inset:0;z-index:1250;background:#f4fafd;overflow:auto;'
+      + 'display:flex;align-items:center;justify-content:center;font:16px/1.5 Lato,Arial,sans-serif;color:#1f2d33}'
+      + '#stt-crg-poster .po{max-width:480px;width:92%;text-align:center;padding:24px 12px 40px}'
+      + '#stt-crg-poster h1{color:#074f66;font-size:26px;margin:0 0 4px}'
+      + '#stt-crg-poster .po-sub{color:#7b8f99;font-size:14px;margin-bottom:14px}'
+      + '#stt-crg-poster .po-qr{background:#fff;border:2px solid #d9ecf5;border-radius:18px;display:inline-block;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.12)}'
+      + '#stt-crg-poster .po-qr img{display:block;width:min(300px,70vw)}'
+      + '#stt-crg-poster .po-escanea{font-weight:800;color:#074f66;margin:14px 0 6px;font-size:18px}'
+      + '#stt-crg-poster .po-reg{font-size:18px;margin:10px 0}'
+      + '#stt-crg-poster .po-dato{font-size:14px;color:#4a6572;margin:4px 0}'
+      + '#stt-crg-poster .po-mal{background:#fdeceb;color:#b3261e;border-radius:10px;padding:12px;font-weight:700;margin-top:12px}'
+      + '#stt-crg-poster .po-url{font-size:12px;color:#7b8f99;word-break:break-all;margin-top:14px}'
+      + '#stt-crg-poster .po-x{position:fixed;top:10px;right:14px;background:none;border:none;font-size:22px;color:#7b8f99;cursor:pointer;z-index:1251}';
+    document.head.appendChild(st);
+  }
+
+  function mostrarPoster(info) {
+    cssPoster();
+    var viejo = document.getElementById('stt-crg-poster');
+    if (viejo) viejo.remove();
+    var url = info.shortlink ? 'https://statetty.com/i/' + info.shortlink : 'https://statetty.com/?code=' + info.codigo;
+    var po = document.createElement('div');
+    po.id = 'stt-crg-poster';
+    var h = '<button class="po-x" title="Cerrar">×</button><div class="po">'
+      + '<h1>🎁 ' + esc(info.titulo || 'Regalo Statetty') + '</h1>'
+      + '<div class="po-sub">statetty.com</div>'
+      + '<div class="po-qr"><img id="stt-po-qrimg" alt="QR del regalo"></div>'
+      + '<div class="po-escanea">Escaneá el código con tu celular</div>';
+    var regalo = info.tipo === 'dias'
+      ? 'Te regala <b>' + esc(info.dias) + ' día' + (info.dias === 1 ? '' : 's') + '</b> de uso de Statetty.'
+      : 'Te da acceso a Statetty del <b>' + fFecha(info.fInicio) + '</b> al <b>' + fFecha(info.fFin) + '</b>.';
+    h += '<div class="po-reg">' + regalo + '</div>';
+    if (info.cuposRestantes != null) {
+      h += '<div class="po-dato">' + (info.cuposRestantes > 0 ? 'Quedan <b>' + info.cuposRestantes + '</b> cupos.' : 'No quedan cupos.') + '</div>';
+    }
+    if (info.activacion && (info.activacion.desde || info.activacion.hasta)) {
+      h += '<div class="po-dato">Se puede canjear ' + fFecha(info.activacion.desde) + ' → ' + fFecha(info.activacion.hasta) + '</div>';
+    }
+    if (info.tieneGeovalla) h += '<div class="po-dato">📍 Válido solo dentro de la zona marcada para este regalo.</div>';
+    if (info.estado === 'inactivo') h += '<div class="po-mal">Este regalo fue desactivado.</div>';
+    else if (info.estado === 'vencido') h += '<div class="po-mal">Este regalo ya venció.</div>';
+    else if (info.estado === 'agotado') h += '<div class="po-mal">Los cupos de este regalo se agotaron.</div>';
+    else if (info.estado === 'pendiente') h += '<div class="po-dato">Habilita el ' + fFecha(info.activacion.desde) + '.</div>';
+    h += '<div class="po-url">' + esc(url) + '</div></div>';
+    po.innerHTML = h;
+    document.body.appendChild(po);
+    po.querySelector('.po-x').addEventListener('click', function () { po.remove(); });
+    qrListo(function () {
+      try {
+        var qr = window.qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        var img = po.querySelector('#stt-po-qrimg');
+        if (img) img.src = qr.createDataURL(10, 4);
+      } catch (e) {}
+    });
+  }
   function abrirBox(info) {
     cssBox();
     cerrarBox();
@@ -228,8 +305,21 @@
   function main() {
     var url = new URL(location.href);
     var code = url.searchParams.get('code');
+    var posterMode = url.searchParams.get('v') === 't';
     if (code) {
       code = code.trim().toLowerCase();
+      if (posterMode) {
+        // Cartel de presentación: no guarda pendiente ni canjea — solo muestra
+        // el QR grande y la info para que otros lo escaneen desde su celular.
+        url.searchParams.delete('code');
+        url.searchParams.delete('v');
+        history.replaceState(null, '', url.toString());
+        fetch(apiBase() + 'statetty/codigos/' + encodeURIComponent(code))
+          .then(function (r) { return r.json(); })
+          .then(function (info) { if (info && info.existe) mostrarPoster(info); })
+          .catch(function () {});
+        return;
+      }
       guardarPendiente(code);
       url.searchParams.delete('code');
       history.replaceState(null, '', url.toString());
