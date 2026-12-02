@@ -184,8 +184,9 @@
 
   // ── canje ────────────────────────────────────────────────────────────────
   var _canjeando = false;
+  var _resuelto = false; // canje ya respondido: ningún auth-ready/interval lo reintenta
   function canjear(info) {
-    if (_canjeando) return;
+    if (_canjeando || _resuelto) return;
     var t = token();
     if (!t) { actualizarBotones(info); return; }
     _canjeando = true;
@@ -197,6 +198,7 @@
       body: JSON.stringify(body),
     }).then(function (r) { return r.json(); }).then(function (r) {
       _canjeando = false;
+      _resuelto = true;
       borrarPendiente();
       renderResultado(r, info);
       if (r && r.ok && r.conGeovalla && info.geovalla) {
@@ -211,10 +213,13 @@
   }
 
   // ── accesos geo vigentes del usuario (en cualquier carga, sin ?code) ─────
+  var _gateActivo = false; // las zonas se pintan una sola vez
   function activarGateGeo() {
+    if (_gateActivo) return;
     var u = usuario();
     var accesos = u && u.geoAccesos;
     if (!accesos || !accesos.length) return;
+    _gateActivo = true;
     accesos.forEach(function (a) { pintarGeovalla(a.geovalla, '#7b8f99'); });
     iniciarWatch();
   }
@@ -242,8 +247,14 @@
         if (!info || !info.existe) { borrarPendiente(); return; }
         abrirBox(info);
         var intento = 0;
-        var alAuth = function (ev) {
+        var espera = null;
+        var alAuth = function () {
+          if (_resuelto) {
+            if (espera) { clearInterval(espera); espera = null; }
+            return;
+          }
           if (token()) {
+            if (espera) { clearInterval(espera); espera = null; }
             if (info.tieneGeovalla && !window.STT_CODIGO_POS) iniciarWatch();
             canjear(info);
             activarGateGeo();
@@ -255,11 +266,11 @@
         // Si la sesión ya estaba resuelta antes de este script:
         if (token()) alAuth();
         else {
-          // Si el GPS lento responde después, re-canje no aplica: el canje no
-          // depende de la posición (la geovalla limita el uso, no el canje).
-          var espera = setInterval(function () {
+          // El canje no depende de la posición (la geovalla limita el uso, no
+          // el canje): el intervalo solo vigila que llegue la sesión.
+          espera = setInterval(function () {
             intento++;
-            if (token() || intento > 120) clearInterval(espera);
+            if (token() || _resuelto || intento > 120) clearInterval(espera);
             if (token()) alAuth();
           }, 1000);
         }
