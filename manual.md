@@ -631,7 +631,8 @@ permalink: /manual/
         <div class="card"><h4>Nivel socioeconómico</h4><p>Colorea cada manzano del Censo 2024 (INE)
         por su decil de ingreso estimado: rojo bajo, verde alto, gris sin ficha censal. Al pasar el
         cursor ves el ingreso estimado, % de educación superior, salud privada e internet, más el
-        precio de venta $us/m² de la oferta de la zona. Pídela con el mapa acercado a un barrio.</p></div>
+        precio de venta $us/m² de la oferta de la zona. Pídela con el mapa acercado a un barrio.
+        Requiere sesión con tiempo activo.</p></div>
         <div class="card"><h4>División administrativa</h4><p>Contornos oficiales de la Guía Urbana
         municipal: los 13 distritos urbanos/rurales más el Distrito Industrial, el perímetro del
         área urbana con sus ampliaciones, el límite jurisdiccional del municipio y los límites

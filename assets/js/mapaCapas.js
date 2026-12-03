@@ -12,6 +12,10 @@
  * - Checkbox «Rutas de micros»: pinta TODAS las líneas que cruzan la zona
  *   (endpoint statetty/rutasMicros/capas) + los resultados de búsqueda del
  *   toolbox (vía window.STT_RUTAS_MICROS).
+ * - Checkbox «Nivel socioeconómico»: manzanos censales por decil NSE
+ *   (endpoint statetty/nse/manzanas). Solo cuentas activas con tiempo
+ *   (regla del dueño 2026-12-03): sin sesión el checkbox invita a iniciarla
+ *   y el servidor responde sin_tiempo, igual que la capa «Demanda WhatsApp».
  *
  * La capa de ruido también se puede alternar desde la sección «Ruido urbano»
  * del toolbox de rutas (botón stt-rm-mostrar-ruido → STT_CAPAS.ruido.alternar).
@@ -694,6 +698,7 @@
 
   function actualizarNse() {
     if (!nseActivo || !mapa) return;
+    if (!sesionActiva()) { apagarNse(); avisarRuido('Inicia sesión con una cuenta activa para ver el nivel socioeconómico.', true); return; }
     var fig = figurasActuales();
     var bb = bboxDeZona(fig);
     if (!zonaCabeNse(bb)) {
@@ -706,7 +711,7 @@
     FUENTE_NSE.obtener({ bbox: bb, fig: fig }, function (bbF) {
       var q = 'minLng=' + bbF.minLng + '&minLat=' + bbF.minLat +
               '&maxLng=' + bbF.maxLng + '&maxLat=' + bbF.maxLat;
-      return fetch(baseApi() + API_NSE_MANZANAS + '?' + q)
+      return getAuthed(API_NSE_MANZANAS + '?' + q)
         .then(function (r) { if (!r.ok) { var e = new Error('http'); e.status = r.status; throw e; } return r.json(); })
         .then(function (d) {
           if (!d || d.ok === false) { var e2 = new Error('sin_datos'); e2.status = 0; throw e2; }
@@ -717,12 +722,18 @@
       pintarNse(res.items, fig);
     }).catch(function (err) {
       if (peticionNse !== miReq) return;
+      if (err && err.status === 403) { apagarNse(); avisarRuido('Tu cuenta no tiene tiempo activo para ver el nivel socioeconómico.', true); return; }
       avisarRuido(err && err.status === 0 ? 'Sin datos de NSE en esta zona.' : 'Falló la consulta de nivel socioeconómico.', true);
     });
   }
 
   function encenderNse() {
     if (!mapa) { avisarRuido('El mapa aún no está listo.', true); return; }
+    if (!sesionActiva()) {
+      if (chkNse) chkNse.checked = false;
+      avisarRuido('Inicia sesión con una cuenta activa para ver el nivel socioeconómico.', true);
+      return;
+    }
     nseActivo = true;
     if (!capaNse) capaNse = L.layerGroup().addTo(mapa);
     repintarLeyenda();
@@ -1350,8 +1361,8 @@
           '<input type="checkbox" id="stt-capa-verde-sat"> Verde satélite</label>' +
         '<label title="Verde que ve el peatón: índice GVI 0–100 calculado sobre panoramas de calle (anillo sobre el hexágono). Verde intenso = calle muy arbolada; rojo = vereda desnuda. Cobertura: levantamiento por distritos de SCZ.">' +
           '<input type="checkbox" id="stt-capa-verde-calle"> Verde en calle</label>' +
-        '<div class="stt-capas-sub">Censo 2024</div>' +
-        '<label title="Nivel socioeconómico estimado por manzano censal (INE Censo 2024): decil nacional del ingreso por persona predicho con la Encuesta de Hogares 2025, cruzado con precio de venta $us/m² de la oferta Statetty. Rojo = bajo, verde = alto; gris = manzano sin ficha (el INE suprime manzanos chicos).">' +
+        '<div class="stt-capas-sub">Censo 2024 (cuenta activa)</div>' +
+        '<label title="Nivel socioeconómico estimado por manzano censal (INE Censo 2024): decil nacional del ingreso por persona predicho con la Encuesta de Hogares 2025, cruzado con precio de venta $us/m² de la oferta Statetty. Rojo = bajo, verde = alto; gris = manzano sin ficha (el INE suprime manzanos chicos). Solo cuentas activas.">' +
           '<input type="checkbox" id="stt-capa-nse"> Nivel socioeconómico</label>' +
         '<div class="stt-capas-sub">Demanda WhatsApp (cuenta activa)</div>' +
         '<label title="Requerimientos de inmuebles publicados por asesores en grupos de WhatsApp: qué buscan, dónde y con qué presupuesto. Solo cuentas activas.">' +
