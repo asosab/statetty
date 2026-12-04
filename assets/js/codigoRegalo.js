@@ -306,6 +306,7 @@
         canjear(info);
       });
       _box.querySelector('#stt-crg-otra').addEventListener('click', function () {
+        if (!confirm('Esto cerrará tu sesión actual (' + nombre + ') para que puedas entrar con otra cuenta y activar el regalo ahí. ¿Continuar?')) return;
         if (window.STT && STT.logout) STT.logout();
         if (window.STT && STT.startLogin) STT.startLogin();
       });
