@@ -935,7 +935,9 @@ permalink: /manual/
         cualquiera (la lista de agentes de una agencia, por ejemplo) y el sistema extrae los números;
         solo esos celulares pueden canjear, aunque falte el código de país. Todas las fechas y horas
         del formulario se leen en el <strong>país elegido</strong>: «canjeable 9:00–10:00, Bolivia»
-        significa 9:00 de la mañana en La Paz, en cualquier parte del mundo.</p>
+        significa 9:00 de la mañana en La Paz, en cualquier parte del mundo. Por defecto todo código
+        es <strong>exclusivo</strong>: quien ya tiene un regalo en uso no puede activar otro hasta que
+        se agote —el admin puede permitir solapamiento destildando la opción.</p>
 
         <p><strong>Qué regala cada código:</strong> una cantidad de días que se suman al corte del
         usuario, o un acceso entre dos fechas fijas (si alguien lo canjea antes de que arranque el
@@ -958,7 +960,7 @@ permalink: /manual/
             <div class="fb-c"><span>No</span> → la tarjeta pide login/registro<br><small>el código espera 72 h en el navegador y canjea al entrar</small></div>
             <div class="fb-c"><span>Sí</span> → canje automático</div>
           </div>
-          <div class="fa">↓ <em>valida: activo · dentro de la ventana · cupo atómico · no repetido · teléfono invitado si hay lista</em></div>
+          <div class="fa">↓ <em>valida: activo · dentro de la ventana · cupo atómico · no repetido · teléfono invitado si hay lista · exclusividad (un regalo en uso a la vez)</em></div>
           <div class="fb">
             <div class="fb-h">Al acreditar</div>
             <div class="fb-c"><b>días</b> → se suman al corte de tiempo</div>

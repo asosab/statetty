@@ -225,6 +225,7 @@
     }
     if (info.tieneGeovalla) h += '<div class="po-dato">📍 Válido solo dentro de la zona marcada para este regalo.</div>';
     if (info.soloInvitados) h += '<div class="po-dato">🔒 Solo para invitados de la lista.</div>';
+    if (info.exclusivo) h += '<div class="po-dato">1️⃣ Solo un regalo a la vez: si ya tenés otro en uso, podés activar este cuando se agote.</div>';
     if (info.estado === 'inactivo') h += '<div class="po-mal">Este regalo fue desactivado.</div>';
     else if (info.estado === 'vencido') h += '<div class="po-mal">Este regalo ya venció.</div>';
     else if (info.estado === 'agotado') h += '<div class="po-mal">Los cupos de este regalo se agotaron.</div>';
@@ -272,6 +273,9 @@
     }
     if (info.soloInvitados) {
       h += '<div class="crg-mini">🔒 Solo para invitados: canjea con la cuenta de tu número de WhatsApp invitado.</div>';
+    }
+    if (info.exclusivo) {
+      h += '<div class="crg-mini">1️⃣ Solo un regalo a la vez — si ya tenés otro en uso, este se puede activar cuando aquel se agote.</div>';
     }
     if (info.estado === 'inactivo') h += '<div class="crg-err">Este regalo fue desactivado.</div>';
     else if (info.estado === 'vencido') h += '<div class="crg-err">Este regalo ya venció.</div>';
