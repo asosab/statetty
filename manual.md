@@ -908,9 +908,10 @@ permalink: /manual/
         <code>statetty.com/i/…</code> o <code>statetty.com/?code=…</code> (también vale escanear su QR),
         al abrirlo aparece una tarjeta sobre el mapa que te cuenta qué regala: cuántos días, entre qué
         fechas sirve y cuántos cupos quedan.</p>
-        <p>Si ya tienes sesión iniciada, el regalo se acredita solo. Si no, la tarjeta te pide iniciar
-        sesión o registrarte: el código queda guardado en tu navegador y se canjea en cuanto entras.
-        Los días se suman al tiempo que ya tengas.</p>
+        <p>Si ya tienes sesión iniciada, la tarjeta muestra en qué cuenta estás y te pide confirmar:
+        el regalo solo se acredita al pulsar «Activar el regalo». Si no tienes sesión, te pide iniciar
+        sesión o registrarte: el código queda guardado en tu navegador y te vuelve a pedir confirmación
+        en cuanto entras. Los días se suman al tiempo que ya tengas.</p>
         <p>Algunos códigos valen solo dentro de una zona marcada en el mapa. Esos se canjean desde
         cualquier lugar, pero el regalo funciona únicamente mientras tu equipo esté dentro de la zona
         (permiso de ubicación activo). Si el código está vencido, sin cupos o desactivado, la tarjeta
@@ -957,8 +958,8 @@ permalink: /manual/
           <div class="fp">Infobox sobre el mapa: qué regala, cupos, fechas, zona</div>
           <div class="fb">
             <div class="fb-h">¿Con sesión?</div>
-            <div class="fb-c"><span>No</span> → la tarjeta pide login/registro<br><small>el código espera 72 h en el navegador y canjea al entrar</small></div>
-            <div class="fb-c"><span>Sí</span> → canje automático</div>
+            <div class="fb-c"><span>No</span> → la tarjeta pide login/registro<br><small>el código espera 72 h en el navegador y pide confirmación al entrar</small></div>
+            <div class="fb-c"><span>Sí</span> → muestra la cuenta y pide confirmación<br><small>«Usar otra cuenta» cambia de sesión antes de canjear</small></div>
           </div>
           <div class="fa">↓ <em>valida: activo · dentro de la ventana · cupo atómico · no repetido · teléfono invitado si hay lista · exclusividad (un regalo en uso a la vez)</em></div>
           <div class="fb">

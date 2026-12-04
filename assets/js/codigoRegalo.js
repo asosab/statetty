@@ -289,10 +289,26 @@
     actualizarBotones(info);
   }
   function actualizarBotones(info) {
-    if (info.estado !== 'vigente' && info.estado !== 'pendiente') return;
+    if (info.estado !== 'vigente') return;
     var btns = _box.querySelector('#stt-crg-btns');
     if (token()) {
-      btns.innerHTML = '<span class="crg-mini">Canjeando tu regalo…</span>';
+      // Confirmación explícita: el canje no se ejecuta al abrir el link,
+      // solo al pulsar — evita consumir el código en la cuenta equivocada.
+      var u = usuario() || {};
+      var nombre = [u.first_name, u.last_name].filter(Boolean).join(' ') || u.username || u.email || 'tu cuenta';
+      var ident = u.waphone ? '+' + String(u.waphone) : (u.email || '');
+      btns.innerHTML = '<button id="stt-crg-confirmar">🎁 Activar el regalo</button>'
+        + '<button id="stt-crg-otra" class="crg-gris">Usar otra cuenta</button>';
+      var est = _box.querySelector('#stt-crg-estado');
+      if (est) est.textContent = 'Cuenta activa: ' + nombre + (ident ? ' (' + ident + ')' : '') + '.';
+      _box.querySelector('#stt-crg-confirmar').addEventListener('click', function () {
+        btns.innerHTML = '<span class="crg-mini">Canjeando tu regalo…</span>';
+        canjear(info);
+      });
+      _box.querySelector('#stt-crg-otra').addEventListener('click', function () {
+        if (window.STT && STT.logout) STT.logout();
+        if (window.STT && STT.startLogin) STT.startLogin();
+      });
     } else {
       btns.innerHTML = '<button id="stt-crg-login">Iniciar sesión o registrarme</button>';
       _box.querySelector('#stt-crg-login').addEventListener('click', function () {
@@ -411,7 +427,9 @@
           if (token()) {
             if (espera) { clearInterval(espera); espera = null; }
             if (info.tieneGeovalla && !window.STT_CODIGO_POS) iniciarWatch();
-            canjear(info);
+            // Sin canje automático: se muestra la confirmación y se activa
+            // solo si el usuario pulsa «Activar el regalo».
+            actualizarBotones(info);
             activarGateGeo();
           } else {
             actualizarBotones(info);
