@@ -277,6 +277,7 @@
 
     {
       legend: 'Índice verde',
+      reqCapa: 'verde',
       tooltip: 'Exige un mínimo de verde en la zona del inmueble, según la capa Verde del mapa. En 0 o vacío no filtra.',
       fields: [
         { name: 'copaMin', type: 'slider', label: 'Verde de copas mínimo (%)', min: 0, max: 100,
@@ -296,6 +297,7 @@
 
     {
       legend: 'Nivel socioeconómico',
+      reqCapa: 'nse',
       tooltip: 'Exige un rango de nivel socioeconómico de la zona del inmueble, según la capa NSE del mapa (Censo 2024). En 0 o vacío no filtra.',
       fields: [
         { name: 'nseMin', type: 'slider', label: 'NSE mínimo (0-100)', min: 0, max: 100,
@@ -659,6 +661,8 @@
       '#' + SECTION_ID + ' fieldset.fndinm-fieldset-open .fndinm-legend-caret{transform:rotate(90deg);}' +
       '#' + SECTION_ID + ' .fndinm-fieldset-body{display:none;padding-top:6px;}' +
       '#' + SECTION_ID + ' fieldset.fndinm-fieldset-open .fndinm-fieldset-body{display:block;}' +
+      // Un fieldset cuya capa no cubre la zona del filtro se oculta entero.
+      '#' + SECTION_ID + ' fieldset.fndinm-oculto{display:none;}' +
       '#' + SECTION_ID + ' .fndinm-row{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;}' +
       '#' + SECTION_ID + ' .fndinm-row:last-child{margin-bottom:0;}' +
       '#' + SECTION_ID + ' .fndinm-row label{font-size:.8rem;opacity:.8;}' +
@@ -1178,19 +1182,109 @@
     });
   }
 
+  // ── cobertura de filtros por ciudad (regla del dueño 2026-12-05) ──────────
+  // Los fieldsets con reqCapa (índice verde, NSE) solo se ofrecen donde su
+  // capa tiene datos. Punto de referencia: figuras dibujadas > campo lat/lng
+  // > centro del mapa — un filtro geolocalizado en ciudad con cobertura
+  // mantiene sus fieldsets aunque la vista esté en otra. Fuera de cobertura
+  // el fieldset se oculta entero, salvo que ya tenga valores (un filtro
+  // armado conserva su control). Si el endpoint no responde, todo visible.
+  var API_CAPAS_DISP = 'statetty/capas/disponibles';
+  var covFiltros = null;      // {capa: bool} última respuesta recibida
+  var covPunto = null;        // {lat,lng} del último punto consultado
+  var covPet = 0;             // serial de peticiones
+  var covPend = false;
+  var covDebounce = null;
+  var covConectado = false;
+
+  function puntoCoberturaFiltros() {
+    var figApi = (window.STT_CAPAS_CACHE && window.STT_CAPAS_CACHE.fig) || null;
+    if (figApi) {
+      var fig = figApi.actuales();
+      if (figApi.hay(fig)) {
+        var bb = figApi.bbox(fig);
+        return { lat: (bb.minLat + bb.maxLat) / 2, lng: (bb.minLng + bb.maxLng) / 2 };
+      }
+    }
+    var ll = document.getElementById('fndInm-latlng');
+    var p = ll && parseLatLng(ll.value);
+    if (p) return p;
+    return window.map ? window.map.getCenter() : null;
+  }
+
+  function pedirCoberturaFiltros(forzar) {
+    if (covPend) return;
+    var p = puntoCoberturaFiltros();
+    if (!p) return;
+    // Escala ciudad: solo se repide si el punto de referencia se movió >0,3°.
+    if (!forzar && covPunto &&
+        Math.abs(p.lat - covPunto.lat) < 0.3 &&
+        Math.abs(p.lng - covPunto.lng) < 0.3) return;
+    covPunto = { lat: p.lat, lng: p.lng };
+    var miPet = ++covPet;
+    var celda = Math.round(p.lat * 5) / 5 + ',' + Math.round(p.lng * 5) / 5;
+    var pedir = function () {
+      var base = window.STATETTY_CONFIG ? STATETTY_CONFIG.WS_API_BASE : '';
+      return fetch(base + API_CAPAS_DISP + '?lat=' + p.lat + '&lng=' + p.lng)
+        .then(function (r) { return r.ok ? r.json() : null; });
+    };
+    var CC = window.STT_CAPAS_CACHE;
+    covPend = true;
+    (CC ? CC.consulta('capas-disponibles', celda, pedir, { ttlMs: 10 * 60e3 }) : pedir())
+      .then(function (d) {
+        if (miPet !== covPet) return;
+        if (d && d.capas) {
+          covFiltros = d.capas;
+          var form = document.getElementById(FORM_ID);
+          if (form && form._fieldsetRefs) refreshEstados(form, form._fieldsetRefs);
+        }
+      })
+      .catch(function () { /* sin cobertura: todo visible, como antes */ })
+      .then(function () { covPend = false; });
+  }
+
+  function programarCoberturaFiltros(forzar, ms) {
+    clearTimeout(covDebounce);
+    covDebounce = setTimeout(function () { pedirCoberturaFiltros(!!forzar); }, ms || 600);
+  }
+
+  // Se engancha una sola vez: espera al mapa y repide cobertura al moverlo
+  // y al cambiar las figuras (la zona del filtro puede saltar de ciudad).
+  function conectarCoberturaFiltros() {
+    if (covConectado) return;
+    covConectado = true;
+    var intentos = 0;
+    var iv = setInterval(function () {
+      intentos++;
+      if (!window.map) { if (intentos > 80) clearInterval(iv); return; }
+      clearInterval(iv);
+      window.map.on('moveend', function () { programarCoberturaFiltros(false, 600); });
+      document.addEventListener('stt:figuras-cambio', function () {
+        programarCoberturaFiltros(true, 300);
+      });
+      pedirCoberturaFiltros(true);
+    }, 250);
+  }
+
   function refreshEstados(form, fieldsetRefs) {
     if (!form || !fieldsetRefs) return;
     syncSliders(form);
     var urlEl = form.elements['url'];
     var hayUrl = !!(urlEl && String(urlEl.value).trim() !== '');
     fieldsetRefs.forEach(function (ref) {
+      var usado = (ref.group.fields || []).some(function (f) { return campoAportaValor(form, f); });
+      // Un fieldset cuya capa no cubre la zona del filtro se oculta entero —
+      // salvo que ya tenga valores (un filtro armado conserva su control).
+      var oculto = !!(ref.group.reqCapa && covFiltros &&
+                      covFiltros[ref.group.reqCapa] === false && !usado);
+      ref.el.classList.toggle('fndinm-oculto', oculto);
+      if (oculto) ref.el.classList.remove('fndinm-fieldset-open');
       ref.el.classList.remove('fndinm-estado-usado', 'fndinm-estado-ignorado');
       if (hayUrl) {
         var esUrl = (ref.group.fields || []).some(function (f) { return f.name === 'url'; });
         ref.el.classList.add(esUrl ? 'fndinm-estado-usado' : 'fndinm-estado-ignorado');
         return;
       }
-      var usado = (ref.group.fields || []).some(function (f) { return campoAportaValor(form, f); });
       if (usado) ref.el.classList.add('fndinm-estado-usado');
     });
   }
@@ -1580,9 +1674,11 @@
     attachFieldsetAccordion(form, fieldsetRefs);
 
     // Recalcular leyendas y estado de uso ante cualquier cambio
-    form.addEventListener('input', function () {
+    form.addEventListener('input', function (e) {
       refreshLegends(form, fieldsetRefs);
       refreshEstados(form, fieldsetRefs);
+      // Cambiar el lat/lng del filtro puede saltar de ciudad: repide cobertura.
+      if (e.target && e.target.id === 'fndInm-latlng') programarCoberturaFiltros(true, 800);
     });
     form.addEventListener('change', function () {
       refreshLegends(form, fieldsetRefs);
@@ -1690,6 +1786,9 @@
     refreshLegends(form, fieldsetRefs);
     refreshEstados(form, fieldsetRefs);
     form._fieldsetRefs = fieldsetRefs;
+    // Cobertura por ciudad de los fieldsets con reqCapa (verde, NSE):
+    // espera al mapa, consulta una vez y repide al mover vista/figuras.
+    conectarCoberturaFiltros();
 
     // Fila secundaria, justo encima de Buscar/Limpiar: compartir la búsqueda
     // como JSON entre usuarios (ej. por WhatsApp) o que soporte le pase una

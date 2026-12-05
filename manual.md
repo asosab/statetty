@@ -514,6 +514,10 @@ permalink: /manual/
         </div>
         <p>Si <a href="#dibujar-zona">dibujaste una zona en el mapa</a>, el área dibujada manda sobre la
         ubicación y el radio del filtro.</p>
+        <p>Los filtros de <strong>Índice verde</strong> y <strong>Nivel socioeconómico</strong> solo se ofrecen
+        cuando la zona de tu búsqueda tiene datos de esas capas: si tu zona dibujada o tus coordenadas caen
+        en una ciudad con índice verde o censo cargado, aparecen aunque estés mirando otra parte del mapa;
+        si no, ni se muestran.</p>
         <p>Cuando termines, pulsa <strong>🔎 Buscar</strong>. Verás una barra de progreso mientras se procesa
         y luego te lleva directo al mapa de resultados. El botón <strong>↺ Limpiar</strong> borra todo lo
         configurado (te pide confirmación) y deja «infocasas» en Debe excluir, que es el valor por defecto.</p>
