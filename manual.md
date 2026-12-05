@@ -656,7 +656,9 @@ permalink: /manual/
       y, cuando el dato existe, dirección, barrio y distrito. Los puntos que vienen de Google Maps
       llevan además su ranking: la puntuación ponderada de Statetty junto a la nota y las reseñas.
       Los de la Guía Urbana municipal —más de cinco mil lugares oficiales— no tienen estrellas pero
-      sí ficha de ubicación.</p>
+      sí ficha de ubicación. Solo se ofrecen las categorías que existen en la ciudad que estás
+      mirando; si esa ciudad no tiene equipamientos cargados, el icono ni siquiera aparece y vuelve
+      a mostrarse solo al mover el mapa a una zona con datos.</p>
       <p>Si tienes <a href="#dibujar-zona">una zona dibujada</a>, todas estas capas consultan solo dentro
       de ella; si no, siguen lo que se ve en pantalla y se actualizan al mover el mapa.</p>
     </section>

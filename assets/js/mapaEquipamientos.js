@@ -3,12 +3,15 @@
  * Segundo icono flotante junto al de 🗂️ Capas (mismo comportamiento: icono
  * colapsado que se despliega sobre la caja, estado persistido).
  *
- * Los checkboxes se arman con GET statetty/equipamientos/categorias (conteo
- * por categoría en la colección `equipamientos`); si el endpoint no responde
- * se muestra al menos «Aparcamientos». Cada categoría activa pinta marcadores
- * de GET statetty/equipamientos?bbox&categoria=... — si hay figuras dibujadas
- * (✏️/📍) la zona se limita a su bbox y se filtra adentro; si no, sigue la
- * vista y se actualiza al mover el mapa. Datos públicos (POIs de Google Maps).
+ * Los checkboxes se arman con GET statetty/equipamientos/categorias?lat&lng
+ * (conteo por categoría cerca del centro de la vista); se repiden al mover el
+ * mapa a otra ciudad. Si la ciudad mirada no tiene equipamientos el panel —
+ * icono y todo — se oculta, y reaparece solo al volver a una zona con datos.
+ * Si el endpoint no responde se muestra al menos «Aparcamientos». Cada
+ * categoría activa pinta marcadores de GET statetty/equipamientos?bbox&categoria=...
+ * — si hay figuras dibujadas (✏️/📍) la zona se limita a su bbox y se filtra
+ * adentro; si no, sigue la vista y se actualiza al mover el mapa.
+ * Datos públicos (POIs de Google Maps).
  */
 (function () {
   'use strict';
@@ -84,7 +87,8 @@
   var activas = {};                  // categoria → true
   var peticionEq = 0;
   var debounceMove = null;
-  var catsCargadas = false;
+  var ultimoCentroCats = null;   // centro de la última consulta de categorías
+  var catsPet = 0;               // serial de peticiones de categorías
 
   function baseApi() {
     return (window.STATETTY_CONFIG && STATETTY_CONFIG.WS_API_BASE) || '';
@@ -271,41 +275,82 @@
   }
 
   // ── lista de categorías (checkboxes) ──────────────────────────────────────
+  function agregarCheckbox(c) {
+    var slug = c.categoria;
+    var lab = document.createElement('label');
+    var chk = document.createElement('input');
+    chk.type = 'checkbox';
+    chk.checked = !!activas[slug];
+    chk.addEventListener('change', function () {
+      activas[slug] = chk.checked;
+      repintar();
+    });
+    lab.appendChild(chk);
+    lab.appendChild(document.createTextNode(' ' + nombreCat(slug) + (c.n ? ' (' + c.n + ')' : '')));
+    listaBox.appendChild(lab);
+  }
+
   function pintarCheckboxes(cats) {
     if (!listaBox) return;
     listaBox.innerHTML = '';
-    cats.forEach(function (c) {
-      var slug = c.categoria;
-      var lab = document.createElement('label');
-      var chk = document.createElement('input');
-      chk.type = 'checkbox';
-      chk.checked = !!activas[slug];
-      chk.addEventListener('change', function () {
-        activas[slug] = chk.checked;
-        repintar();
-      });
-      lab.appendChild(chk);
-      lab.appendChild(document.createTextNode(' ' + nombreCat(slug) + (c.n ? ' (' + c.n + ')' : '')));
-      listaBox.appendChild(lab);
+    var vistos = {};
+    cats.forEach(function (c) { vistos[c.categoria] = true; agregarCheckbox(c); });
+    // Una categoría encendida conserva su checkbox aunque salga de cobertura
+    // (misma regla que las capas del menú 🗂️).
+    catsActivas().forEach(function (slug) {
+      if (!vistos[slug]) agregarCheckbox({ categoria: slug, n: 0 });
     });
   }
 
-  function cargarCategorias() {
-    if (catsCargadas || !listaBox) return;
-    catsCargadas = true;
-    var base = [{ categoria: 'aparcamiento', n: 0 }];
-    // ttl 6 h: unaVez persistía la lista para siempre en sessionStorage y
-    // las categorías nuevas (import Guía Urbana) no aparecían en pestañas viejas.
-    CC.consulta('equip-categorias', 'solo', function () {
-      return fetch(baseApi() + API_CATS).then(function (r) { return r.ok ? r.json() : null; });
+  // Visibilidad del panel entero: en una ciudad sin equipamientos no se
+  // muestra ni el icono 🏙️ (nada de menús que llevan a un lugar vacío).
+  function setCoberturaEq(v) {
+    if (movilBox) movilBox.style.display = v ? '' : 'none';
+    else if (panelEq) panelEq.style.display = v ? '' : 'none';
+    if (!v) {
+      if (capaEq) capaEq.clearLayers();
+      avisar('', false);
+    }
+  }
+
+  function aplicarCobertura(cats) {
+    if (!cats.length) { setCoberturaEq(false); return; }
+    setCoberturaEq(true);
+    pintarCheckboxes(cats);
+  }
+
+  var BASE_CATS = [{ categoria: 'aparcamiento', n: 0 }];
+
+  // Consulta las categorías cerca del centro actual del mapa. Se repide solo
+  // si el centro se movió >0,3° de la última respuesta (escala ciudad); el
+  // cache por celda (~0,2°) evita repetir al volver sobre la misma zona.
+  function pedirCategorias(forzar) {
+    if (!listaBox || !mapa) return;
+    var c = mapa.getCenter();
+    if (!forzar && ultimoCentroCats &&
+        Math.abs(c.lat - ultimoCentroCats.lat) < 0.3 &&
+        Math.abs(c.lng - ultimoCentroCats.lng) < 0.3) return;
+    ultimoCentroCats = { lat: c.lat, lng: c.lng };
+    var miPet = ++catsPet;
+    var celda = Math.round(c.lat * 5) / 5 + ',' + Math.round(c.lng * 5) / 5;
+    // ttl 6 h: las categorías nuevas (import Guía Urbana) deben aparecer
+    // en pestañas viejas sin esperar al cierre de sesión.
+    CC.consulta('equip-categorias', celda, function () {
+      return fetch(baseApi() + API_CATS + '?lat=' + c.lat + '&lng=' + c.lng)
+        .then(function (r) { return r.ok ? r.json() : null; });
     }, { ttlMs: 6 * 3600e3 }).then(function (d) {
+      if (miPet !== catsPet) return;
       var cats = (d && d.categorias) || [];
+      if (!cats.length) { aplicarCobertura([]); return; }
       var slugs = {};
-      cats.forEach(function (c) { slugs[c.categoria] = true; });
-      base.forEach(function (b) { if (!slugs[b.categoria]) cats.unshift(b); });
-      pintarCheckboxes(cats.length ? cats : base);
+      cats.forEach(function (x) { slugs[x.categoria] = true; });
+      BASE_CATS.forEach(function (b) { if (!slugs[b.categoria]) cats.unshift(b); });
+      aplicarCobertura(cats);
     }).catch(function () {
-      pintarCheckboxes(base);
+      if (miPet !== catsPet) return;
+      // Sin respuesta (API vieja o sin red): si ya hay lista se conserva;
+      // si nunca cargó, comportamiento de siempre (mínimo «Aparcamientos»).
+      if (!listaBox.children.length) aplicarCobertura(BASE_CATS);
     });
   }
 
@@ -326,7 +371,7 @@
     if (movilBox) movilBox.classList.toggle('colapsado', !eqAbiertas);
     if (btnIcono) btnIcono.setAttribute('aria-expanded', String(eqAbiertas));
     try { localStorage.setItem('stt-equip-abierto', eqAbiertas ? '1' : '0'); } catch (e) {}
-    if (eqAbiertas) cargarCategorias();
+    if (eqAbiertas) pedirCategorias(false);
   }
 
   function cerrarEqMovil() { setAbiertasMovil(false); }
@@ -472,11 +517,14 @@
     montarPanel();
     iniciarModoMovil();
     mapa.on('moveend', function () {
-      if (mapa && !hayFiguras(figurasActuales()) && catsActivas().length) {
-        clearTimeout(debounceMove);
-        debounceMove = setTimeout(actualizarEq, 600);
-      }
+      clearTimeout(debounceMove);
+      debounceMove = setTimeout(function () {
+        pedirCategorias(false);   // el icono aparece/desaparece según la ciudad
+        if (!hayFiguras(figurasActuales()) && catsActivas().length) actualizarEq();
+      }, 600);
     });
+    // Cobertura inicial: sin ella no sabríamos si el icono debe mostrarse.
+    pedirCategorias(true);
     document.addEventListener('stt:figuras-cambio', function () {
       if (catsActivas().length) actualizarEq();
     });
