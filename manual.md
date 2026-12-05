@@ -646,6 +646,10 @@ permalink: /manual/
         una celda o un punto se abre el detalle de pedidos, precios y características de la
         zona. Requiere sesión con tiempo activo.</p></div>
       </div>
+      <p>El panel solo enseña lo que sirve donde estás mirando: si en esa ciudad una capa no tiene
+      datos —o pide cuenta activa y no la tienes—, ni aparece. Los grupos se pliegan sobre su
+      título; toca uno para abrirlo y los demás se cierran solos, para que el menú entero entre
+      en la pantalla del celular.</p>
       <p>El segundo icono, 🏙️, abre <strong>Equipamientos</strong>: marca las categorías que quieras ver
       —salud, educación, seguridad, cultura, deporte, esparcimiento, abastecimiento, transporte,
       aparcamientos— y aparecen como pines con su emoji. Al tocar uno ves su nombre, el tipo de lugar

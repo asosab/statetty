@@ -14,8 +14,13 @@
  *   toolbox (vía window.STT_RUTAS_MICROS).
  * - Checkbox «Nivel socioeconómico»: manzanos censales por decil NSE
  *   (endpoint statetty/nse/manzanas). Solo cuentas activas con tiempo
- *   (regla del dueño 2026-12-03): sin sesión el checkbox invita a iniciarla
- *   y el servidor responde sin_tiempo, igual que la capa «Demanda WhatsApp».
+ *   (regla del dueño 2026-12-03), igual que la capa «Demanda WhatsApp».
+ * - Solo se muestran los elementos que muestran algo (regla del dueño
+ *   2026-12-05): GET statetty/capas/disponibles devuelve la cobertura cerca
+ *   del centro del mapa y lo que exige cuenta activa se oculta sin sesión;
+ *   si el endpoint no responde, todo queda visible como antes.
+ * - Las secciones se pliegan en sus títulos (acordeón: solo una abierta a la
+ *   vez) para que el menú completo quepa en la vista de celular.
  *
  * La capa de ruido también se puede alternar desde la sección «Ruido urbano»
  * del toolbox de rutas (botón stt-rm-mostrar-ruido → STT_CAPAS.ruido.alternar).
@@ -35,6 +40,7 @@
   var API_LEYENDA = 'statetty/ruido/leyenda';
   var API_DEMANDA_CELDAS = 'statetty/waRadar/celdas';
   var API_DEMANDA_AREA = 'statetty/waRadar/area';
+  var API_CAPAS_DISPONIBLES = 'statetty/capas/disponibles';
 
   var mapa = null;
   var control = null;
@@ -1272,6 +1278,73 @@
     }
   }
 
+  // ── cobertura y visibilidad del menú ───────────────────────────────────────
+  // El panel solo muestra los elementos que muestran algo: capas sin datos
+  // cerca del centro del mapa (GET statetty/capas/disponibles) y capas que
+  // exigen cuenta activa sin sesión (data-req="sesion") se ocultan. Si la
+  // consulta de cobertura falla (API vieja, sin red), todo queda visible.
+  var cobertura = null;          // {capa: bool} una vez respondida
+  var coberturaCentro = null;    // centro de la última consulta respondida
+  var coberturaPend = false;
+
+  function consultarCobertura(forzar) {
+    if (!mapa || coberturaPend) return;
+    var c = mapa.getCenter();
+    // La cobertura es a escala ciudad: solo se repide si el centro se movió
+    // de verdad (>0,4° ≈ 40 km), no en cada paneo.
+    if (!forzar && coberturaCentro &&
+        Math.abs(c.lat - coberturaCentro.lat) < 0.4 &&
+        Math.abs(c.lng - coberturaCentro.lng) < 0.4) return;
+    coberturaPend = true;
+    var centroPedido = { lat: c.lat, lng: c.lng };
+    fetch(baseApi() + API_CAPAS_DISPONIBLES + '?lat=' + c.lat + '&lng=' + c.lng)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d && d.capas) {
+          cobertura = d.capas;
+          coberturaCentro = centroPedido;
+          actualizarVisibilidad();
+        }
+      })
+      .catch(function () { /* sin cobertura: todo visible, como antes */ })
+      .then(function () { coberturaPend = false; });
+  }
+
+  // Oculta/muestra cada elemento con data-capa según cobertura y sesión. Una
+  // capa encendida conserva su control aunque salga de cobertura o la sesión
+  // caiga (apagarla sigue siendo posible mientras se ve el checkbox).
+  function actualizarVisibilidad() {
+    if (!panelCapas) return;
+    var sesion = sesionActiva();
+    panelCapas.querySelectorAll('[data-capa]').forEach(function (el) {
+      var capa = el.getAttribute('data-capa');
+      var visible = !(cobertura && cobertura[capa] === false);
+      if (visible && el.getAttribute('data-req') === 'sesion' && !sesion) visible = false;
+      if (!visible && el.querySelector('input:checked')) visible = true;
+      el.classList.toggle('stt-capas-oculto', !visible);
+    });
+  }
+
+  // Acordeón: el título de cada sección pliega/despliega su contenido y solo
+  // una sección queda abierta a la vez (el menú entero debe caber en celular).
+  function engancharAcordeon(div) {
+    div.addEventListener('click', function (e) {
+      var sub = e.target && e.target.closest ? e.target.closest('.stt-capas-sub') : null;
+      if (!sub || !div.contains(sub)) return;
+      var sec = sub.parentNode;
+      var abrir = !sec.classList.contains('abierta');
+      div.querySelectorAll('.stt-capas-sec.abierta').forEach(function (s) {
+        s.classList.remove('abierta');
+        var b = s.querySelector('.stt-capas-sub');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      if (abrir) {
+        sec.classList.add('abierta');
+        sub.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+
   // ── montaje del control ────────────────────────────────────────────────────
   var CSS_ID = 'stt-capas-styles';
   function inyectarEstilos() {
@@ -1289,7 +1362,16 @@
       '.stt-capas-estado.error{color:#b3261e;}' +
       '.stt-capas-leyenda{margin-top:6px;border-top:1px dashed #d9ecf5;padding-top:5px;display:none;}' +
       '.stt-capas-leyenda-row{white-space:nowrap;font-size:11px;}' +
-      '.stt-capas-sub{margin-top:6px;font-weight:700;border-top:1px dashed #d9ecf5;padding-top:4px;}' +
+      // Secciones plegables (acordeón): el título pliega/despliega su bloque
+      // y solo una sección puede estar abierta — así el menú cabe en celular.
+      '.stt-capas-sub{display:flex;width:100%;align-items:center;justify-content:space-between;gap:6px;' +
+        'margin-top:6px;padding:4px 0 2px;border:0;border-top:1px dashed #d9ecf5;' +
+        'background:none;font:inherit;font-weight:700;color:#04364a;cursor:pointer;text-align:left;}' +
+      '.stt-capas-sub::after{content:"\\25B8";font-size:11px;transition:transform .15s;}' +
+      '.stt-capas-sec.abierta>.stt-capas-sub::after{transform:rotate(90deg);}' +
+      '.stt-capas-sec-c{display:none;}' +
+      '.stt-capas-sec.abierta>.stt-capas-sec-c{display:block;}' +
+      '.stt-capas-oculto{display:none!important;}' +
       // Subir el control para no pisar el botón de menú admin (esquina inf-izq).
       '.leaflet-control.stt-capas{margin-bottom:72px;}' +
       '.stt-capas-chip{display:inline-block;width:10px;height:10px;border-radius:2px;' +
@@ -1338,44 +1420,64 @@
           '<option value="satelite">Satélite</option>' +
           '<option value="relieve">Relieve</option>' +
         '</select></label>' +
-        '<label><input type="checkbox" id="stt-capa-ruido"> Ruido</label>' +
-        '<label><input type="checkbox" id="stt-capa-rutas"> Rutas de micros</label>' +
-        '<div class="stt-capas-sub">División administrativa</div>' +
-        '<label title="Polígonos de los 13 distritos urbanos/rurales + el Distrito Industrial (Guía Urbana GAM SCZ).">' +
-          '<input type="checkbox" id="stt-capa-distritos"> Distritos</label>' +
-        '<label title="Perímetro del área urbana y sus ampliaciones aprobadas (polígonos 1–3), más los cascos urbanos de Paurito y Montero Hoyos.">' +
-          '<input type="checkbox" id="stt-capa-areaurb"> Área urbana</label>' +
-        '<label title="Límite jurisdiccional del municipio de Santa Cruz de la Sierra (Ley 54/2015).">' +
-          '<input type="checkbox" id="stt-capa-limite"> Límite municipal</label>' +
-        '<label title="Líneas de límite conciliado con Cotoca (2019) y La Guardia (convenio intermunicipal).">' +
-          '<input type="checkbox" id="stt-capa-limites"> Límites conciliados</label>' +
-        '<div class="stt-capas-sub">Clima</div>' +
-        '<label title="Temperatura actual en cada zona (°C), de Open-Meteo. Áreas cálidas en rojo, frescas en azul.">' +
-          '<input type="checkbox" id="stt-capa-temp"> Temperatura actual</label>' +
-        '<label title="Amplitud anual = diferencia entre el mes más caliente y el más frío del clima típico (NASA POWER, 25 años). Verde = clima estable todo el año; rojo = veranos muy calurosos e inviernos frescos.">' +
-          '<input type="checkbox" id="stt-capa-amp"> Amplitud anual</label>' +
-        '<label title="Lluvia de hoy en cada zona: milímetros caídos y probabilidad del día (pronóstico Open-Meteo, 7 días).">' +
-          '<input type="checkbox" id="stt-capa-lluvia"> Lluvia hoy</label>' +
-        '<div class="stt-capas-sub">Verde</div>' +
-        '<label title="Copa arbórea vista por satélite (Sentinel-2), 0–100 por zona. Verde intenso = más cubierta; rojo = zona desnuda. Cobertura: Santa Cruz de la Sierra.">' +
-          '<input type="checkbox" id="stt-capa-verde-sat"> Verde satélite</label>' +
-        '<label title="Verde que ve el peatón: índice GVI 0–100 calculado sobre panoramas de calle (anillo sobre el hexágono). Verde intenso = calle muy arbolada; rojo = vereda desnuda. Cobertura: levantamiento por distritos de SCZ.">' +
-          '<input type="checkbox" id="stt-capa-verde-calle"> Verde en calle</label>' +
-        '<div class="stt-capas-sub">Censo 2024 (cuenta activa)</div>' +
-        '<label title="Nivel socioeconómico estimado por manzano censal (INE Censo 2024): decil nacional del ingreso por persona predicho con la Encuesta de Hogares 2025, cruzado con precio de venta $us/m² de la oferta Statetty. Rojo = bajo, verde = alto; gris = manzano sin ficha (el INE suprime manzanos chicos). Solo cuentas activas.">' +
-          '<input type="checkbox" id="stt-capa-nse"> Nivel socioeconómico</label>' +
-        '<div class="stt-capas-sub">Demanda WhatsApp (cuenta activa)</div>' +
-        '<label title="Requerimientos de inmuebles publicados por asesores en grupos de WhatsApp: qué buscan, dónde y con qué presupuesto. Solo cuentas activas.">' +
-          '<input type="checkbox" id="stt-capa-demanda"> Requerimientos</label>' +
-        '<label title="Ventana de tiempo de la demanda">Ventana <select id="stt-capa-demanda-ventana">' +
-          '<option value="7">7 días</option><option value="30">30 días</option><option value="90">90 días</option>' +
-        '</select></label>' +
-        '<label title="Relleno de las celdas: Intensidad = dónde se busca · Presupuesto = mediana $us · Oportunidad = demanda/oferta · Ninguno = solo puntos">Relleno <select id="stt-capa-demanda-relleno">' +
-          '<option value="intensidad">Intensidad</option><option value="presupuesto">Presupuesto</option>' +
-          '<option value="oportunidad">Oportunidad</option><option value="ninguno">Ninguno</option>' +
-        '</select></label>' +
-        '<label title="Puntos por celda: tamaño = pedidos, color = operación dominante. Se suma al relleno elegido."><input type="checkbox" id="stt-capa-demanda-piden"> Qué piden</label>' +
-        '<label title="Con relleno Presupuesto u Oportunidad: más opaco = más pedidos en la celda"><input type="checkbox" id="stt-capa-demanda-opacidad"> Opacidad por pedidos</label>' +
+        '<label data-capa="ruido"><input type="checkbox" id="stt-capa-ruido"> Ruido</label>' +
+        '<label data-capa="rutas" data-req="sesion"><input type="checkbox" id="stt-capa-rutas"> Rutas de micros</label>' +
+        '<div class="stt-capas-sec" data-capa="divisiones">' +
+          '<button type="button" class="stt-capas-sub" aria-expanded="false">División administrativa</button>' +
+          '<div class="stt-capas-sec-c">' +
+            '<label title="Polígonos de los 13 distritos urbanos/rurales + el Distrito Industrial (Guía Urbana GAM SCZ).">' +
+              '<input type="checkbox" id="stt-capa-distritos"> Distritos</label>' +
+            '<label title="Perímetro del área urbana y sus ampliaciones aprobadas (polígonos 1–3), más los cascos urbanos de Paurito y Montero Hoyos.">' +
+              '<input type="checkbox" id="stt-capa-areaurb"> Área urbana</label>' +
+            '<label title="Límite jurisdiccional del municipio de Santa Cruz de la Sierra (Ley 54/2015).">' +
+              '<input type="checkbox" id="stt-capa-limite"> Límite municipal</label>' +
+            '<label title="Líneas de límite conciliado con Cotoca (2019) y La Guardia (convenio intermunicipal).">' +
+              '<input type="checkbox" id="stt-capa-limites"> Límites conciliados</label>' +
+          '</div>' +
+        '</div>' +
+        '<div class="stt-capas-sec" data-capa="clima">' +
+          '<button type="button" class="stt-capas-sub" aria-expanded="false">Clima</button>' +
+          '<div class="stt-capas-sec-c">' +
+            '<label title="Temperatura actual en cada zona (°C), de Open-Meteo. Áreas cálidas en rojo, frescas en azul.">' +
+              '<input type="checkbox" id="stt-capa-temp"> Temperatura actual</label>' +
+            '<label title="Amplitud anual = diferencia entre el mes más caliente y el más frío del clima típico (NASA POWER, 25 años). Verde = clima estable todo el año; rojo = veranos muy calurosos e inviernos frescos.">' +
+              '<input type="checkbox" id="stt-capa-amp"> Amplitud anual</label>' +
+            '<label title="Lluvia de hoy en cada zona: milímetros caídos y probabilidad del día (pronóstico Open-Meteo, 7 días).">' +
+              '<input type="checkbox" id="stt-capa-lluvia"> Lluvia hoy</label>' +
+          '</div>' +
+        '</div>' +
+        '<div class="stt-capas-sec" data-capa="verde">' +
+          '<button type="button" class="stt-capas-sub" aria-expanded="false">Verde</button>' +
+          '<div class="stt-capas-sec-c">' +
+            '<label title="Copa arbórea vista por satélite (Sentinel-2), 0–100 por zona. Verde intenso = más cubierta; rojo = zona desnuda. Cobertura: Santa Cruz de la Sierra.">' +
+              '<input type="checkbox" id="stt-capa-verde-sat"> Verde satélite</label>' +
+            '<label title="Verde que ve el peatón: índice GVI 0–100 calculado sobre panoramas de calle (anillo sobre el hexágono). Verde intenso = calle muy arbolada; rojo = vereda desnuda. Cobertura: levantamiento por distritos de SCZ.">' +
+              '<input type="checkbox" id="stt-capa-verde-calle"> Verde en calle</label>' +
+          '</div>' +
+        '</div>' +
+        '<div class="stt-capas-sec" data-capa="nse" data-req="sesion">' +
+          '<button type="button" class="stt-capas-sub" aria-expanded="false">Censo 2024 (cuenta activa)</button>' +
+          '<div class="stt-capas-sec-c">' +
+            '<label title="Nivel socioeconómico estimado por manzano censal (INE Censo 2024): decil nacional del ingreso por persona predicho con la Encuesta de Hogares 2025, cruzado con precio de venta $us/m² de la oferta Statetty. Rojo = bajo, verde = alto; gris = manzano sin ficha (el INE suprime manzanos chicos). Solo cuentas activas.">' +
+              '<input type="checkbox" id="stt-capa-nse"> Nivel socioeconómico</label>' +
+          '</div>' +
+        '</div>' +
+        '<div class="stt-capas-sec" data-capa="demanda" data-req="sesion">' +
+          '<button type="button" class="stt-capas-sub" aria-expanded="false">Demanda WhatsApp (cuenta activa)</button>' +
+          '<div class="stt-capas-sec-c">' +
+            '<label title="Requerimientos de inmuebles publicados por asesores en grupos de WhatsApp: qué buscan, dónde y con qué presupuesto. Solo cuentas activas.">' +
+              '<input type="checkbox" id="stt-capa-demanda"> Requerimientos</label>' +
+            '<label title="Ventana de tiempo de la demanda">Ventana <select id="stt-capa-demanda-ventana">' +
+              '<option value="7">7 días</option><option value="30">30 días</option><option value="90">90 días</option>' +
+            '</select></label>' +
+            '<label title="Relleno de las celdas: Intensidad = dónde se busca · Presupuesto = mediana $us · Oportunidad = demanda/oferta · Ninguno = solo puntos">Relleno <select id="stt-capa-demanda-relleno">' +
+              '<option value="intensidad">Intensidad</option><option value="presupuesto">Presupuesto</option>' +
+              '<option value="oportunidad">Oportunidad</option><option value="ninguno">Ninguno</option>' +
+            '</select></label>' +
+            '<label title="Puntos por celda: tamaño = pedidos, color = operación dominante. Se suma al relleno elegido."><input type="checkbox" id="stt-capa-demanda-piden"> Qué piden</label>' +
+            '<label title="Con relleno Presupuesto u Oportunidad: más opaco = más pedidos en la celda"><input type="checkbox" id="stt-capa-demanda-opacidad"> Opacidad por pedidos</label>' +
+          '</div>' +
+        '</div>' +
         '<div class="stt-capas-estado" id="stt-capa-estado"></div>' +
         '<div class="stt-capas-leyenda" id="stt-capas-leyenda"></div>';
       selTipo = div.querySelector('#stt-capa-tipo');
@@ -1463,6 +1565,8 @@
         if (demandaActivo) actualizarDemanda();
       });
       sincronizarOpacidad();
+      engancharAcordeon(div);
+      actualizarVisibilidad();
       return div;
     };
     control.addTo(mapa);
@@ -1483,8 +1587,13 @@
     mapa = m;
     montarControl();
     iniciarModoMovil();
+    consultarCobertura(true);
+    // La visibilidad por sesión se reevalúa cuando llega o cambia el usuario.
+    document.addEventListener('statetty:key-ready', actualizarVisibilidad);
+    document.addEventListener('statetty:user-updated', actualizarVisibilidad);
     // Sin figuras dibujadas, la zona de ruido sigue la vista del usuario.
     mapa.on('moveend', function () {
+      consultarCobertura();
       if (mapa && !hayFiguras(figurasActuales())) {
         clearTimeout(debounceMove);
         debounceMove = setTimeout(function () {
