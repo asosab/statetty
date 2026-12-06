@@ -1031,6 +1031,18 @@ permalink: /manual/
       <h2>Preguntas frecuentes</h2>
 
       <details>
+        <summary>¿Cómo pido ayuda o reporto algo que no funciona?</summary>
+        <p>Con sesión iniciada, abajo a la derecha hay un botón de cámara 📸. Lo tocas, la página
+        se captura sola, escribes tu duda o lo que falló y lo envías: soporte recibe tu mensaje
+        con la foto de tu pantalla y te contesta directo a tu WhatsApp. Es la vía más rápida
+        para pedir ayuda.</p>
+        <div class="video" style="max-width:340px;margin:12px auto;padding-top:0;">
+          <div style="position:relative;padding-bottom:177.78%;height:0;">
+            <iframe src="https://www.youtube-nocookie.com/embed/oF26SW9kgFA" title="Video: botón de reporte y respuesta de soporte por WhatsApp" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+      </details>
+      <details>
         <summary>¿Necesito registrarme igual en la web y en Telegram?</summary>
         <p>No. Si ya te registraste en uno de los dos, el otro canal puede reconocerte y vincular tu cuenta
         automáticamente al detectar tu WhatsApp o tu correo. Ver <a href="#crear-cuenta">Crear mi cuenta</a>.</p>
@@ -1120,7 +1132,7 @@ permalink: /manual/
     {title:"Canjear un código de regalo", id:"codigo-regalo", kw:"código regalo promocional canjear cupón qr enlace invitación días gratis geovalla zona"},
     {title:"Códigos de regalo: administración", id:"codigos-admin", adm:true, kw:"admin dashboard códigos regalo crear cupo geovalla shortlink qr flujo"},
     {title:"Hablar con el asistente", id:"asistentes", kw:"igor buddy asistente chatbot ia"},
-    {title:"Preguntas frecuentes", id:"soporte", kw:"faq ayuda dudas soporte"}
+    {title:"Preguntas frecuentes", id:"soporte", kw:"faq ayuda dudas soporte reporte reportar botón cámara problema error contactar video whatsapp"}
   ];
   var searchInput = document.getElementById('manualSearch');
   var searchList = document.getElementById('searchResults');
