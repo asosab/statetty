@@ -4,7 +4,7 @@ title: "El índice verde de Santa Cruz"
 date: 2026-11-30
 categories: investigacion, metodologia
 comments: true
-description: "Método completo del índice verde de Statetty: medición satelital de copas, medición callejera sobre 3.400 panoramas, la escala del índice, la temperatura de superficie por zona y lo que encontramos en los 16 distritos de Santa Cruz."
+description: "Método completo del índice verde de Statetty: medición satelital de copas, medición callejera sobre 3.400 panoramas, la escala del índice, la temperatura de superficie y del aire por zona y lo que encontramos en los 16 distritos de Santa Cruz."
 image: "posts/2026-11-30-indice-verde-santa-cruz-mapa.jpg"
 tags: [statetty, indice verde, metodologia, santa cruz, investigacion, datos abiertos]
 hashtags: [articulo, conPodcast, indiceVerde, datos, santaCruz]
@@ -19,7 +19,7 @@ published: true
 
 {% include nl-suscripcion.html %}
 
-Medimos el verde urbano de Santa Cruz de la Sierra por dos vías que no se parecen: la copa arbórea vista desde el satélite y el verde que un peatón tiene delante. Cruzamos ambas en un índice de 0 a 100 por zona de la ciudad. La medición satelital cubrió los 16 distritos; la callejera analizó 3.443 panoramas en 15 de ellos. El resultado principal: donde el satélite ve mucho verde, la calle no siempre lo confirma — la correlación entre ambas medidas es débil (r = 0,39) y eso, justamente, es lo que hace útil medir las dos. También medimos la temperatura de superficie por zona: la copa enfría (r = −0,74) y cada 10 puntos de copa valen medio grado menos.
+Medimos el verde urbano de Santa Cruz de la Sierra por dos vías que no se parecen: la copa arbórea vista desde el satélite y el verde que un peatón tiene delante. Cruzamos ambas en un índice de 0 a 100 por zona de la ciudad. La medición satelital cubrió los 16 distritos; la callejera analizó 3.443 panoramas en 15 de ellos. El resultado principal: donde el satélite ve mucho verde, la calle no siempre lo confirma — la correlación entre ambas medidas es débil (r = 0,39) y eso, justamente, es lo que hace útil medir las dos. También medimos la temperatura por zona, del suelo y del aire: la copa enfría la superficie (r = −0,74, cada 10 puntos de copa valen medio grado menos) y el aire medido en las estaciones de tierra confirma la dirección con medio grado entre los extremos.
 
 ## Dos verdes que no son el mismo
 
@@ -88,7 +88,13 @@ La correlación entre copa y temperatura es **r = −0,74** — casi el doble de
 - El cuartil más desnudo de la ciudad (copa < 26 %) registra **35,6 °C** de mediana anual; el más arbolado (copa > 71 %), **32,3 °C**. Tres grados y medio separan a los barrios.
 - Las zonas más calientes llegan a **38,6 °C** con menos del 15 % de copa; las más frescas bajan de **30 °C** con más del 65 %.
 
-Ojo con la escala: esto es temperatura de la superficie — lo que siente la planta del pie — y el aire se mueve menos, en el mismo sentido. Los estudios con sensores en calle miden entre 1 y 3,5 °C de aire entre zonas desnudas y zonas arboladas.
+Ojo con la escala: esto es temperatura de la superficie — lo que siente la planta del pie — y el aire se mueve menos, en el mismo sentido. Los estudios con sensores en calle miden entre 1 y 3,5 °C de aire entre zonas desnudas y zonas arboladas. Y el aire ya podemos medirlo nosotros también.
+
+Santa Cruz tiene dos estaciones meteorológicas con series largas y abiertas: El Trompillo, al sur, y Viru Viru, al norte. Con sus normales 1991-2020 corregimos el sesgo de la rejilla climática de la NASA — celdas de unos 55 km, demasiado gruesas para una ciudad — y la aterrizamos a puntos de unos 2 km por zona. Es otra vara para la misma pregunta, esta vez para el aire que respira el peatón.
+
+El resultado confirma la dirección con números más bajos. El cuartil más desnudo promedia **25,0 °C** de media anual del aire; el más arbolado, **24,6 °C**: medio grado entre extremos, mucho menos que los 3,3 °C del suelo. La correlación copa↔aire queda en **r = −0,59** y la pendiente en **−0,07 °C por cada +10 % de copa**. Y la máxima de tarde en verano, de diciembre a febrero, no se mueve: **31,1 a 31,3 °C** en los cuatro cuartiles.
+
+Dos salvedades honestas. Una: con dos estaciones flanqueando la ciudad y una rejilla base de 55 km, el campo de aire queda suave — el rango total dentro de Santa Cruz es de 1,4 °C — así que sirve para corregir el nivel de las normales y confirmar la dirección, no para resolver la isla de calor barrio a barrio. La otra: nuestras normales promedian treinta años con noches y días frescos incluidos, mientras que el 1–3,5 °C de la literatura se mide en las horas calientes. El efecto real del aire en la hora mala queda entre los dos números.
 
 Convertido a escenario: si los barrios con menos del 10 % de copa alcanzaran el 30–40 % — el umbral donde el enfriamiento de aire se vuelve sustancial según la literatura — ganarían de 2 a 3 °C de alivio en las horas calientes. Nuestro coeficiente (−0,5 °C por cada +10 %) queda por debajo del de la literatura (−0,9 °C por +10 % en siete ciudades estadounidenses): medimos la mediana anual completa, no solo los días más calurosos, que es cuando el efecto es mayor.
 
@@ -121,4 +127,4 @@ Santa Cruz ahora tiene su propia vara, con datos propios, en las tres medidas qu
 
 La ciudad próxima será Lima; la cadena ya corre distrito por distrito y el método es el mismo. Si te dedicas a esto y quieres los datos crudos por celda, escríbenos.
 
-*Fuentes y referencias: Sentinel-2 L2A vía catálogo STAC de Element 84; Landsat 8/9 Collection 2 L2 (banda térmica ST_B10) vía catálogo STAC de Microsoft Planetary Computer; red vial de OpenStreetMap vía Overpass; panoramas de Google Street View; ranking GVI del proyecto Treepedia del MIT Senseable City Lab; copa urbana de 888 ciudades sudamericanas (ISPRS Journal of Photogrammetry and Remote Sensing, 2024); áreas verdes de Lima: INEI y La República (2026); valor inmobiliario del arbolado: Donovan & Butry 2010 (Portland), Pandit et al. 2013 (Perth), UTS 2026 (Sídney); regla 3-30-300: Konijnendijk (Journal of Forestry Research 2022) y Nature Communications 2024; mortalidad evitable con 30 % de copa: estudio de 93 ciudades europeas (Barcelona); referencia de terreno: catastro visual de copas del distrito 11 de García-Paz; relación copa↔temperatura: Ziter et al. 2019 (PNAS) y Schwaab et al. 2021 (Nature Communications); charla «Ciudades que respiran», Juan Emilio Bragado, 5to Congreso de Desarrollos e Inversiones Inmobiliarias, Santa Cruz, 26-nov-2026.*
+*Fuentes y referencias: Sentinel-2 L2A vía catálogo STAC de Element 84; Landsat 8/9 Collection 2 L2 (banda térmica ST_B10) vía catálogo STAC de Microsoft Planetary Computer; red vial de OpenStreetMap vía Overpass; panoramas de Google Street View; ranking GVI del proyecto Treepedia del MIT Senseable City Lab; copa urbana de 888 ciudades sudamericanas (ISPRS Journal of Photogrammetry and Remote Sensing, 2024); áreas verdes de Lima: INEI y La República (2026); valor inmobiliario del arbolado: Donovan & Butry 2010 (Portland), Pandit et al. 2013 (Perth), UTS 2026 (Sídney); regla 3-30-300: Konijnendijk (Journal of Forestry Research 2022) y Nature Communications 2024; mortalidad evitable con 30 % de copa: estudio de 93 ciudades europeas (Barcelona); referencia de terreno: catastro visual de copas del distrito 11 de García-Paz; relación copa↔temperatura: Ziter et al. 2019 (PNAS) y Schwaab et al. 2021 (Nature Communications); normales del aire 1991-2020: estaciones El Trompillo (WMO 85245) y Viru Viru (85244) vía Meteostat, con corrección de sesgo IDW sobre la serie diaria de NASA POWER; charla «Ciudades que respiran», Juan Emilio Bragado, 5to Congreso de Desarrollos e Inversiones Inmobiliarias, Santa Cruz, 26-nov-2026.*
