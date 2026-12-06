@@ -585,12 +585,9 @@ function addBaseLayers() {
   if (!map.__baseLayers) {
     map.__baseLayers = true;
     initACMMapClickMarker(map);
-    // La capa de tiles ya la puso mapa.js (capaCalles): una segunda capa OSM
-    // idéntica duplicaba la atribución y tapaba la vista satélite. El crédito
-    // de Statetty va como atribución propia, no como capa.
-    if (map.attributionControl) {
-      map.attributionControl.addAttribution('&copy; <a href="https://statetty.com">Statetty</a>');
-    }
+    // La capa de tiles ya la puso mapa.js (capaCalles, con «© OSM | © Statetty»):
+    // una segunda capa OSM idéntica duplicaba la atribución y tapaba la
+    // vista satélite.
     // Regla de mapa.js: el zoom del usuario esconde el toolbox solo en
     // pantalla chica (donde el panel tapa el mapa). En desktop queda abierto
     // para seguir trabajando con los pines; cierra con ⚙, ✕ o Esc.

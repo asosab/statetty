@@ -65,7 +65,7 @@ function _initMapaBase() {
   if (inicial.cobertura) map.fitBounds(window.STT_GEO.cobertura(), { padding: [24, 24], animate: false });
   var capaCalles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
-    attribution: '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>',
+    attribution: '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> | &copy; <a href="https://statetty.com/ai">Statetty</a>',
   }).addTo(map);
   // Capas base conmutables (toolbox de capas, mapaCapas.js). Solo la activa
   // está añadida al mapa; las demás existen como objetos sin pedir tiles.
