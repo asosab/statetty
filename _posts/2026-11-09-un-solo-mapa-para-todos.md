@@ -30,4 +30,4 @@ La página `/maps/find` dejó de existir como destino: si entras a un enlace vie
 
 ## Detrás del cambio
 
-Las búsquedas con datos completos —las que ven los asesores— ahora se reservan de verdad para quien tiene tiempo activo: el servidor lo verifica en cada pedido, no solo la página. También aprovechamos para ordenar el código del mapa en módulos, así que los próximos cambios serán más rápidos y menos frágiles.
+Las búsquedas con datos completos (las que ven los asesores) ahora se reservan de verdad para quien tiene tiempo activo: el servidor lo verifica en cada pedido, no solo la página. También aprovechamos para ordenar el código del mapa en módulos, así que los próximos cambios serán más rápidos y menos frágiles.

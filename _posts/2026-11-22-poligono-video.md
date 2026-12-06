@@ -26,6 +26,6 @@ Lo que vas a ver:
 - **Click a click**: cada toque deja un vértice unido al anterior; desde el tercero el área se cierra sola, con una línea que vuelve al primer punto.
 - **Deshacer de a uno**: quita el último punto colocado y después el anterior, sin borrarte la figura entera.
 - **La caja con los datos**: mientras dibujás muestra superficie y metros de borde; después de buscar suma cuántos inmuebles contiene, el precio ponderado, el más caro, el más barato y qué tipo de inmueble y de negocio predominan.
-- **La circunferencia**: sigue como estaba — apretás el centro y arrastrás el radio.
+- **La circunferencia**: sigue como estaba: apretás el centro y arrastrás el radio.
 
 Probalo en [statetty.com](https://statetty.com/) dibujando un polígono sobre tu barrio. Si querés el detalle de cómo funciona por dentro, lo contamos en la [nota del lápiz punto a punto](/poligono-click-a-click/).

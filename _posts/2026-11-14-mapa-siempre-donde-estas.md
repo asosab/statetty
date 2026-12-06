@@ -32,4 +32,4 @@ Con sesión iniciada el mapa no va a tu ubicación sino al punto de tu última b
 
 Si alguien te pasa `statetty.com/?ciudad=cochabamba`, el mapa abre ahí y listo. Los enlaces siempre ganan.
 
-Cuando la detección se equivoca — pasa a veces con datos móviles — arrastra el mapa a tu zona. Sigue sin guardarse nada tuyo: ni la posición del GPS ni la de tu conexión salen de tu navegador; solo sirven para elegir el punto de partida.
+Cuando la detección se equivoca (pasa a veces con datos móviles), arrastra el mapa a tu zona. Sigue sin guardarse nada tuyo: ni la posición del GPS ni la de tu conexión salen de tu navegador; solo sirven para elegir el punto de partida.

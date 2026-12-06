@@ -26,7 +26,7 @@ Lo que vas a encontrar adentro:
 - **Tipo de mapa**: calles, satélite o relieve. Cambia la vista completa al instante.
 - **Ruido urbano**: pinta cada cuadra según cuánto tráfico de micros recibe, del amarillo tranquilo al violeta intenso. Sirve para descartar zonas ruidosas antes de visitar un inmueble.
 - **Rutas de micros**: todas las líneas que cruzan la zona, con el nombre y el sentido de cada una al pasar el dedo. Esta capa pide sesión de agente.
-- **Clima**: tres opciones por zona — temperatura actual, amplitud anual y la lluvia de hoy en milímetros y probabilidad.
+- **Clima**: tres opciones por zona: temperatura actual, amplitud anual y la lluvia de hoy en milímetros y probabilidad.
 
 Todas las capas respetan lo que dibujaste: si marcaste un círculo o un polígono con las herramientas del mapa, ruido, rutas y clima se recortan a esa zona. Sin dibujo, usan lo que se ve en pantalla.
 

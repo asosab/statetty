@@ -30,7 +30,7 @@ Ya no hay pregunta. Funciona así:
 
 ## Conectar Telegram es opcional (y recomendado)
 
-Después de crear tu cuenta verás un botón "Conectar Telegram". Es opcional: todo lo de la web funciona sin él. Pero si lo conectas, el bot te avisa en tiempo real cuando aparece un inmueble que encaja con lo que buscas — esa velocidad marca la diferencia cuando una buena oportunidad dura poco.
+Después de crear tu cuenta verás un botón "Conectar Telegram". Es opcional: todo lo de la web funciona sin él. Pero si lo conectas, el bot te avisa en tiempo real cuando aparece un inmueble que encaja con lo que buscas: esa velocidad marca la diferencia cuando una buena oportunidad dura poco.
 
 Si ya eras usuario del bot, los enlaces que te manda (resultados de búsqueda, mapas) ahora abren tu sesión en la web directamente, con tu cuenta ya unificada. Sin pedirte correo otra vez.
 

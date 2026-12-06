@@ -18,7 +18,7 @@ published: true
 
 Si tienes tiempo activo en tu cuenta, el engranaje ⚙ del mapa abre el panel con tus herramientas: buscar inmuebles, filtrar por texto, ver estadísticas, armar la selección para el PDF o el ACM, y las rutas de micros.
 
-Ese panel era incómodo, sobre todo en el celular: se estiraba según lo que tuviera adentro, cubría casi toda la pantalla y —lo peor— tapaba al propio engranaje, así que para cerrarlo había que acertarle a un borde mínimo de mapa o hacer zoom. Ya no.
+Ese panel era incómodo, sobre todo en el celular: se estiraba según lo que tuviera adentro, cubría casi toda la pantalla y, lo peor, tapaba al propio engranaje, así que para cerrarlo había que acertarle a un borde mínimo de mapa o hacer zoom. Ya no.
 
 ## Qué cambió
 

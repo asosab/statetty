@@ -15,7 +15,7 @@ published: false
 
 {% include nl-suscripcion.html %}
 
-Entre el 24 de noviembre de 2026 y el 30 de noviembre de 2026 registramos **306 pedidos de inmuebles** en los grupos de WhatsApp que Statetty lee, un 74.5% menos que la semana anterior. Son pedidos reales escritos por asesores: qué busca su cliente, en qué zona y con qué presupuesto. Este radar resume esa demanda declarada — no son transacciones ni precios de cierre.
+Entre el 24 de noviembre de 2026 y el 30 de noviembre de 2026 registramos **306 pedidos de inmuebles** en los grupos de WhatsApp que Statetty lee, un 74.5% menos que la semana anterior. Son pedidos reales escritos por asesores: qué busca su cliente, en qué zona y con qué presupuesto. Este radar resume esa demanda declarada: no son transacciones ni precios de cierre.
 
 <div style="display:flex;flex-wrap:wrap;gap:16px;margin:24px 0;">
   <div style="flex:1;min-width:150px;background:#f5f7f9;border-radius:12px;padding:18px;text-align:center;"><div style="font-size:1.7rem;font-weight:700;color:#074f66;">306</div><div style="color:#64748b;font-size:.9rem;">pedidos en 7 días</div></div>
@@ -40,7 +40,7 @@ El punto lleno marca los pedidos de esta semana; el punto hueco, el ritmo que tr
 
 ## Cuánto presupuestan
 
-La barra cubre del percentil 25 al 75 — la mitad de los pedidos cae ahí. La marca oscura es la mediana.
+La barra cubre del percentil 25 al 75: la mitad de los pedidos cae ahí. La marca oscura es la mediana.
 
 <div id="g3" style="min-height:280px;max-width:820px;margin:24px auto;"></div>
 

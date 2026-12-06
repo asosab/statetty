@@ -28,4 +28,4 @@ El botón no aparece para visitantes anónimos: es una herramienta interna de so
 
 Cualquier cosa: un error, una dificultad para encontrar algo, una idea de mejora o algo que simplemente no te gustó. Si la captura no se genera bien puedes reenviarla o enviar el reporte solo con texto.
 
-No hace falta que sea perfecto. Cuanto más concreto seas — qué buscabas, en qué pantalla pasó — más rápido lo resolvemos.
+No hace falta que sea perfecto. Cuanto más concreto seas (qué buscabas, en qué pantalla pasó), más rápido lo resolvemos.

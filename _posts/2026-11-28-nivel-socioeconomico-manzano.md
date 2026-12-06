@@ -27,10 +27,10 @@ Para revisar que el número tenga pies en la tierra, lo cruzamos con nuestra pro
 
 ## Qué muestra al pasar el cursor
 
-Cada manzano responde con su decil, el ingreso estimado, el porcentaje de personas con educación superior, con seguro de salud privado y con internet en casa. Cuando el manzano tiene oferta activa de venta —casas, departamentos, terrenos— aparece también la mediana del precio por metro cuadrado y cuántos inmuebles lo respaldan. Los manzanos grises son los que el INE no liberó por tener pocos hogares.
+Cada manzano responde con su decil, el ingreso estimado, el porcentaje de personas con educación superior, con seguro de salud privado y con internet en casa. Cuando el manzano tiene oferta activa de venta (casas, departamentos, terrenos), aparece también la mediana del precio por metro cuadrado y cuántos inmuebles lo respaldan. Los manzanos grises son los que el INE no liberó por tener pocos hogares.
 
 La capa funciona también dentro de una zona dibujada a mano: con un polígono activo, solo se pintan los manzanos que caen adentro.
 
 ## Cómo usarla
 
-Abrí el mapa, acercate a un barrio —la capa pide un zoom mínimo para no cargar miles de polígonos de una vez— y marcá la casilla «Nivel socioeconómico» en el panel de capas. Sirve para responder preguntas que antes costaban un rato de recorrido: ¿este terreno barato está barato porque el entorno es humilde o porque hay una oportunidad en una zona consolidada? ¿El precio que piden está alineado con lo que se vende en la manzana o está por encima?
+Abrí el mapa, acercate a un barrio (la capa pide un zoom mínimo para no cargar miles de polígonos de una vez) y marcá la casilla "Nivel socioeconómico" en el panel de capas. Sirve para responder preguntas que antes costaban un rato de recorrido: ¿este terreno barato está barato porque el entorno es humilde o porque hay una oportunidad en una zona consolidada? ¿El precio que piden está alineado con lo que se vende en la manzana o está por encima?

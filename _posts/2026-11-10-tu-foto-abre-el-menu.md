@@ -23,9 +23,9 @@ La razón del cambio es simple: había dos menús haciendo casi lo mismo. El eng
 ## Qué cambió
 
 - **La foto de perfil abre y cierra el panel.** Un toque abre, otro toque cierra. También siguen funcionando el ✕ del encabezado, la tecla Esc y tocar afuera en el celular.
-- **El saludo viaja al panel.** El encabezado ya no dice «Herramientas»: muestra tu nombre y los días que te quedan de uso, lo mismo que ves arriba en la barra.
+- **El saludo viaja al panel.** El encabezado ya no dice "Herramientas": muestra tu nombre y los días que te quedan de uso, lo mismo que ves arriba en la barra.
 - **En el celular tu foto siempre está a la vista.** Antes vivía escondida dentro del menú de las tres rallitas. Ahora queda afuera, al lado de las rallitas, así que no hace falta abrir la navegación para entrar a tu menú. Esto también arregla el avatar en el resto de páginas con cuenta.
-- **Cuando el panel se abre solo, la caja de búsqueda se baja.** En pantallas grandes, al entrar a un mapa vacío el panel aparece abierto (igual que antes). La diferencia es que la caja de «¿qué estás buscando?» ahora se corre a la base de la página en vez de quedar a media pantalla junto al panel.
+- **Cuando el panel se abre solo, la caja de búsqueda se baja.** En pantallas grandes, al entrar a un mapa vacío el panel aparece abierto (igual que antes). La diferencia es que la caja de "¿qué estás buscando?" ahora se corre a la base de la página en vez de quedar a media pantalla junto al panel.
 
 ## Lo que no cambia
 

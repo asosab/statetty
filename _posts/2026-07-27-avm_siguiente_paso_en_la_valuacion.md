@@ -23,7 +23,7 @@ Pero hay una evolución de esa misma lógica que está transformando el sector: 
 
 La diferencia con el ACM tradicional no es solo de velocidad. Mientras el ACM depende de la experiencia de un agente y de un puñado de comparables elegidos a mano, el AVM representa el paso hacia la **ciencia de la valuación**: procesa miles de registros de forma simultánea para detectar patrones de precios que un análisis manual difícilmente podría ver.
 
-Entender esto no es un capricho técnico. Los AVM ya están integrados en la banca, en los portales inmobiliarios y en las herramientas que usan tus clientes antes de llamarte. Si vas a competir con esa información —o a aprovecharla— conviene saber cómo funciona por dentro.
+Entender esto no es un capricho técnico. Los AVM ya están integrados en la banca, en los portales inmobiliarios y en las herramientas que usan tus clientes antes de llamarte. Si vas a competir con esa información (o a aprovecharla), conviene saber cómo funciona por dentro.
 
 ---
 
@@ -63,9 +63,9 @@ Por debajo de todo esto corren métodos de *Machine Learning*, redes neuronales,
 | **Velocidad:** valuaciones en segundos o minutos, frente a los días o semanas de una tasación tradicional. | **Sin inspección física:** no detectan el estado real de mantenimiento, acabados de lujo interiores o problemas estructurales invisibles en los datos. |
 | **Objetividad:** eliminan el sesgo subjetivo humano, la fatiga o la presión de las partes en una negociación. | **Rezago de datos:** dependen de registros públicos que pueden tardar de 3 a 6 meses en actualizarse, perdiendo cambios rápidos del mercado. |
 | **Escalabilidad:** permiten tasar carteras de miles de propiedades a la vez, ideal para bancos e inversores institucionales. | **Propiedades únicas:** mayor margen de error en casas históricas, de lujo extremo o zonas rurales con pocos comparables. |
-| **Costo-efectividad:** significativamente más baratos —a veces gratuitos— que contratar un tasador profesional. | **La "caja negra":** suelen carecer de transparencia sobre por qué llegaron a un valor específico, lo que dificulta defenderlo legalmente. |
+| **Costo-efectividad:** significativamente más baratos (a veces gratuitos) que contratar un tasador profesional. | **La "caja negra":** suelen carecer de transparencia sobre por qué llegaron a un valor específico, lo que dificulta defenderlo legalmente. |
 
-Este último punto —la caja negra— es el que más debería importarte como agente. Un ACM que armás vos mismo se puede explicar comparable por comparable. Un AVM, muchas veces, entrega un número sin argumento visible detrás. Ahí es donde tu criterio profesional sigue siendo insustituible.
+Este último punto, la "caja negra", es el que más debería importarte como agente. Un ACM que armás vos mismo se puede explicar comparable por comparable. Un AVM, muchas veces, entrega un número sin argumento visible detrás. Ahí es donde tu criterio profesional sigue siendo insustituible.
 
 ---
 
@@ -109,7 +109,7 @@ En Estados Unidos, la ley **Dodd-Frank** exige estándares de control de calidad
 
 ## Un enfoque híbrido: la tendencia real
 
-La tendencia actual no es el reemplazo del tasador ni del agente, sino un **enfoque híbrido**. Los profesionales que usen herramientas de IA para sus análisis básicos —y que apliquen su juicio crítico para los detalles subjetivos que ningún algoritmo puede ver desde una foto satelital— son los que van a dominar el mercado que viene.
+La tendencia actual no es el reemplazo del tasador ni del agente, sino un **enfoque híbrido**. Los profesionales que usen herramientas de IA para sus análisis básicos (y que apliquen su juicio crítico para los detalles subjetivos que ningún algoritmo puede ver desde una foto satelital) son los que van a dominar el mercado que viene.
 
 En la práctica, eso significa algo muy concreto para tu día a día:
 

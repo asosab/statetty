@@ -19,9 +19,9 @@ El panel 🏙️ **Equipamientos** ya no muestra solo aparcamientos. Acabamos de
 
 Ahora puedes marcar Salud, Educación, Seguridad, Integral social, Cultura, Deporte, Esparcimiento, Institucional, Abastecimiento o Transporte, y el mapa se llena de pines: hospitales y farmacias, colegios y universidades, puestos policiales, bibliotecas y museos, canchas y estadios, plazas y parques, mercados y tiendas de barrio.
 
-Al tocar un pin ves el tipo de lugar (por ejemplo «Consultorio dental» o «Mercado minorista»), el nombre y, cuando la ficha lo trae, la dirección con barrio y distrito.
+Al tocar un pin ves el tipo de lugar (por ejemplo "Consultorio dental" o "Mercado minorista"), el nombre y, cuando la ficha lo trae, la dirección con barrio y distrito.
 
-Ojo con la diferencia de origen: los puntos de Google Maps siguen mostrando su puntaje ponderado con estrellas y reseñas. Los de la Guía Urbana son el registro oficial municipal — no llevan estrellas, pero sí datos administrativos que Google no tiene, como el distrito y la UV donde queda cada equipamiento.
+Ojo con la diferencia de origen: los puntos de Google Maps siguen mostrando su puntaje ponderado con estrellas y reseñas. Los de la Guía Urbana son el registro oficial municipal: no llevan estrellas, pero sí datos administrativos que Google no tiene, como el distrito y la UV donde queda cada equipamiento.
 
 Un apunte honesto: la Guía Urbana también publica el trazado de las líneas de micro, pero parece viejo. Para micros seguimos con la fuente que ya alimenta la capa de rutas, que se actualiza con la app de transporte de la ciudad.
 

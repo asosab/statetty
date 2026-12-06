@@ -16,7 +16,7 @@ published: true
 {% include nl-suscripcion.html %}
 
 
-A veces ya tienes el enlace de una propiedad —el que te pasó un colega, el que guardaste en WhatsApp, el del aviso que viste en Instagram— y lo único que quieres es encontrarlo en el mapa. Para eso agregamos un campo nuevo en **Buscar Inmuebles**: **URL**.
+A veces ya tienes el enlace de una propiedad (el que te pasó un colega, el que guardaste en WhatsApp, el del aviso que viste en Instagram) y lo único que quieres es encontrarlo en el mapa. Para eso agregamos un campo nuevo en **Buscar Inmuebles**: **URL**.
 
 ## Cómo funciona
 

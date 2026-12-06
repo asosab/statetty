@@ -4,7 +4,7 @@ title: "Mirá cómo se comparte una búsqueda por WhatsApp"
 date: 2026-11-22
 categories: novedades, producto
 comments: true
-description: "Video de un minuto: el menú Buscar Inmuebles tiene Copiar y Pegar búsqueda — el JSON viaja por WhatsApp con filtros y área dibujada, y del otro lado se pega tal cual."
+description: "Video de un minuto: el menú Buscar Inmuebles tiene Copiar y Pegar búsqueda: el JSON viaja por WhatsApp con filtros y área dibujada, y del otro lado se pega tal cual."
 image: "posts/2026-11-22-copiar-pegar-video.jpg"
 tags: [statetty, busqueda, compartir, soporte, whatsapp, video]
 hashtags: [novedad, conVideo, busqueda, compartir]
@@ -23,7 +23,7 @@ Armaste tu búsqueda con sus filtros y su zona dibujada, y querés pasarla tal c
 
 Lo que vas a ver:
 
-- **Copiar búsqueda**: lleva al portapapeles el JSON completo — todos los filtros y el polígono o circunferencia que dibujaste en el mapa.
+- **Copiar búsqueda**: lleva al portapapeles el JSON completo: todos los filtros y el polígono o circunferencia que dibujaste en el mapa.
 - **El mensaje en WhatsApp**: el JSON viaja como un mensaje más, dentro del texto que quieras escribir.
 - **Pegar búsqueda**: del otro lado copian el mensaje entero (texto y todo), tocan el botón y su formulario queda igual que el tuyo, con el área ya dibujada en su mapa.
 - **Guardada sola**: la búsqueda pegada queda en su lista de búsquedas guardadas, sin hacer nada más.

@@ -4,7 +4,7 @@ title: "Si tu número ya estaba registrado, la web ya no te bloquea"
 date: 2026-11-13
 categories: novedades, producto
 comments: true
-description: "El aviso «waphone_duplicado» que frenaba el alta desde la web ya no es un callejón sin salida: si el registro viejo con tu número quedó a medias, tu cuenta lo adopta sola."
+description: 'El aviso "waphone_duplicado" que frenaba el alta desde la web ya no es un callejón sin salida: si el registro viejo con tu número quedó a medias, tu cuenta lo adopta sola.'
 tags: [statetty, cuenta, registro, whatsapp]
 hashtags: [novedad, cuenta, whatsapp, registro]
 published: true
@@ -12,7 +12,7 @@ published: true
 
 {% include nl-suscripcion.html %}
 
-A unos cuantos les pasó: entraban a la web con su correo, verificaban el código y, cuando la cuenta estaba por quedar lista, saltaba un aviso seco —«Ocurrió un problema (waphone_duplicado)»— y no había forma de seguir.
+A unos cuantos les pasó: entraban a la web con su correo, verificaban el código y, cuando la cuenta estaba por quedar lista, saltaba un aviso seco ("Ocurrió un problema (waphone_duplicado)") y no había forma de seguir.
 
 Por detrás pasaba esto: en algún momento anterior quedó un registro a medias con ese mismo número de WhatsApp. Un formulario que nunca se terminó, una cuenta vieja sin Telegram conectado. El sistema veía el número ocupado y frenaba, aunque la persona era la misma.
 

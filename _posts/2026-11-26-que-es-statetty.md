@@ -13,7 +13,7 @@ published: true
 
 {% include nl-suscripcion.html %}
 
-Si sos asesor inmobiliario ya sabés dónde están los clientes: en los grupos de WhatsApp. Ahí tus colegas piden inmuebles a gritos — «busco depto en Equipetrol hasta 60 mil» — pero entre los más de 90 mil mensajes que se mandan al día, encontrar el que te sirve es un trabajo de horas.
+Si sos asesor inmobiliario ya sabés dónde están los clientes: en los grupos de WhatsApp. Ahí tus colegas piden inmuebles a gritos ("busco depto en Equipetrol hasta 60 mil") pero entre los más de 90 mil mensajes que se mandan al día, encontrar el que te sirve es un trabajo de horas.
 
 **Statetty hace esa escucha por vos.** Es una app para asesores que junta en un solo lugar lo que hoy hacés con diez herramientas sueltas. Este video de un minuto lo resume:
 
@@ -29,11 +29,11 @@ En **Mis captaciones**, cada inmueble que registraste tiene un botón de binocul
 
 ![Lista de requerimientos que coinciden con tu inmueble](/assets/images/posts/2026-11-26-que-es-statetty-requerimientos.jpg)
 
-Un toque más y se abre el chat de WhatsApp con el mensaje ya redactado — saludo, referencia a lo que buscaba y la ficha de tu inmueble incluida. Solo queda darle enviar.
+Un toque más y se abre el chat de WhatsApp con el mensaje ya redactado (saludo, referencia a lo que buscaba y la ficha de tu inmueble incluida). Solo queda darle enviar.
 
 ## De la llamada a la visita en minutos
 
-Cuando te cae un prospecto, la búsqueda del mapa te deja filtrar por zona, tipo y precio en segundos: «departamento equipetrol hasta 70000» y tenés los pines sobre la ciudad, cada uno con su ficha, fotos y datos del captador.
+Cuando te cae un prospecto, la búsqueda del mapa te deja filtrar por zona, tipo y precio en segundos: "departamento equipetrol hasta 70000" y tenés los pines sobre la ciudad, cada uno con su ficha, fotos y datos del captador.
 
 ![Pines de inmuebles sobre el mapa de Santa Cruz](/assets/images/posts/2026-11-26-que-es-statetty-mapa.jpg)
 

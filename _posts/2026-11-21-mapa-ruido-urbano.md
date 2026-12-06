@@ -13,9 +13,9 @@ published: true
 
 {% include nl-suscripcion.html %}
 
-Cuando alguien elige dónde vivir o dónde poner un local, la pregunta del ruido casi siempre se responde de memoria: «esa avenida es pesada», «por mi casa no pasa nada». Funciona hasta cierto punto, pero es una sensación, no un dato. Y en Santa Cruz la sensación engaña seguido, porque el ruido acá no se reparte parejo: se amontona donde las rutas se cruzan y se apaga a pocas cuadras de distancia.
+Cuando alguien elige dónde vivir o dónde poner un local, la pregunta del ruido casi siempre se responde de memoria: "esa avenida es pesada", "por mi casa no pasa nada". Funciona hasta cierto punto, pero es una sensación, no un dato. Y en Santa Cruz la sensación engaña seguido, porque el ruido acá no se reparte parejo: se amontona donde las rutas se cruzan y se apaga a pocas cuadras de distancia.
 
-Por eso armamos un mapa de ruido. No es una medición con decibelímetro — nadie salió a contar decibelios por cada esquina — sino un índice calculado a partir de algo que sí tenemos muy bien mapeado: las 120 rutas de micros que recorren la ciudad todos los días.
+Por eso armamos un mapa de ruido. No es una medición con decibelímetro (nadie salió a contar decibelios por cada esquina), sino un índice calculado a partir de algo que sí tenemos muy bien mapeado: las 120 rutas de micros que recorren la ciudad todos los días.
 
 ## Cómo se construyó
 
@@ -29,11 +29,11 @@ El resultado es un puntaje de 0 a 100 por zona, guardado en la base de datos por
 
 ## Qué se ve en el mapa
 
-El centro de la ciudad sale, como era de esperar, como la mancha más intensa: es donde más rutas convergen y donde más lento circulan. Los corredores que unen los anillos —las avenidas con varias líneas encima— forman las venas naranjas y rojas que atraviesan la ciudad.
+El centro de la ciudad sale, como era de esperar, como la mancha más intensa: es donde más rutas convergen y donde más lento circulan. Los corredores que unen los anillos (las avenidas con varias líneas encima) forman las venas naranjas y rojas que atraviesan la ciudad.
 
-Lo interesante está en los huecos. Hay zonas que a simple vista parecen «cerca del centro» pero quedan fuera del alcance de casi todas las rutas, y otras, ya más afuera, que reciben el impacto de varias líneas que compiten por el mismo tramo. La diferencia entre una cuadra tranquila y una ruidosa muchas veces son dos cuadras, no dos kilómetros.
+Lo interesante está en los huecos. Hay zonas que a simple vista parecen "cerca del centro" pero quedan fuera del alcance de casi todas las rutas, y otras, ya más afuera, que reciben el impacto de varias líneas que compiten por el mismo tramo. La diferencia entre una cuadra tranquila y una ruidosa muchas veces son dos cuadras, no dos kilómetros.
 
-Para quien busca inmueble —y ese es el uso principal— la herramienta responde una pregunta concreta: *¿esta zona tiene buses encima o no?*. Un local sobre un corredor con cinco rutas no es lo mismo que uno a tres cuadras de la misma avenida. Para el que vive ahí, el mapa muestra dónde conviene pagar de más por silencio y dónde ese silencio no existe.
+Para quien busca inmueble (y ese es el uso principal), la herramienta responde una pregunta concreta: *¿esta zona tiene buses encima o no?*. Un local sobre un corredor con cinco rutas no es lo mismo que uno a tres cuadras de la misma avenida. Para el que vive ahí, el mapa muestra dónde conviene pagar de más por silencio y dónde ese silencio no existe.
 
 ## Una salvedad honesta
 
@@ -41,6 +41,6 @@ Este índice mide **exposición al tráfico de micros**, no decibelios absolutos
 
 ## Cómo verlo
 
-La capa está dentro de la herramienta «Rutas de micros» del mapa, en la caja de herramientas. Con sesión de agente se activa con un botón y se dibuja sobre el mapa con su leyenda, igual que las rutas. Cada recálculo usa las rutas vigentes en la base de datos, así que cuando entren líneas nuevas el mapa se actualiza solo en el proceso diario.
+La capa está dentro de la herramienta "Rutas de micros" del mapa, en la caja de herramientas. Con sesión de agente se activa con un botón y se dibuja sobre el mapa con su leyenda, igual que las rutas. Cada recálculo usa las rutas vigentes en la base de datos, así que cuando entren líneas nuevas el mapa se actualiza solo en el proceso diario.
 
-Si estás evaluando un punto para comprar, alquilar o poner un negocio, mirá primero qué color tiene la zona. A veces la diferencia entre «tranquilo» y «no se puede vivir» está a una cuadra de donde estabas mirando.
+Si estás evaluando un punto para comprar, alquilar o poner un negocio, mirá primero qué color tiene la zona. A veces la diferencia entre "tranquilo" y "no se puede vivir" está a una cuadra de donde estabas mirando.

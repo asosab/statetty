@@ -329,7 +329,7 @@ permalink: /manual/
       <li class="item"><a href="#actualizar-datos">Actualizar mis datos</a></li>
       <li class="item"><a href="#mas-tiempo">Adquirir más tiempo de uso</a></li>
       <li class="item"><a href="#codigo-regalo">Canjear un código de regalo</a></li>
-      <li class="item" data-adm hidden><a href="#codigos-admin">Códigos de regalo — admin</a></li>
+      <li class="item" data-adm hidden><a href="#codigos-admin">Códigos de regalo: admin</a></li>
     </ol>
 
     <p class="group-label">Ayuda</p>
@@ -344,8 +344,8 @@ permalink: /manual/
       <div class="hero-inner">
         <span class="eyebrow">MANUAL DE USUARIO</span>
         <h1>Cómo lograr lo que buscas en Statetty</h1>
-        <p>Este manual está organizado por objetivo: encuentra tu meta en el índice —buscar inmuebles,
-        estimar un valor, encontrar compradores para tus captaciones— y ve directo a esa sección.
+        <p>Este manual está organizado por objetivo: encuentra tu meta en el índice (buscar inmuebles,
+        estimar un valor, encontrar compradores para tus captaciones) y ve directo a esa sección.
         Cada una te dice qué necesitas tener listo antes de empezar, con un enlace directo para
         conseguirlo.</p>
       </div>
@@ -389,7 +389,7 @@ permalink: /manual/
     <section id="sin-cuenta">
       <span class="kicker">EMPEZAR AQUÍ</span>
       <h2>Explorar sin crear una cuenta <span class="badge badge-web">Web</span></h2>
-      <div class="reqs"><span class="reqs-label">REQUISITOS</span><span class="req-none">Ninguno — puedes empezar aquí mismo</span></div>
+      <div class="reqs"><span class="reqs-label">REQUISITOS</span><span class="req-none">Ninguno: puedes empezar aquí mismo</span></div>
       <p class="lede">No necesitas una cuenta para hacer lo siguiente en el sitio web:</p>
       <div class="grid">
         <div class="card"><h4>Buscar desde la portada</h4><p>La home <a class="cmd" href="https://statetty.com/" target="_blank" rel="noopener">statetty.com</a> ya es el mapa:
@@ -406,7 +406,7 @@ permalink: /manual/
         <div class="card"><h4>Enlaces cortos y WhatsApp</h4><p>Los enlaces tipo <a class="cmd" href="https://statetty.com/i/:codigo" target="_blank" rel="noopener">statetty.com/i/:codigo</a> y
         <a class="cmd" href="https://statetty.com/wa/:id" target="_blank" rel="noopener">statetty.com/wa/:id</a> te redirigen sin pedirte nada.</p></div>
         <div class="card"><h4>Suscribirte al newsletter</h4><p>Cada artículo del <a class="cmd" href="https://statetty.com/blog/" target="_blank" rel="noopener">blog</a>
-        lleva el botón «Suscríbete al newsletter»: deja tu correo y te llegan las publicaciones
+        lleva el botón "Suscríbete al newsletter": deja tu correo y te llegan las publicaciones
         nuevas.</p></div>
         <div class="card"><h4>WhatsApp Direct (extensión)</h4><p>En computadora, la extensión gratuita de
         <a class="cmd" href="https://statetty.com/ext/" target="_blank" rel="noopener">statetty.com/ext</a> abre los chats de WhatsApp dentro de tu WhatsApp Web
@@ -418,7 +418,7 @@ permalink: /manual/
     <section id="crear-cuenta">
       <span class="kicker">EMPEZAR AQUÍ</span>
       <h2>Crear mi cuenta</h2>
-      <div class="reqs"><span class="reqs-label">REQUISITOS</span><span class="req-none">Ninguno — puedes empezar aquí mismo</span></div>
+      <div class="reqs"><span class="reqs-label">REQUISITOS</span><span class="req-none">Ninguno: puedes empezar aquí mismo</span></div>
       <p class="lede">El registro es distinto según por dónde entres, pero ambos alimentan la misma cuenta:
       si ya te registraste en un canal, el otro puede vincularse a ella.</p>
 
@@ -507,7 +507,7 @@ permalink: /manual/
           <div class="card"><h4>🏘️ Nivel socioeconómico</h4><p>Exige un rango de nivel socioeconómico
           del manzano del inmueble (0-100, percentil nacional del Censo 2024), como en la capa NSE.</p></div>
           <div class="card"><h4>📝 Términos de texto</h4><p>Palabras que el inmueble debe incluir, y
-          palabras que debe excluir, separadas por coma. La exclusión trae «infocasas» por defecto;
+          palabras que debe excluir, separadas por coma. La exclusión trae "infocasas" por defecto;
           bórrala si quieres verlos.</p></div>
           <div class="card"><h4>🔗 Búsqueda por URL</h4><p>Pega la URL de un inmueble y ese campo manda
           solo: el resto del formulario se ignora y lo busca tal cual, esté activo o inactivo.</p></div>
@@ -520,7 +520,7 @@ permalink: /manual/
         si no, ni se muestran.</p>
         <p>Cuando termines, pulsa <strong>🔎 Buscar</strong>. Verás una barra de progreso mientras se procesa
         y luego te lleva directo al mapa de resultados. El botón <strong>↺ Limpiar</strong> borra todo lo
-        configurado (te pide confirmación) y deja «infocasas» en Debe excluir, que es el valor por defecto.</p>
+        configurado (te pide confirmación) y deja "infocasas" en Debe excluir, que es el valor por defecto.</p>
         <p>Encima de esos dos botones hay otros dos para compartir la búsqueda: <strong>📋 Copiar
         búsqueda</strong> lleva al portapapeles un JSON con todos tus filtros y el área que hayas dibujado
         en el mapa, listo para mandarlo por WhatsApp o donde quieras; <strong>📥 Pegar búsqueda</strong>
@@ -562,7 +562,7 @@ permalink: /manual/
       <span class="kicker">OBJETIVO</span>
       <h2>Buscar dibujando la zona en el mapa <span class="badge badge-web">Web</span></h2>
       <div class="reqs"><span class="reqs-label">REQUISITOS</span><span class="req-none">Ninguno en la
-      portada — con sesión y tiempo activo se combina con todos tus filtros</span></div>
+      portada: con sesión y tiempo activo se combina con todos tus filtros</span></div>
       <p class="lede">Junto a la caja de búsqueda de la home hay tres botones para delimitar el área con
       el ratón (o el dedo, en el celular). La zona que dibujes manda sobre la ubicación y el radio del
       filtro.</p>
@@ -607,7 +607,7 @@ permalink: /manual/
         activo, 🟡 activo publicado hace más de un año, 🔴 inactivo). Al abrirlo tienes botones para
         seleccionarlo o quitarlo de la selección, ver sus fotos en pantalla completa, abrir su página
         oficial o su ficha de Statetty, copiarla para WhatsApp y contactar al agente. Los usuarios con
-        confianza máxima ven además «Desactivar inmueble», que lo marca como inactivo.</p></div>
+        confianza máxima ven además "Desactivar inmueble", que lo marca como inactivo.</p></div>
       </div>
       <p class="plat plat-tg">Desde Telegram no editas los resultados directamente: el bot te entrega el
       enlace al mismo mapa y una hoja de cálculo, y desde ahí abres la vista web para filtrar, comparar o
@@ -618,7 +618,7 @@ permalink: /manual/
     <section id="capas-equipamientos">
       <span class="kicker">OBJETIVO</span>
       <h2>Explorar capas y equipamientos de la zona <span class="badge badge-web">Web</span></h2>
-      <div class="reqs"><span class="reqs-label">REQUISITOS</span><span class="req-none">Ninguno — funcionan
+      <div class="reqs"><span class="reqs-label">REQUISITOS</span><span class="req-none">Ninguno: funcionan
       también sin cuenta</span></div>
       <p class="lede">En la esquina inferior izquierda del mapa hay dos iconos flotantes. El primero,
       🗂️, abre el panel de <strong>Capas</strong>:</p>
@@ -630,7 +630,7 @@ permalink: /manual/
         zona visible. Con sesión y tiempo activo, el panel de herramientas también te deja buscar una
         línea por su nombre o por un punto del recorrido.</p></div>
         <div class="card"><h4>Clima</h4><p>Tres vistas por zona: temperatura actual (Open-Meteo),
-        amplitud anual —qué tan parejo es el clima durante el año (NASA POWER)— y lluvia de hoy con su
+        amplitud anual (qué tan parejo es el clima durante el año, NASA POWER) y lluvia de hoy con su
         probabilidad.</p></div>
         <div class="card"><h4>Nivel socioeconómico</h4><p>Colorea cada manzano del Censo 2024 (INE)
         por su decil de ingreso estimado: rojo bajo, verde alto, gris sin ficha censal. Al pasar el
@@ -644,22 +644,22 @@ permalink: /manual/
         norma que lo aprobó.</p></div>
         <div class="card"><h4>Demanda WhatsApp</h4><p>Qué busca la gente según los pedidos que los
         asesores publican en los grupos de WhatsApp, sin nombres ni teléfonos: marcá
-        «Requerimientos» y elegí la ventana (7, 30 o 90 días) y el relleno de las celdas
-        —intensidad, presupuesto mediano u oportunidad (demanda contra oferta activa)—, que
-        podés combinar con los puntos de «Qué piden» y con la opacidad por pedidos. Al tocar
+        "Requerimientos" y elegí la ventana (7, 30 o 90 días) y el relleno de las celdas
+        (intensidad, presupuesto mediano u oportunidad, esto es, demanda contra oferta activa), que
+        podés combinar con los puntos de "Qué piden" y con la opacidad por pedidos. Al tocar
         una celda o un punto se abre el detalle de pedidos, precios y características de la
         zona. Requiere sesión con tiempo activo.</p></div>
       </div>
       <p>El panel solo enseña lo que sirve donde estás mirando: si en esa ciudad una capa no tiene
-      datos —o pide cuenta activa y no la tienes—, ni aparece. Los grupos se pliegan sobre su
+      datos (o pide cuenta activa y no la tienes), ni aparece. Los grupos se pliegan sobre su
       título; toca uno para abrirlo y los demás se cierran solos, para que el menú entero entre
       en la pantalla del celular.</p>
       <p>El segundo icono, 🏙️, abre <strong>Equipamientos</strong>: marca las categorías que quieras ver
-      —salud, educación, seguridad, cultura, deporte, esparcimiento, abastecimiento, transporte,
-      aparcamientos— y aparecen como pines con su emoji. Al tocar uno ves su nombre, el tipo de lugar
+      (salud, educación, seguridad, cultura, deporte, esparcimiento, abastecimiento, transporte,
+      aparcamientos) y aparecen como pines con su emoji. Al tocar uno ves su nombre, el tipo de lugar
       y, cuando el dato existe, dirección, barrio y distrito. Los puntos que vienen de Google Maps
       llevan además su ranking: la puntuación ponderada de Statetty junto a la nota y las reseñas.
-      Los de la Guía Urbana municipal —más de cinco mil lugares oficiales— no tienen estrellas pero
+      Los de la Guía Urbana municipal (más de cinco mil lugares oficiales) no tienen estrellas pero
       sí ficha de ubicación. Solo se ofrecen las categorías que existen en la ciudad que estás
       mirando; si esa ciudad no tiene equipamientos cargados, el icono ni siquiera aparece y vuelve
       a mostrarse solo al mover el mapa a una zona con datos.</p>
@@ -837,14 +837,14 @@ permalink: /manual/
 
       <div class="plat plat-web show">
         <p>Abre <strong>Buscar agentes</strong> en el menú de usuario: el país ya viene marcado con el
-        tuyo y en la caja escribes lo que tengas a mano — un nombre, la inmobiliaria, un celular. Si
+        tuyo y en la caja escribes lo que tengas a mano: un nombre, la inmobiliaria, un celular. Si
         dejas el texto vacío, la búsqueda te muestra los agentes con más captaciones de ese país.</p>
         <p>Si hay varias coincidencias verás la lista; al tocar una se abre su ficha con foto, agencia
         (con su pin en el mapa de Statetty), teléfonos con botón directo a WhatsApp, sus estadísticas y
         sus captaciones del mes. Tocar la foto la abre a pantalla completa. Si solo hay una
         coincidencia, la ficha se abre directo.</p>
-        <p>Desde la caja del mapa también funciona: escribe «agente» seguido del nombre (por ejemplo
-        «agente pérez») y el buscador se abre solo con el resultado cargado.</p>
+        <p>Desde la caja del mapa también funciona: escribe "agente" seguido del nombre (por ejemplo
+        "agente pérez") y el buscador se abre solo con el resultado cargado.</p>
         <p>La cuenta de administrador ve además un paginador con hasta 100 resultados y una caja
         debajo de la lista para exportarla: como texto o como archivo que Google Contacts importa
         directo.</p>
@@ -919,7 +919,7 @@ permalink: /manual/
         al abrirlo aparece una tarjeta sobre el mapa que te cuenta qué regala: cuántos días, entre qué
         fechas sirve y cuántos cupos quedan.</p>
         <p>Si ya tienes sesión iniciada, la tarjeta muestra en qué cuenta estás y te pide confirmar:
-        el regalo solo se acredita al pulsar «Activar el regalo». Si no tienes sesión, te pide iniciar
+        el regalo solo se acredita al pulsar "Activar el regalo". Si no tienes sesión, te pide iniciar
         sesión o registrarte: el código queda guardado en tu navegador y te vuelve a pedir confirmación
         en cuanto entras. Los días se suman al tiempo que ya tengas.</p>
         <p>Algunos códigos valen solo dentro de una zona marcada en el mapa. Esos se canjean desde
@@ -936,7 +936,7 @@ permalink: /manual/
     <!-- ============ ADMIN (oculto hasta verificar sesión admin) ============ -->
     <section id="codigos-admin" data-adm hidden>
       <span class="kicker">ADMINISTRACIÓN</span>
-      <h2>Códigos de regalo — administración <span class="badge badge-web">Solo admin</span></h2>
+      <h2>Códigos de regalo: administración <span class="badge badge-web">Solo admin</span></h2>
       <div>
         <p class="lede" style="margin-top:0">Desde el Dashboard (<strong>🎁 Códigos de regalo</strong>)
         el administrador crea enlaces <code>statetty.com/i/…</code> que regalan tiempo de uso a quien
@@ -945,14 +945,14 @@ permalink: /manual/
         Además puede llevar una <strong>lista de teléfonos invitados</strong>: el admin pega un texto
         cualquiera (la lista de agentes de una agencia, por ejemplo) y el sistema extrae los números;
         solo esos celulares pueden canjear, aunque falte el código de país. Todas las fechas y horas
-        del formulario se leen en el <strong>país elegido</strong>: «canjeable 9:00–10:00, Bolivia»
+        del formulario se leen en el <strong>país elegido</strong>: "canjeable 9:00–10:00, Bolivia"
         significa 9:00 de la mañana en La Paz, en cualquier parte del mundo. Por defecto todo código
         es <strong>exclusivo</strong>: quien ya tiene un regalo en uso no puede activar otro hasta que
-        se agote —el admin puede permitir solapamiento destildando la opción.</p>
+        se agote (el admin puede permitir solapamiento destildando la opción).</p>
 
         <p><strong>Qué regala cada código:</strong> una cantidad de días que se suman al corte del
         usuario, o un acceso entre dos fechas fijas (si alguien lo canjea antes de que arranque el
-        rango, queda anotado como «programado» y el sistema lo acredita solo al llegar la fecha).
+        rango, queda anotado como "programado" y el sistema lo acredita solo al llegar la fecha).
         Si el código tiene geovalla, el regalo no toca el corte general: funciona solo mientras el
         equipo del usuario esté dentro de la zona, y desaparece si el código se desactiva.</p>
 
@@ -969,13 +969,13 @@ permalink: /manual/
           <div class="fb">
             <div class="fb-h">¿Con sesión?</div>
             <div class="fb-c"><span>No</span> → la tarjeta pide login/registro<br><small>el código espera 72 h en el navegador y pide confirmación al entrar</small></div>
-            <div class="fb-c"><span>Sí</span> → muestra la cuenta y pide confirmación<br><small>«Usar otra cuenta» cambia de sesión antes de canjear</small></div>
+            <div class="fb-c"><span>Sí</span> → muestra la cuenta y pide confirmación<br><small>"Usar otra cuenta" cambia de sesión antes de canjear</small></div>
           </div>
           <div class="fa">↓ <em>valida: activo · dentro de la ventana · cupo atómico · no repetido · teléfono invitado si hay lista · exclusividad (un regalo en uso a la vez)</em></div>
           <div class="fb">
             <div class="fb-h">Al acreditar</div>
             <div class="fb-c"><b>días</b> → se suman al corte de tiempo</div>
-            <div class="fb-c"><b>rango fijo</b> → acceso solo dentro de [inicio → fin]<br><small>canje anticipado queda «programado», un job lo activa al inicio</small></div>
+            <div class="fb-c"><b>rango fijo</b> → acceso solo dentro de [inicio → fin]<br><small>canje anticipado queda "programado", un job lo activa al inicio</small></div>
             <div class="fb-c"><b>con geovalla</b> → acceso vigente solo dentro de la zona<br><small>el GPS del equipo habilita la búsqueda completa</small></div>
             <div class="fb-c"><b>rechazo</b> → mensaje con el motivo<br><small>vencido, agotado, desactivado o ya usado; queda en el histórico</small></div>
           </div>
@@ -984,7 +984,7 @@ permalink: /manual/
         </div>
 
         <p style="margin-top:10px"><strong>En vivo:</strong> el administrador puede editar
-        cupos, fechas y la geovalla, o desactivar el código en cualquier momento — el canje y el
+        cupos, fechas y la geovalla, o desactivar el código en cualquier momento: el canje y el
         acceso geo responden de inmediato. El canje solo existe por web; Telegram solo notifica.</p>
       </div>
     </section>
@@ -1012,8 +1012,8 @@ permalink: /manual/
         </div>
         <div class="card">
           <h4>💬 Asistente de la portada <span class="badge badge-web">Web</span></h4>
-          <p>Si en la caja de búsqueda de la home escribes algo que no es una búsqueda de inmueble —una
-          pregunta sobre el servicio, por ejemplo— el asistente te responde en globos dentro de la
+          <p>Si en la caja de búsqueda de la home escribes algo que no es una búsqueda de inmueble (una
+          pregunta sobre el servicio, por ejemplo) el asistente te responde en globos dentro de la
           caja, al pie de la pantalla.</p>
         </div>
       </div>
@@ -1064,7 +1064,7 @@ permalink: /manual/
       </details>
       <details>
         <summary>¿Qué pasa si se me acaba el tiempo de uso?</summary>
-        <p>Puedes adquirir más desde la web (menú de usuario → «Adquirir tiempo», con QR y comprobante) o
+        <p>Puedes adquirir más desde la web (menú de usuario → "Adquirir tiempo", con QR y comprobante) o
         desde el bot de Telegram eligiendo un plan (2, 30, 90 o 180 días), con QR, la pasarela integrada o
         un plan de pago con <code>/abonar</code>.</p>
       </details>
@@ -1112,7 +1112,7 @@ permalink: /manual/
     {title:"Actualizar mis datos", id:"actualizar-datos", kw:"perfil datos editar cambiar información"},
     {title:"Adquirir más tiempo de uso", id:"mas-tiempo", kw:"pagar plan suscripción tiempo qr abonar"},
     {title:"Canjear un código de regalo", id:"codigo-regalo", kw:"código regalo promocional canjear cupón qr enlace invitación días gratis geovalla zona"},
-    {title:"Códigos de regalo — administración", id:"codigos-admin", adm:true, kw:"admin dashboard códigos regalo crear cupo geovalla shortlink qr flujo"},
+    {title:"Códigos de regalo: administración", id:"codigos-admin", adm:true, kw:"admin dashboard códigos regalo crear cupo geovalla shortlink qr flujo"},
     {title:"Hablar con el asistente", id:"asistentes", kw:"igor buddy asistente chatbot ia"},
     {title:"Preguntas frecuentes", id:"soporte", kw:"faq ayuda dudas soporte"}
   ];
