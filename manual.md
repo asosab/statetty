@@ -193,6 +193,9 @@ permalink: /manual/
   .shots figure img{display:block; width:100%; height:auto;}
   .shots figcaption{padding:8px 12px; font-size:.78rem; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace;}
 
+  .video{position:relative; padding-top:56.25%; margin:16px 0 6px; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:#000;}
+  .video iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+
   .steps{counter-reset:step; list-style:none; padding:0; margin:20px 0;}
   .steps > li{
     counter-increment:step; position:relative; padding:2px 0 20px 42px; margin:0;
@@ -733,6 +736,9 @@ permalink: /manual/
       </div>
       <p>Si prefieres los datos en bruto en vez de un PDF, también puedes <strong>descargarlos</strong>
       como archivo de texto (TSV) o <strong>copiarlos</strong> directo al portapapeles.</p>
+      <p>El video muestra el recorrido completo: filtras, agregas a la selección, copias los datos
+      y los pegas en tu hoja de cálculo, cada valor en su columna.</p>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/DOrNBQ4lqQA" title="Video: copiar los datos de los inmuebles a una hoja de cálculo" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
       <div class="note">El PDF horizontal muestra como máximo las 7 primeras columnas que marques de las 24
       disponibles, y el PDF vertical (para celular) muestra como máximo los 5 primeros inmuebles.</div>
       <p class="plat plat-tg">Desde Telegram, abre el enlace al mapa que te envía el bot y genera el PDF
@@ -1104,7 +1110,7 @@ permalink: /manual/
     {title:"Ver y comparar resultados en el mapa", id:"ver-resultados", kw:"mapa resultados comparar seleccionar desactivar inmueble"},
     {title:"Explorar capas y equipamientos de la zona", id:"capas-equipamientos", kw:"capas ruido micros rutas clima lluvia temperatura satélite relieve aparcamientos escuelas equipamientos salud farmacias hospitales colegios mercados guía urbana nivel socioeconómico censo ingreso manzano división administrativa distritos área urbana límite municipal cotoca guardia demanda whatsapp requerimientos pedidos presupuesto oportunidad intensidad"},
     {title:"Estimar el valor de un inmueble (ACM)", id:"estimar-valor", kw:"tasación avalúo precio valor mercado acm"},
-    {title:"Generar un PDF para compartir", id:"generar-pdf", kw:"brochure pdf compartir exportar tsv descargar"},
+    {title:"Generar un PDF para compartir", id:"generar-pdf", kw:"brochure pdf compartir exportar tsv descargar copiar datos excel hoja de cálculo video"},
     {title:"Publicar mis propios inmuebles", id:"publicar-inmuebles", kw:"vender publicar captación registrar inmueble subir fotos"},
     {title:"Recibir alertas por WhatsApp", id:"recibir-alertas", kw:"notificaciones avisos alertas grupos whatsapp"},
     {title:"Encontrar compradores para mis captaciones", id:"encontrar-compradores", kw:"leads clientes interesados compradores captaciones"},
