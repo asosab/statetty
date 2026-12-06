@@ -1456,14 +1456,14 @@
           '</div>' +
         '</div>' +
         '<div class="stt-capas-sec" data-capa="nse" data-req="sesion">' +
-          '<button type="button" class="stt-capas-sub" aria-expanded="false">Censo 2024 (cuenta activa)</button>' +
+          '<button type="button" class="stt-capas-sub" aria-expanded="false">Censo 2024</button>' +
           '<div class="stt-capas-sec-c">' +
             '<label title="Nivel socioeconómico estimado por manzano censal (INE Censo 2024): decil nacional del ingreso por persona predicho con la Encuesta de Hogares 2025, cruzado con precio de venta $us/m² de la oferta Statetty. Rojo = bajo, verde = alto; gris = manzano sin ficha (el INE suprime manzanos chicos). Solo cuentas activas.">' +
               '<input type="checkbox" id="stt-capa-nse"> Nivel socioeconómico</label>' +
           '</div>' +
         '</div>' +
         '<div class="stt-capas-sec" data-capa="demanda" data-req="sesion">' +
-          '<button type="button" class="stt-capas-sub" aria-expanded="false">Demanda WhatsApp (cuenta activa)</button>' +
+          '<button type="button" class="stt-capas-sub" aria-expanded="false">Demanda WhatsApp</button>' +
           '<div class="stt-capas-sec-c">' +
             '<label title="Requerimientos de inmuebles publicados por asesores en grupos de WhatsApp: qué buscan, dónde y con qué presupuesto. Solo cuentas activas.">' +
               '<input type="checkbox" id="stt-capa-demanda"> Requerimientos</label>' +
