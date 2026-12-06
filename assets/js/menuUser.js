@@ -70,6 +70,7 @@
         { label: 'Mis datos', href: 'https://statetty.com/registro' },
         { label: 'Mapa', href: 'https://statetty.com/' },
         { label: 'Acortador', href: 'https://statetty.com/shortlinks', superuser: true },
+        { label: 'Manual de usuario', href: 'https://statetty.com/manual', target: 'manual-statetty' },
         { label: 'Adquirir tiempo', action: 'stt-open-checkout' }
       ];
 
@@ -792,6 +793,10 @@
       a.href = item.href;
       a.textContent = item.label;
       a.setAttribute('role', 'menuitem');
+      if (item.target) {
+        a.target = item.target;
+        a.addEventListener('click', function () { close(); });
+      }
       dropdown.appendChild(a);
     });
 
@@ -931,6 +936,14 @@
       var a = document.createElement('a');
       a.href = item.href;
       a.textContent = item.label;
+      if (item.target) {
+        a.target = item.target;
+        a.addEventListener('click', function () {
+          if (window.STT_TOOLBOX && typeof window.STT_TOOLBOX.cerrar === 'function') {
+            window.STT_TOOLBOX.cerrar();
+          }
+        });
+      }
       container.appendChild(a);
     });
 
