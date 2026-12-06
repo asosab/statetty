@@ -738,7 +738,7 @@ permalink: /manual/
       como archivo de texto (TSV) o <strong>copiarlos</strong> directo al portapapeles.</p>
       <p>El video muestra el recorrido completo: filtras, agregas a la selección, copias los datos
       y los pegas en tu hoja de cálculo, cada valor en su columna.</p>
-      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/DOrNBQ4lqQA" title="Video: copiar los datos de los inmuebles a una hoja de cálculo" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/7uHexLN8HUs" title="Video: copiar los datos de los inmuebles a una hoja de cálculo" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
       <div class="note">El PDF horizontal muestra como máximo las 7 primeras columnas que marques de las 24
       disponibles, y el PDF vertical (para celular) muestra como máximo los 5 primeros inmuebles.</div>
       <p class="plat plat-tg">Desde Telegram, abre el enlace al mapa que te envía el bot y genera el PDF
