@@ -13,6 +13,10 @@ published: true
 
 ![La venta se frena](/assets/images/posts/2026-12-07-venta-se-frena.jpg)
 
+¿Sin tiempo para leer? Este análisis es el capítulo 23 del Statetty Podcast — sale al aire el miércoles 9 de diciembre. [Suscribite en Spotify](https://open.spotify.com/show/2F2hodB96q8U1QtMBjIgl9) para recibir el episodio apenas se publique:
+
+<iframe style="border-radius:8px" src="https://open.spotify.com/embed/episode/20O5jFEQRXwlz8eNDBMSf6?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Podcast: La venta se frena, Statetty capítulo 23"></iframe>
+
 {% include nl-suscripcion.html %}
 
 Hoy salió el [radar de la semana 2026-W49](https://statetty.com/radar-requerimientos-2026w49/): **274 pedidos de inmuebles** en los grupos de WhatsApp que leemos en Santa Cruz, un 18.7% menos que la semana anterior. Es la segunda semana seguida de mínimos: la W48 cerró con 337, y en noviembre el radar llegó a marcar 1.198 en siete días.
@@ -78,6 +82,3 @@ Diciembre siempre baja el ritmo. Pero lo que muestra el radar no es solo estacio
 [^9]: [Caincruz proyecta un 2026 con optimismo moderado, Santa Cruz Bienes Raíces](https://santacruzbienesraices.com/caincruz-proyecta-un-2026-con-optimismo-moderado-y-apertura-a-nuevas-tecnologias/)
 [^10]: [La inflación sube 1,10% en noviembre y acumula 7,20% en el año, Brújula Digital](http://notibol.com/noticia/bo/6b1298ccf0647/)
 
-<!-- El episodio de Statetty Podcast (cap. 23) se embebe acá cuando el dueño
-     tenga el link de Spotify. Cuando se agregue el iframe, mover el include
-     nl-suscripcion para que quede debajo del iframe (convención del skill). -->
