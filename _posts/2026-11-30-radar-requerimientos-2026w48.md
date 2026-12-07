@@ -52,7 +52,7 @@ La barra cubre del percentil 25 al 75: la mitad de los pedidos cae ahí. La marc
 
 Lo publicado acá es la vista pública. Con una cuenta activa de Statetty el mapa muestra mucho más: la demanda por celda de la ciudad con filtros de 7, 30 o 90 días, presupuestos por zona fina, el modo Oportunidad que cruza lo que buscan contra lo que hay publicado, y tus propias captaciones marcadas sobre la demanda. En Telegram, `/radar` te trae el resumen de la semana y `/radar {zona}` el detalle de una zona.
 
-<div style="text-align:center;margin:20px 0;"><a href="/mapa/?capa=demandaWA" style="display:inline-block;background:#17baef;color:#fff;padding:12px 28px;border-radius:8px;font-weight:600;text-decoration:none;">Ver esta semana en el mapa</a></div>
+<div style="text-align:center;margin:20px 0;"><a href="/?capa=demandaWA" style="display:inline-block;background:#17baef;color:#fff;padding:12px 28px;border-radius:8px;font-weight:600;text-decoration:none;">Ver esta semana en el mapa</a></div>
 
 ## Cómo leer este radar
 

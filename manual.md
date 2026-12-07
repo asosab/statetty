@@ -2,7 +2,7 @@
 layout: default
 title: "Manual de usuario"
 short: "Manual de usuario · Statetty"
-description: "Manual de uso de Statetty, paso a paso: buscar inmuebles con filtros o dibujando la zona en el mapa, explorar capas de ruido, clima y equipamientos, comparar resultados, estimar valores con ACM, generar PDF, publicar tus captaciones y recibir alertas por WhatsApp. Web y bot de Telegram."
+description: "Manual de uso de Statetty, paso a paso: buscar inmuebles con filtros o dibujando la zona en el mapa, explorar capas de ruido, clima y equipamientos, comparar resultados, estimar valores con ACM, generar PDF, publicar tus captaciones, recibir alertas por WhatsApp y consultar el radar semanal de la demanda. Web y bot de Telegram."
 permalink: /manual/
 ---
 
@@ -324,6 +324,7 @@ permalink: /manual/
       <li class="item"><a href="#publicar-inmuebles">Publicar mis propios inmuebles</a></li>
       <li class="item"><a href="#recibir-alertas">Recibir alertas por WhatsApp</a></li>
       <li class="item"><a href="#encontrar-compradores">Encontrar compradores para mis captaciones</a></li>
+      <li class="item"><a href="#ver-radar">Ver el radar de demanda de la semana</a></li>
       <li class="item"><a href="#buscar-agentes">Buscar y contactar agentes</a></li>
     </ol>
 
@@ -414,6 +415,10 @@ permalink: /manual/
         <div class="card"><h4>WhatsApp Direct (extensión)</h4><p>En computadora, la extensión gratuita de
         <a class="cmd" href="https://statetty.com/ext/" target="_blank" rel="noopener">statetty.com/ext</a> abre los chats de WhatsApp dentro de tu WhatsApp Web
         ya cargado, en vez de recargar la pestaña cada vez.</p></div>
+        <div class="card"><h4>Ver el radar de la semana</h4><p>La página
+        <a class="cmd" href="https://statetty.com/radar/" target="_blank" rel="noopener">statetty.com/radar</a>
+        resume lo que la gente pide en los grupos de WhatsApp de inmuebles: tipo de propiedad, zona y
+        presupuesto. Se actualiza cada lunes.</p></div>
       </div>
     </section>
 
@@ -830,6 +835,72 @@ permalink: /manual/
       </div>
     </section>
 
+    <!-- ============ RADAR DE DEMANDA ============ -->
+    <section id="ver-radar">
+      <span class="kicker">OBJETIVO</span>
+      <h2>Ver el radar de demanda de la semana</h2>
+      <div class="reqs"><span class="reqs-label">REQUISITOS</span>
+        <span class="req-none">Ninguno para la página del radar</span>
+        <a class="req-chip" href="#crear-cuenta">Cuenta registrada: /radar en el bot</a>
+        <a class="req-chip" href="#mas-tiempo">Tiempo activo: capa de demanda en el mapa</a>
+      </div>
+      <p class="lede">Cada lunes Statetty resume lo que los asesores escriben en los grupos de
+      WhatsApp de inmuebles: qué busca su cliente, en qué zona y con qué presupuesto. Es demanda
+      declarada, no transacciones ni precios de cierre.</p>
+
+      <div class="plat plat-web show">
+        <p>La página <a class="cmd" href="https://statetty.com/radar/" target="_blank" rel="noopener">statetty.com/radar</a>
+        es pública. Arriba van los números de la semana (pedidos en 7 días, variación contra la semana
+        anterior, promedio semanal de 30 días y grupos estudiados) y dos selectores: la
+        <strong>semana</strong>, para volver a radares anteriores, y el <strong>tipo de
+        negocio</strong>, que filtra el gráfico de presupuestos entre alquiler, venta y anticrético.
+        Los gráficos:</p>
+        <div class="grid">
+          <div class="card"><h4>Qué se busca</h4><p>Cada tipo de inmueble con su reparto entre
+          alquiler, venta y anticrético, en porcentaje. El número al final de la barra son los
+          pedidos de la semana.</p></div>
+          <div class="card"><h4>Qué zonas aceleran o frenan</h4><p>El punto lleno son los pedidos de
+          la semana y el hueco, el ritmo que traía la zona en 30 días. Si el lleno queda a la
+          derecha, la zona va más rápido que su ritmo.</p></div>
+          <div class="card"><h4>Cuánto presupuestan</h4><p>La barra cubre del percentil 25 al 75 de
+          cada combinación de tipo y zona (la mitad de los pedidos cae ahí) y la marca oscura es la
+          mediana. Aquí manda el selector de negocio.</p></div>
+          <div class="card"><h4>Dónde se concentra</h4><p>El mapa de la ciudad con las celdas que
+          juntaron 5 o más pedidos en la semana; la intensidad pondera cada zona por su tamaño.</p></div>
+          <div class="card"><h4>Cómo viene la demanda</h4><p>Pedidos por semana y por operación,
+          para mirar la curva completa y no solo la foto de esta semana.</p></div>
+          <div class="card"><h4>Qué piden además del tipo</h4><p>Las características más nombradas
+          en los pedidos: condominio, garaje, amoblado, piscina y otras.</p></div>
+          <div class="card"><h4>A qué hora se publica</h4><p>Un mapa de calor por día y hora de los
+          mensajes de los grupos.</p></div>
+          <div class="card"><h4>Perfil de los grupos</h4><p>Cómo se reparten los grupos leídos según
+          lo que tratan: venta, alquiler, anticrético o mixto.</p></div>
+        </div>
+        <p>El botón <strong>Ver la capa completa en el mapa</strong> abre el mapa con la capa
+        <a href="#capas-equipamientos">Demanda WhatsApp</a> ya encendida. Esa capa es de suscriptor:
+        muestra la demanda por celda con ventanas de 7, 30 o 90 días, relleno por intensidad,
+        presupuesto u oportunidad, y tus captaciones marcadas sobre la demanda.</p>
+        <p>Cuando el análisis de la semana está publicado, también sale como artículo en el
+        <a class="cmd" href="https://statetty.com/blog/" target="_blank" rel="noopener">blog</a>.</p>
+      </div>
+
+      <div class="plat plat-tg">
+        <p>El comando <code>/radar</code> te devuelve la tarjeta de la semana con los botones
+        <strong>Abrir mapa con demanda</strong> y <strong>Leer el análisis</strong>. Si le agregas una
+        zona (<code>/radar equipetrol</code>, sin importar mayúsculas ni acentos), te responde con
+        los pedidos de esa zona en 7 días, la variación contra la semana anterior, su ritmo de 30
+        días, el negocio y el tipo dominantes, y la mediana de presupuesto. Si la zona no junta datos
+        suficientes, te lista las que sí tienen actividad.</p>
+        <p>Los lunes por la mañana el bot envía la tarjeta del radar nuevo a las cuentas con tiempo
+        activo; si algún pedido de la semana encaja con tus captaciones publicadas, el mensaje te
+        avisa cuántos.</p>
+      </div>
+
+      <div class="note">Los números son pedidos escritos por asesores en los grupos, depurados: un
+      aviso repetido entre grupos cuenta una sola vez. Las filas con menos de 5 pedidos no se
+      publican y ningún gráfico muestra nombres ni teléfonos.</div>
+    </section>
+
     <!-- ============ BUSCAR AGENTES ============ -->
     <section id="buscar-agentes">
       <span class="kicker">OBJETIVO</span>
@@ -1081,6 +1152,12 @@ permalink: /manual/
         <a href="#encontrar-compradores">Encontrar compradores para mis captaciones</a>.</p>
       </details>
       <details>
+        <summary>¿De dónde salen los números del radar?</summary>
+        <p>De los pedidos que los asesores publican en los grupos de WhatsApp de inmuebles que
+        Statetty lee. Un aviso repetido entre grupos cuenta una sola vez y no se publican nombres ni
+        teléfonos. Ver <a href="#ver-radar">Ver el radar de demanda de la semana</a>.</p>
+      </details>
+      <details>
         <summary>¿Qué pasa si se me acaba el tiempo de uso?</summary>
         <p>Puedes adquirir más desde la web (menú de usuario → "Adquirir tiempo", con QR y comprobante) o
         desde el bot de Telegram eligiendo un plan (2, 30, 90 o 180 días), con QR, la pasarela integrada o
@@ -1097,6 +1174,7 @@ permalink: /manual/
         <tr><td>Publicar inmuebles propios</td><td class="yes">Sí</td><td class="no">No</td></tr>
         <tr><td>Alertas de WhatsApp por búsqueda</td><td class="no">No</td><td class="yes">Sí</td></tr>
         <tr><td>Encontrar compradores para tus captaciones</td><td class="yes">Sí</td><td class="yes">Sí</td></tr>
+        <tr><td>Radar de demanda semanal</td><td class="yes">Sí (/radar/)</td><td class="yes">Sí (/radar)</td></tr>
         <tr><td>Buscar agentes</td><td class="yes">Sí</td><td class="yes">Sí</td></tr>
         <tr><td>Adquirir tiempo de uso</td><td class="yes">Sí</td><td class="yes">Sí</td></tr>
         <tr><td>Canjear códigos de regalo</td><td class="yes">Sí</td><td class="no">Solo desde la web</td></tr>
@@ -1126,6 +1204,7 @@ permalink: /manual/
     {title:"Publicar mis propios inmuebles", id:"publicar-inmuebles", kw:"vender publicar captación registrar inmueble subir fotos"},
     {title:"Recibir alertas por WhatsApp", id:"recibir-alertas", kw:"notificaciones avisos alertas grupos whatsapp"},
     {title:"Encontrar compradores para mis captaciones", id:"encontrar-compradores", kw:"leads clientes interesados compradores captaciones"},
+    {title:"Ver el radar de demanda de la semana", id:"ver-radar", kw:"radar demanda requerimientos pedidos semana zonas presupuesto mercado qué buscan lunes"},
     {title:"Buscar y contactar agentes", id:"buscar-agentes", kw:"agente broker corredor getagent nombre inmobiliaria agencia teléfono celular ficha contactar"},
     {title:"Actualizar mis datos", id:"actualizar-datos", kw:"perfil datos editar cambiar información"},
     {title:"Adquirir más tiempo de uso", id:"mas-tiempo", kw:"pagar plan suscripción tiempo qr abonar"},
