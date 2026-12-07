@@ -7,11 +7,15 @@ comments: true
 description: "Bitcoin cayó de USD 81.000 a 40.800 en cinco semanas. Un aviso conjunto de CISA, la NSA y la Casa Blanca sobre lo que la inteligencia artificial ya puede hacer con la criptografía aceleró el desplome. Qué pasó de verdad, qué parte es humo y qué significa para quien compra, vende o asesora inmuebles."
 image: "posts/2026-12-07-caida-bitcoin.jpg"
 tags: [bitcoin, criptomonedas, inteligencia artificial, seguridad, mercado inmobiliario, economia, inversion]
-hashtags: [articulo, mercado, economia, tecnologia]
+hashtags: [articulo, conPodcast, mercado, economia, tecnologia]
 published: true
 ---
 
 ![Bitcoin -50%: la IA, un aviso de la NSA y el ladrillo de siempre](/assets/images/posts/2026-12-07-caida-bitcoin.jpg)
+
+¿Sin tiempo para leer? Este análisis es el capítulo 24 del Statetty Podcast — sale al aire el miércoles 9 de diciembre. [Suscribite en Spotify](https://open.spotify.com/show/2F2hodB96q8U1QtMBjIgl9) para recibir el episodio apenas se publique:
+
+<iframe style="border-radius:8px" src="https://open.spotify.com/embed/episode/5lQEn7sa6rgEvpBHQvTMij?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Podcast: Bitcoin -50%, la IA y el efecto en los inmuebles, Statetty capítulo 24"></iframe>
 
 {% include nl-suscripcion.html %}
 
