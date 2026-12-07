@@ -104,7 +104,16 @@ description: "Demanda declarada en grupos de WhatsApp de inmuebles: qué se busc
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(mapa);
     }
     if (capaMacro) { mapa.removeLayer(capaMacro); capaMacro = null; }
-    var celdas = r.macromapa || [];
+    // Solo celdas del ámbito urbano de SCZ (~22 km del centro): semanas
+    // generadas antes del fix del generador traían requerimientos de otras
+    // ciudades (p. ej. Lima) mezclados en el macromapa.
+    var CENTRO_SCZ = [-17.7833, -63.1821], RADIO_KM = 22;
+    function distKm(a, b) {
+      var R = 6371, dLa = (b[0] - a[0]) * Math.PI / 180, dLn = (b[1] - a[1]) * Math.PI / 180;
+      var s = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLn / 2) * Math.sin(dLn / 2);
+      return 2 * R * Math.asin(Math.sqrt(s));
+    }
+    var celdas = (r.macromapa || []).filter(function (c) { return distKm(CENTRO_SCZ, h3.cellToLatLng(c.h3)) <= RADIO_KM; });
     if (!celdas.length) return;
     var max = 0;
     celdas.forEach(function (c) { if (c.nEq > max) max = c.nEq; });
