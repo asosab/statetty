@@ -63,17 +63,17 @@ function _initMapaBase() {
   // fitBounds al crear: el país pedido por URL debe verse completo desde el
   // primer paint.
   if (inicial.cobertura) map.fitBounds(window.STT_GEO.cobertura(), { padding: [24, 24], animate: false });
-  var capaCalles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  var capaCalles = L.tileLayer('https://api.statetty.com/api/tiles/osm/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> | &copy; <a href="https://statetty.com/ai">Statetty</a>',
   }).addTo(map);
   // Capas base conmutables (toolbox de capas, mapaCapas.js). Solo la activa
   // está añadida al mapa; las demás existen como objetos sin pedir tiles.
-  var capaSatelite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  var capaSatelite = L.tileLayer('https://api.statetty.com/api/tiles/esri/{z}/{y}/{x}.png', {
     maxZoom: 19,
     attribution: 'Esri, Maxar, Earthstar Geographics',
   });
-  var capaRelieve = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+  var capaRelieve = L.tileLayer('https://api.statetty.com/api/tiles/otm/{z}/{x}/{y}.png', {
     maxZoom: 17,
     attribution: 'Mapas &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="http://viewfinderpanoramas.org">SRTM</a> | <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
   });

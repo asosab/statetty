@@ -50,7 +50,7 @@
 
   // ---------- mapa ----------
   var map = L.map('mapid').setView(CENTRO, 12);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  L.tileLayer('https://api.statetty.com/api/tiles/osm/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: '© OpenStreetMap',
   }).addTo(map);
   var capas = L.layerGroup().addTo(map);

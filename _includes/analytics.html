@@ -1,3 +1,76 @@
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PM2Q0F233Y"></script>
-<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-PM2Q0F233Y');</script>
+<!-- Consentimiento de cookies (GDPR) + Google Analytics.
+  - Visitantes con timezone Europe/*: gtag NO carga hasta que aceptan.
+    "Solo esenciales" no carga nada de analítica.
+  - Resto del mundo: gtag carga directo (aviso en política de privacidad).
+  - Elección en localStorage 'stt-consent-v1' ('all' | 'essential'). -->
+<div id="stt-cookiebar" role="dialog" aria-live="polite" aria-label="Aviso de cookies"
+     style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99999;
+            background:#0f172a;color:#e2e8f0;padding:12px 16px;font-size:14px;
+            line-height:1.45;box-shadow:0 -2px 12px rgba(0,0,0,.35)">
+  <div style="max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+    <span style="flex:1 1 320px;min-width:260px">
+      Usamos cookies de análisis (Google Analytics) para medir el uso del sitio.
+      ¿Aceptas?
+      <a href="/politica_de_privacidad.html" style="color:#93c5fd;text-decoration:underline">Política de privacidad</a>
+    </span>
+    <span style="display:flex;gap:8px;flex-shrink:0">
+      <button id="stt-cb-accept" type="button"
+        style="background:#2563eb;color:#fff;border:0;border-radius:6px;padding:8px 16px;font-size:14px;cursor:pointer">Aceptar</button>
+      <button id="stt-cb-reject" type="button"
+        style="background:transparent;color:#e2e8f0;border:1px solid #94a3b8;border-radius:6px;padding:8px 16px;font-size:14px;cursor:pointer">Solo esenciales</button>
+    </span>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'stt-consent-v1';
+  var gtagId = 'G-PM2Q0F233Y';
+
+  window.sttLoadGtag = function () {
+    if (window.__sttGtagLoaded) return;
+    window.__sttGtagLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gtagId;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gtagId);
+  };
+
+  // Reabrir el aviso (lo puede llamar un enlace "Preferencias de cookies")
+  window.sttCookiePrefs = function () {
+    var bar = document.getElementById('stt-cookiebar');
+    if (bar) bar.style.display = 'block';
+  };
+
+  var consent = null;
+  try { consent = localStorage.getItem(KEY); } catch (e) {}
+
+  if (consent === 'all') { window.sttLoadGtag(); return; }
+
+  // Visitante europeo? EEA + Reino Unido + Suiza ≈ zona horaria Europe/*.
+  // Heurística local, sin llamadas a servicios de geolocalización.
+  var eu = false;
+  try {
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    eu = /^Europe\//.test(tz);
+  } catch (e) {}
+
+  if (!eu) { window.sttLoadGtag(); return; }
+  if (consent === 'essential') { return; }
+
+  var bar = document.getElementById('stt-cookiebar');
+  if (!bar) return;
+  bar.style.display = 'block';
+
+  function elegir(v) {
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+    bar.style.display = 'none';
+    if (v === 'all') window.sttLoadGtag();
+  }
+  document.getElementById('stt-cb-accept').addEventListener('click', function () { elegir('all'); });
+  document.getElementById('stt-cb-reject').addEventListener('click', function () { elegir('essential'); });
+})();
+</script>

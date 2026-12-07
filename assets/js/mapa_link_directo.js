@@ -717,7 +717,7 @@ $(document).ready(function () {
     map = L.map('mapid');
     initACMMapClickMarker(map);
     
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    L.tileLayer('https://api.statetty.com/api/tiles/osm/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap'
     }).addTo(map);
 

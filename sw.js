@@ -28,6 +28,9 @@ self.addEventListener('fetch', function (event) {
   // Tiles OSM: Leaflet los pide con crossorigin (modo 'cors') y el handler
   // devolvía una respuesta opaca -> ERR_FAILED en todo minimapa del PDF.
   if (url.hostname === 'tile.openstreetmap.org' || url.hostname.endsWith('.tile.openstreetmap.org')) return;
+  // Tiles via proxy propio (api.statetty.com/api/tiles): mismo motivo — Leaflet
+  // puede pedirlas en modo 'cors' y una respuesta opaca las rompería.
+  if (url.pathname.startsWith('/api/tiles/')) return;
 
   event.respondWith(staleWhileRevalidate(request));
 });

@@ -197,7 +197,7 @@
       mapDiv.style.cssText = "width:760px;height:360px;position:absolute;left:-9999px;transform:none;";
       document.body.appendChild(mapDiv);
       var map = L.map(mapDiv, { zoomControl: false, preferCanvas: true });
-      var tileLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { crossOrigin: true }).addTo(map);
+      var tileLayer = L.tileLayer("https://api.statetty.com/api/tiles/osm/{z}/{x}/{y}.png", { crossOrigin: true }).addTo(map);
       capas.forEach(function (c) { c.addTo(map); });
       map.fitBounds(L.latLngBounds(coords), { padding: [40, 40], maxZoom: 16 });
 

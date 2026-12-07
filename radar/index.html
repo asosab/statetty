@@ -109,7 +109,7 @@ description: "Demanda declarada en grupos de WhatsApp de inmuebles: qué se busc
     if (!window.L || !window.h3) return;
     if (!mapa) {
       mapa = L.map('mapaMacro').setView([-17.7833, -63.1821], 11);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(mapa);
+      L.tileLayer('https://api.statetty.com/api/tiles/osm/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(mapa);
     }
     if (capaMacro) { mapa.removeLayer(capaMacro); capaMacro = null; }
     // Solo celdas del ámbito urbano de SCZ (~22 km del centro): semanas

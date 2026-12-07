@@ -450,7 +450,7 @@ async function generarMapaInmuebles(inmuebles, vertical = false) {
     document.body.appendChild(mapDiv);
 
     const map = L.map(mapDiv, { zoomControl: !vertical, preferCanvas: true });
-    const tileLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    const tileLayer = L.tileLayer("https://api.statetty.com/api/tiles/osm/{z}/{x}/{y}.png", {
       attribution: "&copy; Statetty",
       crossOrigin: true
     }).addTo(map);

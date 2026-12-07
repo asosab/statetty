@@ -272,7 +272,7 @@ $(document).ready(function () {
     }
 
     map = L.map('mapid', { zoomControl: false });
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
+    L.tileLayer('https://api.statetty.com/api/tiles/osm/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
 
     var center = L.latLng(lat, lng);
     L.circle(center, { color: 'green', weight: 1, fillOpacity: 0, radius: radius }).addTo(map);
