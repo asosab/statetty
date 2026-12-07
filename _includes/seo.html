@@ -22,7 +22,8 @@
   <meta property="og:url" content="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}" />
   <meta property="og:type" content="article" />
   <meta property="og:image" content="{% if page.image %}{{ page.image | prepend: site.imageFolder | prepend: site.url }}{% else %}{{site.siteImage | prepend: site.imageFolder | prepend: site.url}}{% endif %}" />
-  <meta property="og:image:type" content="image/png" />
+  {% assign _ogext = page.image | default: site.siteImage | split: '.' | last | downcase %}
+  <meta property="og:image:type" content="{% case _ogext %}{% when 'jpg', 'jpeg' %}image/jpeg{% when 'webp' %}image/webp{% when 'gif' %}image/gif{% when 'svg' %}image/svg+xml{% else %}image/png{% endcase %}" />
   <meta property="og:image:alt" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}" />
   <meta property="og:site_name" content="{{ site.title }}" />
   {% if site.social.facebook %}<meta property="article:author" content="https://www.facebook.com/{{site.social.facebook}}"/>{% endif %}
