@@ -1,12 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "ciudad": "SCZ",
   "semana": {
-    "desde": "2026-12-01",
-    "hasta": "2026-12-07",
+    "desde": "2026-11-30",
+    "hasta": "2026-12-06",
     "iso": "2026-W49"
   },
-  "generado": "2026-12-07T09:30:00.104Z",
+  "generado": "2026-12-07T04:00:00.000Z",
   "calidad": {
     "mensajes": 7175,
     "requerimientosUnicos": 4741,
@@ -19,7 +19,7 @@
     "req7d": 274,
     "reqSemanaAnterior": 337,
     "varPct": -18.7,
-    "promedio4s": 824.6
+    "promedio4s": 826.9
   },
   "negocioTipo": [
     {
@@ -95,7 +95,7 @@
       "nombre": "Norte",
       "macrozona": "Anillo 4",
       "n7d": 138,
-      "tasaSem30d": 342.3,
+      "tasaSem30d": 344.6,
       "nPrev": 125,
       "negocioTop": "alquiler",
       "tipoTop": "casa"
@@ -2057,42 +2057,42 @@
     {
       "h3": "878b221a1ffffff",
       "n": 1740,
-      "nEq": 23.65
+      "nEq": 24.02
     },
     {
       "h3": "878b221a5ffffff",
       "n": 1498,
-      "nEq": 21.02
+      "nEq": 21.42
     },
     {
       "h3": "878b22112ffffff",
       "n": 1497,
-      "nEq": 13.53
+      "nEq": 13.56
     },
     {
       "h3": "878b221a0ffffff",
       "n": 1506,
-      "nEq": 25.76
+      "nEq": 25.94
     },
     {
       "h3": "878b221acffffff",
       "n": 1353,
-      "nEq": 8.08
+      "nEq": 8.1
     },
     {
       "h3": "878b221a2ffffff",
       "n": 1156,
-      "nEq": 7.06
+      "nEq": 7.09
     },
     {
       "h3": "878b221b1ffffff",
       "n": 817,
-      "nEq": 6.16
+      "nEq": 6.18
     },
     {
       "h3": "878b22184ffffff",
       "n": 1114,
-      "nEq": 9.66
+      "nEq": 9.69
     },
     {
       "h3": "878b221b5ffffff",
@@ -2102,7 +2102,7 @@
     {
       "h3": "878b221a3ffffff",
       "n": 1278,
-      "nEq": 11.81
+      "nEq": 11.89
     },
     {
       "h3": "878b22888ffffff",
@@ -2257,7 +2257,7 @@
     {
       "h3": "878b228a8ffffff",
       "n": 32,
-      "nEq": 0.04
+      "nEq": 0.05
     },
     {
       "h3": "878b22885ffffff",
@@ -2272,7 +2272,7 @@
     {
       "h3": "878b2289affffff",
       "n": 32,
-      "nEq": 0.04
+      "nEq": 0.05
     },
     {
       "h3": "878b22122ffffff",
@@ -2282,7 +2282,7 @@
     {
       "h3": "878b22123ffffff",
       "n": 32,
-      "nEq": 0.04
+      "nEq": 0.05
     },
     {
       "h3": "878b228d3ffffff",
@@ -2357,27 +2357,27 @@
     {
       "h3": "878b22c4bffffff",
       "n": 254,
-      "nEq": 2.07
+      "nEq": 2.08
     },
     {
       "h3": "878b22116ffffff",
       "n": 331,
-      "nEq": 6.02
+      "nEq": 6.19
     },
     {
       "h3": "878b22c49ffffff",
       "n": 231,
-      "nEq": 2.14
+      "nEq": 2.31
     },
     {
       "h3": "878b221a4ffffff",
       "n": 585,
-      "nEq": 4.63
+      "nEq": 4.7
     },
     {
       "h3": "878b221a6ffffff",
       "n": 676,
-      "nEq": 3.53
+      "nEq": 3.56
     },
     {
       "h3": "878b22c4affffff",
@@ -2417,7 +2417,7 @@
     {
       "h3": "878b221aeffffff",
       "n": 1256,
-      "nEq": 6.23
+      "nEq": 6.26
     },
     {
       "h3": "878b22110ffffff",
@@ -2447,12 +2447,12 @@
     {
       "h3": "878b22185ffffff",
       "n": 1120,
-      "nEq": 6.61
+      "nEq": 6.64
     },
     {
       "h3": "878b22113ffffff",
       "n": 1018,
-      "nEq": 4.46
+      "nEq": 4.48
     },
     {
       "h3": "878b22c4dffffff",
@@ -2477,17 +2477,17 @@
     {
       "h3": "878b22180ffffff",
       "n": 1056,
-      "nEq": 5.29
+      "nEq": 5.32
     },
     {
       "h3": "878b221a8ffffff",
       "n": 1231,
-      "nEq": 5.38
+      "nEq": 5.41
     },
     {
       "h3": "878b221adffffff",
       "n": 1283,
-      "nEq": 5.93
+      "nEq": 5.96
     },
     {
       "h3": "878b22115ffffff",
@@ -2517,12 +2517,12 @@
     {
       "h3": "878b22186ffffff",
       "n": 904,
-      "nEq": 3.72
+      "nEq": 3.74
     },
     {
       "h3": "878b221aaffffff",
       "n": 1150,
-      "nEq": 6.97
+      "nEq": 7
     },
     {
       "h3": "878b22111ffffff",
@@ -2567,12 +2567,12 @@
     {
       "h3": "878b22181ffffff",
       "n": 1077,
-      "nEq": 6.94
+      "nEq": 6.96
     },
     {
       "h3": "878b221a9ffffff",
       "n": 864,
-      "nEq": 3.75
+      "nEq": 3.77
     },
     {
       "h3": "878b2211effffff",
@@ -2607,17 +2607,17 @@
     {
       "h3": "878b22182ffffff",
       "n": 316,
-      "nEq": 2.64
+      "nEq": 2.65
     },
     {
       "h3": "878b22183ffffff",
       "n": 556,
-      "nEq": 3.17
+      "nEq": 3.24
     },
     {
       "h3": "878b221abffffff",
       "n": 1052,
-      "nEq": 4.49
+      "nEq": 4.52
     },
     {
       "h3": "878b2211affffff",
@@ -2657,7 +2657,7 @@
     {
       "h3": "878b2218cffffff",
       "n": 981,
-      "nEq": 5.57
+      "nEq": 5.6
     },
     {
       "h3": "878b2211cffffff",
@@ -2682,7 +2682,7 @@
     {
       "h3": "878b2218effffff",
       "n": 402,
-      "nEq": 1.74
+      "nEq": 1.75
     },
     {
       "h3": "878b2218dffffff",
@@ -2972,202 +2972,7 @@
     {
       "h3": "878b2219cffffff",
       "n": 12,
-      "nEq": 1.63
-    },
-    {
-      "h3": "878e62c31ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c30ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c35ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c33ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c22ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c34ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c32ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c06ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c04ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62d1bffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c36ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c15ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c26ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62da9ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c14ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c00ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c23ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c20ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62d1affffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62d8dffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62d89ffffff",
-      "n": 12,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c02ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62c05ffffff",
-      "n": 14,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878e62d19ffffff",
-      "n": 8,
-      "nEq": 0.02
-    },
-    {
-      "h3": "878e62dabffffff",
-      "n": 10,
-      "nEq": 0.02
-    },
-    {
-      "h3": "878e62c10ffffff",
-      "n": 10,
-      "nEq": 0.02
-    },
-    {
-      "h3": "878e62c11ffffff",
-      "n": 8,
-      "nEq": 0.02
-    },
-    {
-      "h3": "878e62c24ffffff",
-      "n": 6,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b225b3ffffff",
-      "n": 14,
-      "nEq": 0.08
-    },
-    {
-      "h3": "878b22586ffffff",
-      "n": 14,
-      "nEq": 0.08
-    },
-    {
-      "h3": "878b225b1ffffff",
-      "n": 14,
-      "nEq": 0.08
-    },
-    {
-      "h3": "878b225b0ffffff",
-      "n": 14,
-      "nEq": 0.08
-    },
-    {
-      "h3": "878b22595ffffff",
-      "n": 14,
-      "nEq": 0.08
-    },
-    {
-      "h3": "878b225b2ffffff",
-      "n": 14,
-      "nEq": 0.08
-    },
-    {
-      "h3": "878b22594ffffff",
-      "n": 14,
-      "nEq": 0.08
-    },
-    {
-      "h3": "878b22584ffffff",
-      "n": 12,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878b225b5ffffff",
-      "n": 6,
-      "nEq": 0.03
-    },
-    {
-      "h3": "878b22582ffffff",
-      "n": 10,
-      "nEq": 0.06
-    },
-    {
-      "h3": "878b22580ffffff",
-      "n": 6,
-      "nEq": 0.03
+      "nEq": 1.74
     },
     {
       "h3": "878b2208effffff",
@@ -3303,186 +3108,6 @@
       "h3": "878b220d4ffffff",
       "n": 6,
       "nEq": 0.02
-    },
-    {
-      "h3": "87b366705ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366723ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b36672effffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366704ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b36672affffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366722ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366700ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366701ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366721ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366720ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366706ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366728ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b36672cffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366731ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366703ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b36670cffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b36672bffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366725ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366726ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366735ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366702ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b36670effffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b36672dffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b3660d2ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366724ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366733ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366715ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b36671dffffff",
-      "n": 6,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b36670dffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366729ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b3660d3ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366730ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b36671cffffff",
-      "n": 6,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366708ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366776ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "87b366711ffffff",
-      "n": 5,
-      "nEq": 0.01
     }
   ],
   "gruposPerfil": {
@@ -3492,6 +3117,284 @@
       "alquiler": 13,
       "anticretico": 0,
       "mixto": 0
+    }
+  },
+  "oferta": {
+    "ambitoKm": 30.1,
+    "nota": "Bajas = inmuebles que salieron de publicación esa semana (activo→false): en su mayoría vendidos o alquilados, también retiros y avisos vencidos. Captadas = inmuebles nuevos incorporados al portal. Solo publicaciones dentro del ámbito urbano, sin duplicados ni borradores.",
+    "semana": {
+      "captadas": 367,
+      "bajas": 1412,
+      "porNegocio": {
+        "venta": {
+          "captadas": 287,
+          "bajas": 1005
+        },
+        "alquiler": {
+          "captadas": 74,
+          "bajas": 398
+        },
+        "anticretico": {
+          "captadas": 6,
+          "bajas": 9
+        }
+      },
+      "porZona": [
+        {
+          "nombre": "Norte",
+          "captadas": 37,
+          "bajas": 394,
+          "bajasPrev": 0
+        },
+        {
+          "nombre": "Este",
+          "captadas": 29,
+          "bajas": 188,
+          "bajasPrev": 0
+        },
+        {
+          "nombre": "Equipetrol",
+          "captadas": 28,
+          "bajas": 177,
+          "bajasPrev": 1
+        },
+        {
+          "nombre": "Urubó",
+          "captadas": 14,
+          "bajas": 130,
+          "bajasPrev": 0
+        },
+        {
+          "nombre": "Oeste",
+          "captadas": 16,
+          "bajas": 87,
+          "bajasPrev": 0
+        },
+        {
+          "nombre": "Sur",
+          "captadas": 10,
+          "bajas": 89,
+          "bajasPrev": 1
+        },
+        {
+          "nombre": "Sirari",
+          "captadas": 25,
+          "bajas": 38,
+          "bajasPrev": 0
+        },
+        {
+          "nombre": "Centro",
+          "captadas": 6,
+          "bajas": 50,
+          "bajasPrev": 1
+        },
+        {
+          "nombre": "Sin zona",
+          "captadas": 0,
+          "bajas": 45,
+          "bajasPrev": 0
+        },
+        {
+          "nombre": "Sureste",
+          "captadas": 21,
+          "bajas": 8,
+          "bajasPrev": 0
+        },
+        {
+          "nombre": "La Guardia",
+          "captadas": 12,
+          "bajas": 13,
+          "bajasPrev": 0
+        },
+        {
+          "nombre": "Pampa De La Isla",
+          "captadas": 10,
+          "bajas": 12,
+          "bajasPrev": 0
+        },
+        {
+          "nombre": "Otras",
+          "captadas": 159,
+          "bajas": 181,
+          "bajasPrev": 0
+        }
+      ]
+    },
+    "semanaAnterior": {
+      "captadas": 1,
+      "bajas": 3,
+      "porNegocio": {
+        "alquiler": {
+          "captadas": 1,
+          "bajas": 3
+        }
+      },
+      "hueco": true
+    },
+    "semanas": [
+      {
+        "iso": "2026-W49",
+        "captadas": 367,
+        "bajas": 1412,
+        "hueco": false,
+        "barrido": false,
+        "porNegocio": {
+          "venta": {
+            "captadas": 287,
+            "bajas": 1005
+          },
+          "alquiler": {
+            "captadas": 74,
+            "bajas": 398
+          },
+          "anticretico": {
+            "captadas": 6,
+            "bajas": 9
+          }
+        }
+      },
+      {
+        "iso": "2026-W48",
+        "captadas": 1,
+        "bajas": 3,
+        "hueco": true,
+        "barrido": false,
+        "porNegocio": {
+          "alquiler": {
+            "captadas": 1,
+            "bajas": 3
+          }
+        }
+      },
+      {
+        "iso": "2026-W47",
+        "captadas": 771,
+        "bajas": 374,
+        "hueco": false,
+        "barrido": false,
+        "porNegocio": {
+          "venta": {
+            "captadas": 531,
+            "bajas": 206
+          },
+          "anticretico": {
+            "captadas": 8,
+            "bajas": 12
+          },
+          "alquiler": {
+            "captadas": 232,
+            "bajas": 156
+          }
+        }
+      },
+      {
+        "iso": "2026-W46",
+        "captadas": 580,
+        "bajas": 489,
+        "hueco": false,
+        "barrido": false,
+        "porNegocio": {
+          "venta": {
+            "captadas": 426,
+            "bajas": 349
+          },
+          "alquiler": {
+            "captadas": 143,
+            "bajas": 137
+          },
+          "anticretico": {
+            "captadas": 11,
+            "bajas": 3
+          }
+        }
+      },
+      {
+        "iso": "2026-W45",
+        "captadas": 434,
+        "bajas": 907,
+        "hueco": false,
+        "barrido": false,
+        "porNegocio": {
+          "venta": {
+            "captadas": 324,
+            "bajas": 628
+          },
+          "alquiler": {
+            "captadas": 109,
+            "bajas": 273
+          },
+          "anticretico": {
+            "captadas": 1,
+            "bajas": 6
+          }
+        }
+      },
+      {
+        "iso": "2026-W44",
+        "captadas": 776,
+        "bajas": 258,
+        "hueco": false,
+        "barrido": false,
+        "porNegocio": {
+          "venta": {
+            "captadas": 567,
+            "bajas": 193
+          },
+          "alquiler": {
+            "captadas": 202,
+            "bajas": 55
+          },
+          "anticretico": {
+            "captadas": 7,
+            "bajas": 10
+          }
+        }
+      },
+      {
+        "iso": "2026-W43",
+        "captadas": 608,
+        "bajas": 1114,
+        "hueco": false,
+        "barrido": false,
+        "porNegocio": {
+          "venta": {
+            "captadas": 474,
+            "bajas": 773
+          },
+          "alquiler": {
+            "captadas": 121,
+            "bajas": 339
+          },
+          "anticretico": {
+            "captadas": 13,
+            "bajas": 2
+          }
+        }
+      },
+      {
+        "iso": "2026-W42",
+        "captadas": 1081,
+        "bajas": 904,
+        "hueco": false,
+        "barrido": false,
+        "porNegocio": {
+          "venta": {
+            "captadas": 809,
+            "bajas": 619
+          },
+          "alquiler": {
+            "captadas": 267,
+            "bajas": 284
+          },
+          "anticretico": {
+            "captadas": 5,
+            "bajas": 1
+          }
+        }
+      }
+    ],
+    "balance": {
+      "neto": -1045
     }
   },
   "narrativa": {

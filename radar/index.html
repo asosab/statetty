@@ -45,7 +45,10 @@ description: "Demanda declarada en grupos de WhatsApp de inmuebles: qué se busc
   <div class="radar-card"><h2>Qué se busca</h2><p class="nota">Distribución por tipo de inmueble y operación, en porcentaje; el número al final son pedidos de la semana.</p><div id="g1" class="radar-chart"></div></div>
   <div class="radar-card"><h2>Qué zonas aceleran o frenan</h2><p class="nota">El punto lleno marca la semana; el hueco, el ritmo de 30 días.</p><div id="g2" class="radar-chart"></div></div>
   <div class="radar-card"><h2>Cuánto presupuestan</h2><p class="nota">Del percentil 25 al 75; la marca oscura es la mediana.</p><div id="g3" class="radar-chart"></div></div>
+  <div class="radar-card"><h2>Los pedidos contra lo que sí se cerró</h2><p class="nota">Demanda declarada en grupos vs avisos nuevos y avisos que salieron del aire en el portal, por operación.</p><div id="g9" class="radar-chart"></div></div>
   <div class="radar-card"><h2>Dónde se concentra</h2><p class="nota">Celdas de la ciudad con 5 o más pedidos en la semana. La intensidad pondera cada zona por su tamaño.</p><div id="mapaMacro"></div></div>
+  <div class="radar-card"><h2>Altas y bajas del portal, semana a semana</h2><p class="nota">Avisos nuevos (barra izquierda) vs salidos del aire (derecha), apilados por operación. ◌ = colecta incompleta · ▲ = barrido masivo (escala recortada).</p><div id="g10" class="radar-chart"></div></div>
+  <div class="radar-card"><h2>Altas y bajas por zona</h2><p class="nota">Avisos nuevos a la derecha; avisos que salieron de publicación a la izquierda. Semana seleccionada.</p><div id="g11" class="radar-chart"></div></div>
   <div class="radar-card"><h2>Cómo viene la demanda</h2><p class="nota">Pedidos por semana y operación.</p><div id="g7" class="radar-chart"></div></div>
   <div class="radar-card"><h2>Qué piden además del tipo</h2><div id="g4" class="radar-chart"></div></div>
   <div class="radar-card"><h2>A qué hora se publica</h2><div id="g5" class="radar-chart"></div></div>
@@ -91,6 +94,11 @@ description: "Demanda declarada en grupos de WhatsApp de inmuebles: qué se busc
     html += t(k.varPct != null ? (k.varPct > 0 ? '+' : '') + k.varPct + '%' : '—', 'vs semana anterior');
     html += t(k.promedio4s != null ? k.promedio4s : '—', 'promedio semanal 30d');
     html += t(c.grupos != null ? c.grupos : '—', 'grupos estudiados');
+    var os = (r.oferta && r.oferta.semana) || {};
+    if (os.bajas != null) {
+      html += t(os.bajas, 'avisos salieron del aire');
+      html += t(os.captadas, 'avisos nuevos');
+    }
     document.getElementById('radarKpis').innerHTML = html;
     document.getElementById('radarSub').textContent =
       'Semana ' + (r.semana && r.semana.iso || '') + ' · ' + (r.semana ? r.semana.desde + ' a ' + r.semana.hasta : '') +
@@ -141,6 +149,9 @@ description: "Demanda declarada en grupos de WhatsApp de inmuebles: qué se busc
     montar('g1', r);
     montar('g2', r);
     montar('g3', r, { negocio: negocio });
+    montar('g9', r);
+    montar('g10', r);
+    montar('g11', r);
     montar('g4', r);
     montar('g5', r);
     montar('g8', r);

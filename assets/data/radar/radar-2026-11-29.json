@@ -1,86 +1,86 @@
 {
-  "version": 1,
+  "version": 2,
   "ciudad": "SCZ",
   "semana": {
-    "desde": "2026-11-24",
-    "hasta": "2026-11-30",
+    "desde": "2026-11-23",
+    "hasta": "2026-11-29",
     "iso": "2026-W48"
   },
-  "generado": "2026-11-30T20:58:36.689Z",
+  "generado": "2026-11-30T04:00:00.000Z",
   "calidad": {
-    "mensajes": 8561,
-    "requerimientosUnicos": 5663,
-    "duplicadosEliminados": 2898,
-    "ubicacionResuelta": 0.894,
+    "mensajes": 8851,
+    "requerimientosUnicos": 5851,
+    "duplicadosEliminados": 3000,
+    "ubicacionResuelta": 0.893,
     "confianzaPromedio": 0.72,
     "grupos": 93
   },
   "kpis": {
-    "req7d": 306,
-    "reqSemanaAnterior": 1198,
-    "varPct": -74.5,
-    "promedio4s": 1066.1
+    "req7d": 337,
+    "reqSemanaAnterior": 1355,
+    "varPct": -75.1,
+    "promedio4s": 1094.8
   },
   "negocioTipo": [
     {
       "negocio": "alquiler",
       "tipo": "casa",
-      "n": 76.3,
-      "nPrev": 291.5
+      "n": 85.3,
+      "nPrev": 325.5
     },
     {
       "negocio": "alquiler",
       "tipo": "depto",
-      "n": 59,
-      "nPrev": 261
+      "n": 62,
+      "nPrev": 312
     },
     {
       "negocio": "venta",
       "tipo": "casa",
-      "n": 51.3,
-      "nPrev": 216.5
+      "n": 52.3,
+      "nPrev": 239.5
     },
     {
       "negocio": "venta",
       "tipo": "depto",
-      "n": 31,
-      "nPrev": 88
+      "n": 39,
+      "nPrev": 97
     },
     {
       "negocio": "anticretico",
       "tipo": "casa",
-      "n": 25.3,
-      "nPrev": 97
-    },
-    {
-      "negocio": "venta",
-      "tipo": "terreno",
-      "n": 12,
-      "nPrev": 97.5
+      "n": 30.3,
+      "nPrev": 100
     },
     {
       "negocio": "alquiler",
       "tipo": "local_comercial",
-      "n": 12,
-      "nPrev": 49
+      "n": 14,
+      "nPrev": 53
+    },
+    {
+      "negocio": "venta",
+      "tipo": "terreno",
+      "n": 13,
+      "nPrev": 104.5
     },
     {
       "negocio": "alquiler",
       "tipo": "galpon",
       "n": 11.5,
-      "nPrev": 5
+      "nPrev": 8
     },
     {
       "negocio": "anticretico",
       "tipo": "depto",
-      "n": 10,
-      "nPrev": 34
+      "n": 11,
+      "nPrev": 39
     },
     {
       "negocio": "alquiler",
       "tipo": "otro",
       "n": 6,
-      "nPrev": 12
+      "nPrev": 13
     }
   ],
   "zonas": [
@@ -88,9 +88,9 @@
       "id": "norte",
       "nombre": "Norte",
       "macrozona": "Anillo 4",
-      "n7d": 118,
-      "tasaSem30d": 434.7,
-      "nPrev": 463,
+      "n7d": 125,
+      "tasaSem30d": 443.8,
+      "nPrev": 538,
       "negocioTop": "alquiler",
       "tipoTop": "casa"
     },
@@ -98,9 +98,9 @@
       "id": "equipetrol",
       "nombre": "Equipetrol",
       "macrozona": "Anillo 1",
-      "n7d": 39,
-      "tasaSem30d": 153.3,
-      "nPrev": 164,
+      "n7d": 45,
+      "tasaSem30d": 160.5,
+      "nPrev": 187,
       "negocioTop": "alquiler",
       "tipoTop": "depto"
     },
@@ -109,8 +109,8 @@
       "nombre": "Urubo",
       "macrozona": "Anillo 4",
       "n7d": 20,
-      "tasaSem30d": 75.8,
-      "nPrev": 73,
+      "tasaSem30d": 78.2,
+      "nPrev": 82,
       "negocioTop": "alquiler",
       "tipoTop": "casa"
     },
@@ -118,9 +118,9 @@
       "id": "santa-cruz-general-",
       "nombre": "Santa Cruz (General)",
       "macrozona": "Ciudad",
-      "n7d": 17,
-      "tasaSem30d": 93.3,
-      "nPrev": 118,
+      "n7d": 20,
+      "tasaSem30d": 98.5,
+      "nPrev": 130,
       "negocioTop": null,
       "tipoTop": null
     },
@@ -128,9 +128,9 @@
       "id": "santa-cruz-de-la-sierra",
       "nombre": "Santa Cruz de la Sierra",
       "macrozona": "Anillo 3",
-      "n7d": 16,
-      "tasaSem30d": 32,
-      "nPrev": 41,
+      "n7d": 18,
+      "tasaSem30d": 32.9,
+      "nPrev": 44,
       "negocioTop": "alquiler",
       "tipoTop": "casa"
     },
@@ -138,9 +138,9 @@
       "id": "las-palmas",
       "nombre": "Las Palmas",
       "macrozona": "Anillo 5",
-      "n7d": 11,
+      "n7d": 13,
       "tasaSem30d": 14.9,
-      "nPrev": 12,
+      "nPrev": 13,
       "negocioTop": "alquiler",
       "tipoTop": "casa"
     },
@@ -148,9 +148,9 @@
       "id": "sur",
       "nombre": "Sur",
       "macrozona": "Anillo 8",
-      "n7d": 9,
-      "tasaSem30d": 26.8,
-      "nPrev": 34,
+      "n7d": 10,
+      "tasaSem30d": 28.2,
+      "nPrev": 39,
       "negocioTop": "alquiler",
       "tipoTop": "casa"
     },
@@ -158,9 +158,9 @@
       "id": "oeste",
       "nombre": "Oeste",
       "macrozona": "Anillo 4",
-      "n7d": 9,
+      "n7d": 10,
       "tasaSem30d": 34.8,
-      "nPrev": 44,
+      "nPrev": 56,
       "negocioTop": "alquiler",
       "tipoTop": "casa"
     },
@@ -175,6 +175,36 @@
       "tipoTop": "casa"
     },
     {
+      "id": "mutualista",
+      "nombre": "Mutualista",
+      "macrozona": "Anillo 5",
+      "n7d": 5,
+      "tasaSem30d": 10.5,
+      "nPrev": 12,
+      "negocioTop": "alquiler",
+      "tipoTop": "casa"
+    },
+    {
+      "id": "este",
+      "nombre": "Este",
+      "macrozona": "Anillo 7",
+      "n7d": 5,
+      "tasaSem30d": 7.2,
+      "nPrev": 14,
+      "negocioTop": "alquiler",
+      "tipoTop": "casa"
+    },
+    {
+      "id": "trompillo",
+      "nombre": "Trompillo",
+      "macrozona": "Anillo 6",
+      "n7d": 5,
+      "tasaSem30d": 4,
+      "nPrev": 4,
+      "negocioTop": "venta",
+      "tipoTop": "casa"
+    },
+    {
       "id": "3-pasos-al-frente",
       "nombre": "3 Pasos al Frente",
       "macrozona": "Anillo 7",
@@ -185,64 +215,54 @@
       "tipoTop": "casa"
     },
     {
-      "id": "mutualista",
-      "nombre": "Mutualista",
-      "macrozona": "Anillo 5",
-      "n7d": 4,
-      "tasaSem30d": 10.3,
-      "nPrev": 13,
-      "negocioTop": "alquiler",
-      "tipoTop": "casa"
-    },
-    {
-      "id": "trompillo",
-      "nombre": "Trompillo",
-      "macrozona": "Anillo 6",
-      "n7d": 4,
-      "tasaSem30d": 4,
-      "nPrev": 5,
-      "negocioTop": "venta",
-      "tipoTop": "casa"
-    },
-    {
       "id": "cotoca",
       "nombre": "Cotoca",
       "macrozona": "Anillo 10",
       "n7d": 3,
       "tasaSem30d": 8.4,
       "nPrev": 5,
-      "negocioTop": "venta",
+      "negocioTop": "alquiler",
       "tipoTop": "casa"
     },
     {
-      "id": "este",
-      "nombre": "Este",
-      "macrozona": "Anillo 7",
+      "id": "urbari",
+      "nombre": "Urbari",
+      "macrozona": "Anillo 4",
       "n7d": 3,
-      "tasaSem30d": 7.2,
-      "nPrev": 16,
+      "tasaSem30d": 8.4,
+      "nPrev": 9,
       "negocioTop": "alquiler",
       "tipoTop": "casa"
-    },
-    {
-      "id": "beni",
-      "nombre": "Beni",
-      "macrozona": "Anillo 5",
-      "n7d": 2,
-      "tasaSem30d": 20.8,
-      "nPrev": 18,
-      "negocioTop": "alquiler",
-      "tipoTop": "depto"
     },
     {
       "id": "macoror-",
       "nombre": "Macororó",
       "macrozona": "Anillo 3",
       "n7d": 2,
-      "tasaSem30d": 7.7,
-      "nPrev": 21,
+      "tasaSem30d": 8.6,
+      "nPrev": 23,
       "negocioTop": "alquiler",
       "tipoTop": "depto"
+    },
+    {
+      "id": "beni",
+      "nombre": "Beni",
+      "macrozona": "Anillo 5",
+      "n7d": 2,
+      "tasaSem30d": 21.2,
+      "nPrev": 20,
+      "negocioTop": "alquiler",
+      "tipoTop": "depto"
+    },
+    {
+      "id": "la-guardia",
+      "nombre": "La Guardia",
+      "macrozona": "Anillo 10",
+      "n7d": 2,
+      "tasaSem30d": 6.8,
+      "nPrev": 15,
+      "negocioTop": "venta",
+      "tipoTop": "casa"
     },
     {
       "id": "hamacas",
@@ -265,13 +285,13 @@
       "tipoTop": "casa"
     },
     {
-      "id": "la-guardia",
-      "nombre": "La Guardia",
-      "macrozona": "Anillo 10",
+      "id": "remanso",
+      "nombre": "Remanso",
+      "macrozona": "Anillo 6",
       "n7d": 1,
-      "tasaSem30d": 6.8,
-      "nPrev": 16,
-      "negocioTop": "venta",
+      "tasaSem30d": 4.2,
+      "nPrev": 7,
+      "negocioTop": "alquiler",
       "tipoTop": "casa"
     },
     {
@@ -285,22 +305,12 @@
       "tipoTop": "terreno"
     },
     {
-      "id": "porongo",
-      "nombre": "Porongo",
-      "macrozona": "Anillo 10",
-      "n7d": 0,
-      "tasaSem30d": 2.6,
-      "nPrev": 5,
-      "negocioTop": "venta",
-      "tipoTop": "terreno"
-    },
-    {
       "id": "banzer",
       "nombre": "Banzer",
       "macrozona": "Anillo 3",
       "n7d": 0,
       "tasaSem30d": 11.2,
-      "nPrev": 16,
+      "nPrev": 18,
       "negocioTop": "alquiler",
       "tipoTop": "depto"
     },
@@ -310,7 +320,7 @@
       "macrozona": "Anillo 3",
       "n7d": 0,
       "tasaSem30d": 1.6,
-      "nPrev": 5,
+      "nPrev": 6,
       "negocioTop": "alquiler",
       "tipoTop": "depto"
     },
@@ -360,19 +370,19 @@
       "negocio": "alquiler",
       "tipoInmueble": "casa",
       "zona": "Norte",
-      "n": 577,
+      "n": 587,
       "p25": 429,
-      "mediana": 681,
-      "p75": 1022,
+      "mediana": 684,
+      "p75": 1027,
       "unidad": "usd_mes"
     },
     {
       "negocio": "venta",
       "tipoInmueble": "casa",
       "zona": "Norte",
-      "n": 476,
+      "n": 494,
       "p25": 100000,
-      "mediana": 160000,
+      "mediana": 160852,
       "p75": 200000,
       "unidad": "usd_total"
     },
@@ -380,9 +390,9 @@
       "negocio": "alquiler",
       "tipoInmueble": "depto",
       "zona": "Norte",
-      "n": 367,
-      "p25": 257,
-      "mediana": 341,
+      "n": 391,
+      "p25": 254,
+      "mediana": 339,
       "p75": 426,
       "unidad": "usd_mes"
     },
@@ -390,7 +400,7 @@
       "negocio": "alquiler",
       "tipoInmueble": "depto",
       "zona": "Equipetrol",
-      "n": 347,
+      "n": 353,
       "p25": 307,
       "mediana": 424,
       "p75": 579,
@@ -400,8 +410,8 @@
       "negocio": "anticretico",
       "tipoInmueble": "casa",
       "zona": "Norte",
-      "n": 203,
-      "p25": 29119,
+      "n": 204,
+      "p25": 29077,
       "mediana": 38429,
       "p75": 45493,
       "unidad": "usd_total"
@@ -410,10 +420,10 @@
       "negocio": "alquiler",
       "tipoInmueble": "casa",
       "zona": "Urubo",
-      "n": 178,
+      "n": 184,
       "p25": 1000,
-      "mediana": 2074,
-      "p75": 2534,
+      "mediana": 2068,
+      "p75": 2529,
       "unidad": "usd_mes"
     },
     {
@@ -430,9 +440,9 @@
       "negocio": "venta",
       "tipoInmueble": "depto",
       "zona": "Equipetrol",
-      "n": 124,
+      "n": 125,
       "p25": 55000,
-      "mediana": 85000,
+      "mediana": 80000,
       "p75": 150000,
       "unidad": "usd_total"
     },
@@ -440,8 +450,8 @@
       "negocio": "venta",
       "tipoInmueble": "casa",
       "zona": "Urubo",
-      "n": 98,
-      "p25": 210000,
+      "n": 105,
+      "p25": 200000,
       "mediana": 300000,
       "p75": 700000,
       "unidad": "usd_total"
@@ -450,30 +460,40 @@
       "negocio": "alquiler",
       "tipoInmueble": "depto",
       "zona": "Santa Cruz (General)",
-      "n": 95,
-      "p25": 270,
+      "n": 98,
+      "p25": 258,
       "mediana": 333,
-      "p75": 599,
+      "p75": 594,
+      "unidad": "usd_mes"
+    },
+    {
+      "negocio": "alquiler",
+      "tipoInmueble": "casa",
+      "zona": "Santa Cruz (General)",
+      "n": 81,
+      "p25": 297,
+      "mediana": 416,
+      "p75": 832,
       "unidad": "usd_mes"
     },
     {
       "negocio": "venta",
       "tipoInmueble": "casa",
       "zona": "Santa Cruz (General)",
-      "n": 79,
-      "p25": 125903,
+      "n": 81,
+      "p25": 127012,
       "mediana": 130000,
-      "p75": 275000,
+      "p75": 250000,
       "unidad": "usd_total"
     },
     {
       "negocio": "alquiler",
       "tipoInmueble": "casa",
-      "zona": "Santa Cruz (General)",
-      "n": 79,
-      "p25": 297,
-      "mediana": 416,
-      "p75": 832,
+      "zona": "Equipetrol",
+      "n": 64,
+      "p25": 932,
+      "mediana": 1256,
+      "p75": 2021,
       "unidad": "usd_mes"
     },
     {
@@ -487,22 +507,12 @@
       "unidad": "usd_total"
     },
     {
-      "negocio": "alquiler",
-      "tipoInmueble": "casa",
-      "zona": "Equipetrol",
-      "n": 58,
-      "p25": 932,
-      "mediana": 1207,
-      "p75": 1995,
-      "unidad": "usd_mes"
-    },
-    {
       "negocio": "venta",
       "tipoInmueble": "terreno",
       "zona": "Norte",
-      "n": 57,
-      "p25": 85000,
-      "mediana": 180000,
+      "n": 58,
+      "p25": 86478,
+      "mediana": 170000,
       "p75": 200000,
       "unidad": "usd_total"
     },
@@ -510,20 +520,20 @@
       "negocio": "alquiler",
       "tipoInmueble": "casa",
       "zona": "Oeste",
-      "n": 50,
+      "n": 54,
       "p25": 497,
-      "mediana": 581,
-      "p75": 1169,
+      "mediana": 583,
+      "p75": 1263,
       "unidad": "usd_mes"
     },
     {
       "negocio": "alquiler",
       "tipoInmueble": "depto",
       "zona": "Beni",
-      "n": 48,
-      "p25": 330,
-      "mediana": 414,
-      "p75": 426,
+      "n": 50,
+      "p25": 342,
+      "mediana": 399,
+      "p75": 416,
       "unidad": "usd_mes"
     },
     {
@@ -540,20 +550,20 @@
       "negocio": "venta",
       "tipoInmueble": "casa",
       "zona": "Sur",
-      "n": 42,
-      "p25": 11227,
-      "mediana": 83935,
-      "p75": 225000,
+      "n": 43,
+      "p25": 15160,
+      "mediana": 83195,
+      "p75": 200000,
       "unidad": "usd_total"
     },
     {
       "negocio": "alquiler",
       "tipoInmueble": "casa",
       "zona": "Sur",
-      "n": 35,
+      "n": 36,
       "p25": 292,
-      "mediana": 375,
-      "p75": 674,
+      "mediana": 380,
+      "p75": 636,
       "unidad": "usd_mes"
     },
     {
@@ -629,21 +639,31 @@
     {
       "negocio": "anticretico",
       "tipoInmueble": "casa",
-      "zona": "Sur",
-      "n": 24,
-      "p25": 15661,
-      "mediana": 21500,
-      "p75": 22030,
-      "unidad": "usd_total"
-    },
-    {
-      "negocio": "anticretico",
-      "tipoInmueble": "casa",
       "zona": "Santa Cruz (General)",
       "n": 24,
       "p25": 17013,
       "mediana": 39948,
       "p75": 49721,
+      "unidad": "usd_total"
+    },
+    {
+      "negocio": "alquiler",
+      "tipoInmueble": "local_comercial",
+      "zona": "Equipetrol",
+      "n": 24,
+      "p25": 1241,
+      "mediana": 1362,
+      "p75": 1362,
+      "unidad": "usd_mes"
+    },
+    {
+      "negocio": "anticretico",
+      "tipoInmueble": "casa",
+      "zona": "Sur",
+      "n": 24,
+      "p25": 15661,
+      "mediana": 21500,
+      "p75": 22030,
       "unidad": "usd_total"
     },
     {
@@ -664,16 +684,6 @@
       "p25": 300,
       "mediana": 342,
       "p75": 375,
-      "unidad": "usd_mes"
-    },
-    {
-      "negocio": "alquiler",
-      "tipoInmueble": "local_comercial",
-      "zona": "Equipetrol",
-      "n": 22,
-      "p25": 1241,
-      "mediana": 1362,
-      "p75": 1362,
       "unidad": "usd_mes"
     },
     {
@@ -698,22 +708,42 @@
     },
     {
       "negocio": "anticretico",
-      "tipoInmueble": "casa",
-      "zona": "Santa Cruz de la Sierra",
-      "n": 20,
-      "p25": 16639,
-      "mediana": 17022,
-      "p75": 21368,
-      "unidad": "usd_total"
-    },
-    {
-      "negocio": "anticretico",
       "tipoInmueble": "depto",
       "zona": "Equipetrol",
       "n": 20,
       "p25": 21405,
       "mediana": 32654,
       "p75": 43699,
+      "unidad": "usd_total"
+    },
+    {
+      "negocio": "alquiler",
+      "tipoInmueble": "local_comercial",
+      "zona": "Norte",
+      "n": 20,
+      "p25": 300,
+      "mediana": 508,
+      "p75": 898,
+      "unidad": "usd_mes"
+    },
+    {
+      "negocio": "alquiler",
+      "tipoInmueble": "casa",
+      "zona": "Cotoca",
+      "n": 20,
+      "p25": 497,
+      "mediana": 500,
+      "p75": 506,
+      "unidad": "usd_mes"
+    },
+    {
+      "negocio": "anticretico",
+      "tipoInmueble": "casa",
+      "zona": "Santa Cruz de la Sierra",
+      "n": 20,
+      "p25": 16639,
+      "mediana": 17022,
+      "p75": 21368,
       "unidad": "usd_total"
     },
     {
@@ -734,16 +764,6 @@
       "p25": 257,
       "mediana": 296,
       "p75": 414,
-      "unidad": "usd_mes"
-    },
-    {
-      "negocio": "alquiler",
-      "tipoInmueble": "local_comercial",
-      "zona": "Norte",
-      "n": 19,
-      "p25": 300,
-      "mediana": 599,
-      "p75": 940,
       "unidad": "usd_mes"
     },
     {
@@ -778,16 +798,6 @@
     },
     {
       "negocio": "alquiler",
-      "tipoInmueble": "casa",
-      "zona": "Cotoca",
-      "n": 15,
-      "p25": 497,
-      "mediana": 500,
-      "p75": 500,
-      "unidad": "usd_mes"
-    },
-    {
-      "negocio": "alquiler",
       "tipoInmueble": "terreno",
       "zona": "Norte",
       "n": 15,
@@ -817,6 +827,26 @@
       "unidad": "usd_total"
     },
     {
+      "negocio": "alquiler",
+      "tipoInmueble": "depto",
+      "zona": "Alemana",
+      "n": 14,
+      "p25": 334,
+      "mediana": 337,
+      "p75": 371,
+      "unidad": "usd_mes"
+    },
+    {
+      "negocio": "alquiler",
+      "tipoInmueble": "casa",
+      "zona": "Urbari",
+      "n": 14,
+      "p25": 519,
+      "mediana": 828,
+      "p75": 839,
+      "unidad": "usd_mes"
+    },
+    {
       "negocio": "venta",
       "tipoInmueble": "casa",
       "zona": "Equipetrol",
@@ -837,14 +867,14 @@
       "unidad": "usd_mes"
     },
     {
-      "negocio": "alquiler",
-      "tipoInmueble": "casa",
-      "zona": "Urbari",
+      "negocio": "venta",
+      "tipoInmueble": "granja",
+      "zona": "Norte",
       "n": 13,
-      "p25": 511,
-      "mediana": 828,
-      "p75": 828,
-      "unidad": "usd_mes"
+      "p25": 1000,
+      "mediana": 1000,
+      "p75": 1000,
+      "unidad": "usd_total"
     },
     {
       "negocio": "anticretico",
@@ -927,6 +957,26 @@
       "unidad": "usd_total"
     },
     {
+      "negocio": "anticretico",
+      "tipoInmueble": "casa",
+      "zona": "Urubo",
+      "n": 12,
+      "p25": 24923,
+      "mediana": 61819,
+      "p75": 68318,
+      "unidad": "usd_total"
+    },
+    {
+      "negocio": "alquiler",
+      "tipoInmueble": "otro",
+      "zona": "Norte",
+      "n": 12,
+      "p25": 375,
+      "mediana": 999,
+      "p75": 1999,
+      "unidad": "usd_mes"
+    },
+    {
       "negocio": "venta",
       "tipoInmueble": "depto",
       "zona": "Oeste",
@@ -967,24 +1017,24 @@
       "unidad": "usd_mes"
     },
     {
-      "negocio": "anticretico",
+      "negocio": "alquiler",
       "tipoInmueble": "casa",
-      "zona": "Urubo",
+      "zona": "Mutualista",
       "n": 11,
-      "p25": 24887,
-      "mediana": 55320,
-      "p75": 68318,
-      "unidad": "usd_total"
+      "p25": 332,
+      "mediana": 414,
+      "p75": 427,
+      "unidad": "usd_mes"
     },
     {
-      "negocio": "alquiler",
-      "tipoInmueble": "otro",
-      "zona": "Norte",
+      "negocio": "anticretico",
+      "tipoInmueble": "depto",
+      "zona": "Busch",
       "n": 11,
-      "p25": 364,
-      "mediana": 999,
-      "p75": 1241,
-      "unidad": "usd_mes"
+      "p25": 8320,
+      "mediana": 8320,
+      "p75": 8418,
+      "unidad": "usd_total"
     },
     {
       "negocio": "alquiler",
@@ -1025,16 +1075,6 @@
       "mediana": 700000,
       "p75": 700000,
       "unidad": "usd_total"
-    },
-    {
-      "negocio": "alquiler",
-      "tipoInmueble": "depto",
-      "zona": "Alemana",
-      "n": 10,
-      "p25": 271,
-      "mediana": 337,
-      "p75": 382,
-      "unidad": "usd_mes"
     },
     {
       "negocio": "alquiler",
@@ -1094,26 +1134,6 @@
       "p25": 414,
       "mediana": 857,
       "p75": 1456,
-      "unidad": "usd_mes"
-    },
-    {
-      "negocio": "venta",
-      "tipoInmueble": "granja",
-      "zona": "Norte",
-      "n": 9,
-      "p25": 1000,
-      "mediana": 1000,
-      "p75": 1000,
-      "unidad": "usd_total"
-    },
-    {
-      "negocio": "alquiler",
-      "tipoInmueble": "casa",
-      "zona": "Mutualista",
-      "n": 9,
-      "p25": 343,
-      "mediana": 414,
-      "p75": 427,
       "unidad": "usd_mes"
     },
     {
@@ -1187,16 +1207,6 @@
       "unidad": "usd_total"
     },
     {
-      "negocio": "anticretico",
-      "tipoInmueble": "depto",
-      "zona": "Busch",
-      "n": 7,
-      "p25": 8296,
-      "mediana": 8320,
-      "p75": 8320,
-      "unidad": "usd_total"
-    },
-    {
       "negocio": "venta",
       "tipoInmueble": "otro",
       "zona": "Norte",
@@ -1225,6 +1235,16 @@
       "mediana": 120000,
       "p75": 120000,
       "unidad": "usd_mes"
+    },
+    {
+      "negocio": "venta",
+      "tipoInmueble": "casa",
+      "zona": "Urbari",
+      "n": 6,
+      "p25": 200000,
+      "mediana": 250000,
+      "p75": 487501,
+      "unidad": "usd_total"
     },
     {
       "negocio": "anticretico",
@@ -1324,6 +1344,26 @@
       "p25": 856,
       "mediana": 857,
       "p75": 857,
+      "unidad": "usd_mes"
+    },
+    {
+      "negocio": "anticretico",
+      "tipoInmueble": "depto",
+      "zona": "Sur",
+      "n": 5,
+      "p25": 16836,
+      "mediana": 16836,
+      "p75": 29788,
+      "unidad": "usd_total"
+    },
+    {
+      "negocio": "alquiler",
+      "tipoInmueble": "otro",
+      "zona": "Santa Cruz (General)",
+      "n": 5,
+      "p25": 993,
+      "mediana": 1655,
+      "p75": 1664,
       "unidad": "usd_mes"
     },
     {
@@ -1520,27 +1560,27 @@
   "caracteristicas": [
     {
       "nombre": "condominio",
-      "n7d": 61
+      "n7d": 70
     },
     {
       "nombre": "garaje",
-      "n7d": 41
+      "n7d": 46
     },
     {
       "nombre": "amoblado",
-      "n7d": 32
+      "n7d": 33
     },
     {
       "nombre": "piscina",
       "n7d": 13
     },
     {
-      "nombre": "oficina",
-      "n7d": 10
+      "nombre": "uso comercial",
+      "n7d": 12
     },
     {
-      "nombre": "uso comercial",
-      "n7d": 10
+      "nombre": "oficina",
+      "n7d": 11
     },
     {
       "nombre": "dependencia_servicio",
@@ -1551,16 +1591,24 @@
       "n7d": 8
     },
     {
-      "nombre": "patio",
-      "n7d": 6
+      "nombre": "baulera",
+      "n7d": 8
     },
     {
-      "nombre": "baulera",
-      "n7d": 6
+      "nombre": "patio",
+      "n7d": 7
     },
     {
       "nombre": "showroom",
       "n7d": 5
+    },
+    {
+      "nombre": "lavanderia",
+      "n7d": 4
+    },
+    {
+      "nombre": "esquina",
+      "n7d": 4
     },
     {
       "nombre": "expensas_incluidas",
@@ -1583,19 +1631,11 @@
       "n7d": 3
     },
     {
-      "nombre": "esquina",
-      "n7d": 3
-    },
-    {
       "nombre": "aire_acondicionado",
       "n7d": 2
     },
     {
-      "nombre": "credito",
-      "n7d": 2
-    },
-    {
-      "nombre": "entrega inmediata",
+      "nombre": "factura",
       "n7d": 2
     }
   ],
@@ -1709,67 +1749,72 @@
       [
         1,
         0,
-        1
+        3
+      ],
+      [
+        1,
+        1,
+        5
       ],
       [
         1,
         6,
-        7
+        8
       ],
       [
         1,
         7,
-        13
+        33
       ],
       [
         1,
         8,
-        28
+        36
       ],
       [
         1,
         9,
-        45
+        77
       ],
       [
         1,
         10,
-        50
+        66
       ],
       [
         1,
         11,
-        78
+        92
       ],
       [
         1,
         12,
-        78
+        114
       ],
       [
         1,
         13,
-        34
+        50
       ],
       [
         1,
         14,
-        44
+        57
       ],
       [
         1,
         15,
-        47
+        82
       ],
       [
         1,
         16,
-        41
+        62
       ],
       [
         1,
         17,
-        73
+        72
       ],
       [
         1,
@@ -1789,7 +1834,7 @@
       [
         1,
         21,
-        38
+        33
       ],
       [
         1,
@@ -1814,17 +1859,17 @@
       [
         2,
         7,
-        33
+        31
       ],
       [
         2,
         8,
-        34
+        33
       ],
       [
         2,
         9,
-        79
+        74
       ],
       [
         2,
@@ -1834,7 +1879,7 @@
       [
         2,
         11,
-        93
+        89
       ],
       [
         2,
@@ -1849,12 +1894,12 @@
       [
         2,
         14,
-        44
+        43
       ],
       [
         2,
         15,
-        53
+        51
       ],
       [
         2,
@@ -1884,7 +1929,7 @@
       [
         2,
         21,
-        87
+        79
       ],
       [
         2,
@@ -1939,7 +1984,7 @@
       [
         3,
         12,
-        64
+        63
       ],
       [
         3,
@@ -1959,7 +2004,7 @@
       [
         3,
         16,
-        70
+        69
       ],
       [
         3,
@@ -2315,388 +2360,433 @@
     "horaPico": {
       "hora": 11,
       "etiqueta": "11:00",
-      "mensajes": 574
+      "mensajes": 584
     },
     "diaPico": {
       "dia": "Martes",
-      "mensajes": 1088
+      "mensajes": 1065
     }
   },
   "macromapa": [
     {
-      "h3": "878b221a4ffffff",
-      "n": 716,
-      "nEq": 7.45
-    },
-    {
-      "h3": "878b221a0ffffff",
-      "n": 1491,
-      "nEq": 19.92
-    },
-    {
-      "h3": "878b221a5ffffff",
-      "n": 1519,
-      "nEq": 21.2
-    },
-    {
-      "h3": "878b221a6ffffff",
-      "n": 696,
-      "nEq": 4.01
-    },
-    {
-      "h3": "878b22c4bffffff",
-      "n": 404,
-      "nEq": 1.91
-    },
-    {
-      "h3": "878b22c4affffff",
-      "n": 369,
-      "nEq": 5.53
-    },
-    {
-      "h3": "878b22c59ffffff",
-      "n": 302,
-      "nEq": 2.39
-    },
-    {
-      "h3": "878b221a1ffffff",
-      "n": 1739,
-      "nEq": 24.35
-    },
-    {
-      "h3": "878b22116ffffff",
-      "n": 493,
-      "nEq": 5.06
-    },
-    {
-      "h3": "878b221a2ffffff",
-      "n": 1205,
-      "nEq": 11.46
+      "h3": "878b221aeffffff",
+      "n": 1374,
+      "nEq": 6.82
     },
     {
       "h3": "878b221a3ffffff",
-      "n": 1317,
-      "nEq": 9.73
+      "n": 1408,
+      "nEq": 10.93
     },
     {
-      "h3": "878b22112ffffff",
-      "n": 1523,
-      "nEq": 13.98
+      "h3": "878b22185ffffff",
+      "n": 1147,
+      "nEq": 6.93
     },
     {
-      "h3": "878b22c48ffffff",
-      "n": 351,
-      "nEq": 1.07
+      "h3": "878b221aaffffff",
+      "n": 1185,
+      "nEq": 5.63
     },
     {
-      "h3": "878b22c5dffffff",
-      "n": 271,
-      "nEq": 0.79
+      "h3": "878b221a1ffffff",
+      "n": 1857,
+      "nEq": 27.26
     },
     {
-      "h3": "878b22c5bffffff",
-      "n": 207,
-      "nEq": 5.51
+      "h3": "878b22184ffffff",
+      "n": 1225,
+      "nEq": 14.84
     },
     {
-      "h3": "878b221b5ffffff",
-      "n": 476,
-      "nEq": 3.51
+      "h3": "878b22181ffffff",
+      "n": 1088,
+      "nEq": 7.23
+    },
+    {
+      "h3": "878b221a8ffffff",
+      "n": 1345,
+      "nEq": 6.34
     },
     {
       "h3": "878b221acffffff",
-      "n": 1406,
-      "nEq": 8.7
+      "n": 1483,
+      "nEq": 9.31
     },
     {
-      "h3": "878b22c49ffffff",
-      "n": 388,
-      "nEq": 1.8
+      "h3": "878b221a0ffffff",
+      "n": 1602,
+      "nEq": 21.58
     },
     {
-      "h3": "878b22c4effffff",
-      "n": 261,
-      "nEq": 0.78
+      "h3": "878b221a2ffffff",
+      "n": 1325,
+      "nEq": 12.54
+    },
+    {
+      "h3": "878b22180ffffff",
+      "n": 1059,
+      "nEq": 5.59
+    },
+    {
+      "h3": "878b221abffffff",
+      "n": 1061,
+      "nEq": 4.97
+    },
+    {
+      "h3": "878b221a5ffffff",
+      "n": 1613,
+      "nEq": 24.06
+    },
+    {
+      "h3": "878b22186ffffff",
+      "n": 932,
+      "nEq": 4.1
+    },
+    {
+      "h3": "878b2218cffffff",
+      "n": 913,
+      "nEq": 4.37
+    },
+    {
+      "h3": "878b221adffffff",
+      "n": 1421,
+      "nEq": 6.6
+    },
+    {
+      "h3": "878b22112ffffff",
+      "n": 1616,
+      "nEq": 15.21
+    },
+    {
+      "h3": "878b221a6ffffff",
+      "n": 763,
+      "nEq": 4.44
+    },
+    {
+      "h3": "878b221b1ffffff",
+      "n": 944,
+      "nEq": 6.93
+    },
+    {
+      "h3": "878b22183ffffff",
+      "n": 544,
+      "nEq": 4.6
+    },
+    {
+      "h3": "878b2218effffff",
+      "n": 381,
+      "nEq": 2.39
+    },
+    {
+      "h3": "878b221a9ffffff",
+      "n": 946,
+      "nEq": 4.45
+    },
+    {
+      "h3": "878b22113ffffff",
+      "n": 1176,
+      "nEq": 5.51
+    },
+    {
+      "h3": "878b221a4ffffff",
+      "n": 781,
+      "nEq": 9.34
+    },
+    {
+      "h3": "878b221b5ffffff",
+      "n": 533,
+      "nEq": 3.82
+    },
+    {
+      "h3": "878b22182ffffff",
+      "n": 327,
+      "nEq": 1.99
+    },
+    {
+      "h3": "878b2218dffffff",
+      "n": 123,
+      "nEq": 0.61
+    },
+    {
+      "h3": "878b22036ffffff",
+      "n": 123,
+      "nEq": 0.61
+    },
+    {
+      "h3": "878b2211effffff",
+      "n": 560,
+      "nEq": 2.35
+    },
+    {
+      "h3": "878b22110ffffff",
+      "n": 562,
+      "nEq": 2.6
+    },
+    {
+      "h3": "878b22116ffffff",
+      "n": 524,
+      "nEq": 6.56
+    },
+    {
+      "h3": "878b2211affffff",
+      "n": 244,
+      "nEq": 1.09
+    },
+    {
+      "h3": "878b22111ffffff",
+      "n": 490,
+      "nEq": 1.92
+    },
+    {
+      "h3": "878b221b4ffffff",
+      "n": 227,
+      "nEq": 0.87
+    },
+    {
+      "h3": "878b22c5bffffff",
+      "n": 243,
+      "nEq": 5.63
+    },
+    {
+      "h3": "878b22c5affffff",
+      "n": 224,
+      "nEq": 0.57
+    },
+    {
+      "h3": "878b221b0ffffff",
+      "n": 224,
+      "nEq": 0.57
+    },
+    {
+      "h3": "878b22ce9ffffff",
+      "n": 224,
+      "nEq": 0.57
+    },
+    {
+      "h3": "878b221b6ffffff",
+      "n": 230,
+      "nEq": 2.04
     },
     {
       "h3": "878b22c58ffffff",
+      "n": 322,
+      "nEq": 0.98
+    },
+    {
+      "h3": "878b22cedffffff",
+      "n": 224,
+      "nEq": 0.57
+    },
+    {
+      "h3": "878b22c59ffffff",
+      "n": 348,
+      "nEq": 2.73
+    },
+    {
+      "h3": "878b22c5effffff",
+      "n": 266,
+      "nEq": 0.75
+    },
+    {
+      "h3": "878b22cebffffff",
+      "n": 62,
+      "nEq": 0.2
+    },
+    {
+      "h3": "878b221b2ffffff",
+      "n": 172,
+      "nEq": 0.46
+    },
+    {
+      "h3": "878b221b3ffffff",
+      "n": 224,
+      "nEq": 0.57
+    },
+    {
+      "h3": "878b22c5cffffff",
+      "n": 292,
+      "nEq": 0.87
+    },
+    {
+      "h3": "878b22ce8ffffff",
+      "n": 56,
+      "nEq": 0.17
+    },
+    {
+      "h3": "878b22ccdffffff",
+      "n": 28,
+      "nEq": 0.1
+    },
+    {
+      "h3": "878b22c5dffffff",
+      "n": 304,
+      "nEq": 0.91
+    },
+    {
+      "h3": "878b22c4affffff",
+      "n": 403,
+      "nEq": 6
+    },
+    {
+      "h3": "878b22c4bffffff",
+      "n": 435,
+      "nEq": 2.47
+    },
+    {
+      "h3": "878b22114ffffff",
+      "n": 315,
+      "nEq": 0.86
+    },
+    {
+      "h3": "878b22c49ffffff",
+      "n": 417,
+      "nEq": 2.25
+    },
+    {
+      "h3": "878b22115ffffff",
+      "n": 315,
+      "nEq": 0.86
+    },
+    {
+      "h3": "878b22132ffffff",
+      "n": 324,
+      "nEq": 0.91
+    },
+    {
+      "h3": "878b22c48ffffff",
+      "n": 377,
+      "nEq": 1.17
+    },
+    {
+      "h3": "878b22102ffffff",
+      "n": 225,
+      "nEq": 0.61
+    },
+    {
+      "h3": "878b22133ffffff",
+      "n": 296,
+      "nEq": 0.8
+    },
+    {
+      "h3": "878b22c4dffffff",
+      "n": 320,
+      "nEq": 2.95
+    },
+    {
+      "h3": "878b2211cffffff",
+      "n": 206,
+      "nEq": 0.55
+    },
+    {
+      "h3": "878b22106ffffff",
+      "n": 142,
+      "nEq": 0.36
+    },
+    {
+      "h3": "878b22c4effffff",
+      "n": 282,
+      "nEq": 0.85
+    },
+    {
+      "h3": "878b22c4cffffff",
       "n": 280,
       "nEq": 0.82
     },
     {
-      "h3": "878b22184ffffff",
-      "n": 1121,
-      "nEq": 13.53
-    },
-    {
-      "h3": "878b221aeffffff",
-      "n": 1307,
-      "nEq": 6.48
-    },
-    {
-      "h3": "878b22110ffffff",
-      "n": 541,
-      "nEq": 2.52
-    },
-    {
-      "h3": "878b22114ffffff",
-      "n": 294,
-      "nEq": 0.78
-    },
-    {
-      "h3": "878b22c4cffffff",
-      "n": 259,
-      "nEq": 0.75
-    },
-    {
-      "h3": "878b22c5cffffff",
-      "n": 265,
-      "nEq": 0.77
-    },
-    {
-      "h3": "878b221b4ffffff",
-      "n": 192,
-      "nEq": 0.75
-    },
-    {
-      "h3": "878b221b1ffffff",
-      "n": 854,
-      "nEq": 6.15
-    },
-    {
-      "h3": "878b22185ffffff",
-      "n": 1081,
-      "nEq": 6.57
-    },
-    {
-      "h3": "878b22113ffffff",
-      "n": 1120,
-      "nEq": 5.23
-    },
-    {
-      "h3": "878b22c4dffffff",
-      "n": 297,
-      "nEq": 2.86
-    },
-    {
       "h3": "878b22c43ffffff",
-      "n": 259,
-      "nEq": 0.75
-    },
-    {
-      "h3": "878b22c5affffff",
-      "n": 189,
-      "nEq": 0.45
-    },
-    {
-      "h3": "878b221b0ffffff",
-      "n": 189,
-      "nEq": 0.45
-    },
-    {
-      "h3": "878b22180ffffff",
-      "n": 994,
-      "nEq": 5.24
-    },
-    {
-      "h3": "878b221a8ffffff",
-      "n": 1279,
-      "nEq": 6.01
-    },
-    {
-      "h3": "878b221adffffff",
-      "n": 1351,
-      "nEq": 6.24
-    },
-    {
-      "h3": "878b22115ffffff",
-      "n": 294,
-      "nEq": 0.78
-    },
-    {
-      "h3": "878b22132ffffff",
-      "n": 302,
-      "nEq": 0.83
+      "n": 280,
+      "nEq": 0.82
     },
     {
       "h3": "878b22c41ffffff",
-      "n": 259,
-      "nEq": 0.75
-    },
-    {
-      "h3": "878b22c5effffff",
-      "n": 228,
-      "nEq": 0.61
-    },
-    {
-      "h3": "878b221b6ffffff",
-      "n": 195,
-      "nEq": 1.92
-    },
-    {
-      "h3": "878b22186ffffff",
-      "n": 870,
-      "nEq": 3.8
-    },
-    {
-      "h3": "878b221aaffffff",
-      "n": 1122,
-      "nEq": 5.31
-    },
-    {
-      "h3": "878b22111ffffff",
-      "n": 469,
-      "nEq": 1.85
-    },
-    {
-      "h3": "878b22133ffffff",
-      "n": 276,
-      "nEq": 0.73
+      "n": 280,
+      "nEq": 0.82
     },
     {
       "h3": "878b22c6bffffff",
-      "n": 235,
-      "nEq": 0.69
+      "n": 254,
+      "nEq": 0.76
     },
     {
       "h3": "878b22c6affffff",
-      "n": 187,
-      "nEq": 0.58
+      "n": 202,
+      "nEq": 0.64
     },
     {
       "h3": "878b22c42ffffff",
-      "n": 211,
-      "nEq": 0.64
+      "n": 228,
+      "nEq": 0.7
     },
     {
       "h3": "878b22c51ffffff",
-      "n": 148,
-      "nEq": 0.43
-    },
-    {
-      "h3": "878b22ce9ffffff",
-      "n": 189,
-      "nEq": 0.45
-    },
-    {
-      "h3": "878b221b3ffffff",
-      "n": 189,
-      "nEq": 0.45
-    },
-    {
-      "h3": "878b22181ffffff",
-      "n": 1021,
-      "nEq": 6.85
-    },
-    {
-      "h3": "878b221a9ffffff",
-      "n": 899,
-      "nEq": 4.22
-    },
-    {
-      "h3": "878b2211effffff",
-      "n": 539,
-      "nEq": 2.27
-    },
-    {
-      "h3": "878b22106ffffff",
-      "n": 132,
-      "nEq": 0.33
+      "n": 160,
+      "nEq": 0.47
     },
     {
       "h3": "878b22136ffffff",
-      "n": 183,
-      "nEq": 0.48
+      "n": 198,
+      "nEq": 0.53
     },
     {
       "h3": "878b22c40ffffff",
-      "n": 211,
-      "nEq": 0.64
-    },
-    {
-      "h3": "878b22cedffffff",
-      "n": 189,
-      "nEq": 0.45
-    },
-    {
-      "h3": "878b221b2ffffff",
-      "n": 141,
-      "nEq": 0.35
-    },
-    {
-      "h3": "878b22182ffffff",
-      "n": 307,
-      "nEq": 1.9
-    },
-    {
-      "h3": "878b22183ffffff",
-      "n": 514,
-      "nEq": 4.44
-    },
-    {
-      "h3": "878b221abffffff",
-      "n": 1002,
-      "nEq": 4.66
-    },
-    {
-      "h3": "878b2211affffff",
-      "n": 236,
-      "nEq": 1.07
-    },
-    {
-      "h3": "878b22102ffffff",
-      "n": 210,
-      "nEq": 0.56
+      "n": 228,
+      "nEq": 0.7
     },
     {
       "h3": "878b22130ffffff",
-      "n": 120,
-      "nEq": 0.27
+      "n": 130,
+      "nEq": 0.29
     },
     {
       "h3": "878b22c45ffffff",
-      "n": 115,
-      "nEq": 0.42
+      "n": 124,
+      "nEq": 0.47
     },
     {
       "h3": "878b22c53ffffff",
-      "n": 48,
-      "nEq": 0.11
-    },
-    {
-      "h3": "878b22cebffffff",
-      "n": 42,
+      "n": 52,
       "nEq": 0.12
     },
     {
       "h3": "878b22195ffffff",
-      "n": 48,
-      "nEq": 0.11
-    },
-    {
-      "h3": "878b2218cffffff",
-      "n": 860,
-      "nEq": 4.07
-    },
-    {
-      "h3": "878b2211cffffff",
-      "n": 192,
-      "nEq": 0.5
+      "n": 52,
+      "nEq": 0.12
     },
     {
       "h3": "878b22131ffffff",
-      "n": 24,
-      "nEq": 0.05
-    },
-    {
-      "h3": "878b22ce8ffffff",
-      "n": 39,
-      "nEq": 0.11
+      "n": 26,
+      "nEq": 0.06
     },
     {
       "h3": "878b22118ffffff",
-      "n": 24,
-      "nEq": 0.05
+      "n": 26,
+      "nEq": 0.06
+    },
+    {
+      "h3": "878b22c46ffffff",
+      "n": 56,
+      "nEq": 0.23
+    },
+    {
+      "h3": "878b22c6effffff",
+      "n": 42,
+      "nEq": 0.18
+    },
+    {
+      "h3": "878b22c44ffffff",
+      "n": 56,
+      "nEq": 0.23
+    },
+    {
+      "h3": "878b22c68ffffff",
+      "n": 28,
+      "nEq": 0.12
+    },
+    {
+      "h3": "878b22c55ffffff",
+      "n": 28,
+      "nEq": 0.12
     },
     {
       "h3": "878b22cdcffffff",
@@ -2934,483 +3024,433 @@
       "nEq": 0.01
     },
     {
-      "h3": "878b22ccdffffff",
-      "n": 16,
-      "nEq": 0.05
-    },
-    {
-      "h3": "878b2218effffff",
-      "n": 360,
-      "nEq": 2.26
-    },
-    {
-      "h3": "878b2218dffffff",
-      "n": 116,
-      "nEq": 0.57
-    },
-    {
-      "h3": "878b22036ffffff",
-      "n": 116,
-      "nEq": 0.57
-    },
-    {
       "h3": "878b22888ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b2288affffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b2288bffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b2288effffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b22889ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b2288cffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b22124ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b228d6ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b2288dffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b2289dffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b22899ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b22125ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b228f2ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b22881ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b22883ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b22120ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b228d4ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b228abffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b228aaffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b22898ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b22126ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b228d2ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b228d0ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b228f6ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b22880ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b2289cffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b2289bffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b22121ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b228f3ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b228f0ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b228a8ffffff",
-      "n": 16,
-      "nEq": 0.01
+      "n": 20,
+      "nEq": 0.02
     },
     {
       "h3": "878b22885ffffff",
-      "n": 20,
+      "n": 25,
       "nEq": 0.02
     },
     {
       "h3": "878b22882ffffff",
-      "n": 24,
-      "nEq": 0.02
+      "n": 30,
+      "nEq": 0.03
     },
     {
       "h3": "878b2289affffff",
-      "n": 16,
-      "nEq": 0.01
+      "n": 20,
+      "nEq": 0.02
     },
     {
       "h3": "878b22122ffffff",
-      "n": 20,
+      "n": 25,
       "nEq": 0.02
     },
     {
       "h3": "878b22123ffffff",
-      "n": 16,
-      "nEq": 0.01
+      "n": 20,
+      "nEq": 0.02
     },
     {
       "h3": "878b228d3ffffff",
-      "n": 20,
+      "n": 25,
       "nEq": 0.02
     },
     {
       "h3": "878b228d5ffffff",
-      "n": 28,
-      "nEq": 0.02
+      "n": 35,
+      "nEq": 0.03
     },
     {
       "h3": "878b228a9ffffff",
-      "n": 20,
+      "n": 25,
       "nEq": 0.02
     },
     {
       "h3": "878b228aeffffff",
-      "n": 8,
+      "n": 10,
       "nEq": 0.01
     },
     {
       "h3": "878b2289effffff",
-      "n": 20,
+      "n": 25,
       "nEq": 0.02
     },
     {
       "h3": "878b22135ffffff",
-      "n": 20,
+      "n": 25,
       "nEq": 0.02
     },
     {
       "h3": "878b2212cffffff",
-      "n": 20,
-      "nEq": 0.02
+      "n": 27,
+      "nEq": 0.03
     },
     {
       "h3": "878b228d1ffffff",
-      "n": 12,
+      "n": 15,
       "nEq": 0.01
     },
     {
+      "h3": "878b228f1ffffff",
+      "n": 5,
+      "nEq": 0
+    },
+    {
       "h3": "878b228f4ffffff",
-      "n": 8,
+      "n": 10,
       "nEq": 0.01
     },
     {
       "h3": "878b22891ffffff",
-      "n": 8,
+      "n": 10,
       "nEq": 0.01
+    },
+    {
+      "h3": "878b22134ffffff",
+      "n": 5,
+      "nEq": 0
+    },
+    {
+      "h3": "878b2212effffff",
+      "n": 9,
+      "nEq": 0.02
     },
     {
       "h3": "878b228c6ffffff",
-      "n": 8,
+      "n": 10,
       "nEq": 0.01
     },
     {
-      "h3": "878e62c56ffffff",
-      "n": 14,
-      "nEq": 0.23
-    },
-    {
-      "h3": "878e62c0bffffff",
-      "n": 14,
-      "nEq": 0.23
-    },
-    {
-      "h3": "878e62ce5ffffff",
-      "n": 14,
-      "nEq": 0.23
-    },
-    {
-      "h3": "878e62c52ffffff",
-      "n": 14,
-      "nEq": 0.23
-    },
-    {
-      "h3": "878e62c09ffffff",
-      "n": 8,
-      "nEq": 0.13
-    },
-    {
-      "h3": "878e62c50ffffff",
-      "n": 10,
-      "nEq": 0.16
-    },
-    {
-      "h3": "878e62c54ffffff",
-      "n": 8,
-      "nEq": 0.13
-    },
-    {
-      "h3": "878b22c46ffffff",
-      "n": 52,
-      "nEq": 0.21
-    },
-    {
-      "h3": "878b22c6effffff",
-      "n": 39,
-      "nEq": 0.16
-    },
-    {
-      "h3": "878b22c44ffffff",
-      "n": 52,
-      "nEq": 0.21
-    },
-    {
-      "h3": "878b22c68ffffff",
-      "n": 26,
-      "nEq": 0.1
-    },
-    {
-      "h3": "878b22c55ffffff",
-      "n": 26,
-      "nEq": 0.1
-    },
-    {
-      "h3": "878e62c31ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c30ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c35ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c33ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c22ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c34ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c32ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c06ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c04ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62d1bffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c36ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c15ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c26ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62da9ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c14ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c00ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c23ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c20ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62d1affffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62d8dffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62d89ffffff",
-      "n": 24,
-      "nEq": 0.06
-    },
-    {
-      "h3": "878e62c02ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62c05ffffff",
-      "n": 28,
-      "nEq": 0.07
-    },
-    {
-      "h3": "878e62d19ffffff",
-      "n": 16,
-      "nEq": 0.04
-    },
-    {
-      "h3": "878e62d18ffffff",
-      "n": 8,
-      "nEq": 0.02
-    },
-    {
-      "h3": "878e62dabffffff",
-      "n": 20,
-      "nEq": 0.05
-    },
-    {
-      "h3": "878e62c10ffffff",
-      "n": 20,
-      "nEq": 0.05
-    },
-    {
-      "h3": "878e62c11ffffff",
-      "n": 16,
-      "nEq": 0.04
-    },
-    {
-      "h3": "878e62c21ffffff",
-      "n": 8,
-      "nEq": 0.02
-    },
-    {
-      "h3": "878e62c24ffffff",
-      "n": 12,
+      "h3": "878b22172ffffff",
+      "n": 7,
       "nEq": 0.03
     },
     {
-      "h3": "878e62c16ffffff",
-      "n": 8,
+      "h3": "878b2210dffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22176ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22109ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22170ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b2212bffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22108ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22154ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22173ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22129ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b2210cffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22156ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22174ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b2212affffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b2210bffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22155ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22171ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22175ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22128ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b2210effffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b2210affffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22150ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22146ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b228daffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b2212dffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22101ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22025ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22152ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22142ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22162ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b228dbffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22024ffffff",
+      "n": 5,
       "nEq": 0.02
     },
     {
-      "h3": "878e62c03ffffff",
-      "n": 10,
-      "nEq": 0.08
+      "h3": "878b22151ffffff",
+      "n": 7,
+      "nEq": 0.03
     },
     {
-      "h3": "878e62c2effffff",
-      "n": 8,
+      "h3": "878b22144ffffff",
+      "n": 7,
+      "nEq": 0.03
+    },
+    {
+      "h3": "878b22166ffffff",
+      "n": 6,
+      "nEq": 0.02
+    },
+    {
+      "h3": "878b22140ffffff",
+      "n": 5,
       "nEq": 0.02
     },
     {
@@ -3454,396 +3494,6 @@
       "nEq": 0.03
     },
     {
-      "h3": "878b334c3ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334c2ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334c0ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334dcffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334c1ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334c6ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334d1ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334ddffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334ceffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334c4ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334d5ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334d8ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334c5ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334f3ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334deffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334caffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334ccffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334eaffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334f1ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334d0ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334d3ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334d9ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334c8ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334e3ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334e2ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334d4ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334daffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334dbffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334cbffffff",
-      "n": 6,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334ebffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334eeffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b14b2dffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b14b64ffffff",
-      "n": 5,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334cdffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b334e8ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cc3ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cddffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cceffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cdcffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cc1ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cc0ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cc2ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06ccaffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cccffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cd8ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cd9ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cc8ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cc5ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cc6ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cd1ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cdeffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06ccbffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06ceaffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cc4ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cd5ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cdbffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06564ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06ccdffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cebffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06ce3ffffff",
-      "n": 5,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cf3ffffff",
-      "n": 5,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cd3ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cdaffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06566ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cc9ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06ceeffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cf1ffffff",
-      "n": 5,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06cd0ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b0652dffffff",
-      "n": 6,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06565ffffff",
-      "n": 7,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06196ffffff",
-      "n": 6,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b061b6ffffff",
-      "n": 6,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06ce8ffffff",
-      "n": 5,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b06560ffffff",
-      "n": 5,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878b061b2ffffff",
-      "n": 5,
-      "nEq": 0.01
-    },
-    {
-      "h3": "878e62c18ffffff",
-      "n": 7,
-      "nEq": 0.21
-    },
-    {
-      "h3": "878e62c1cffffff",
-      "n": 7,
-      "nEq": 0.21
-    },
-    {
-      "h3": "878e62c1dffffff",
-      "n": 7,
-      "nEq": 0.21
-    },
-    {
       "h3": "878b2219affffff",
       "n": 7,
       "nEq": 0.03
@@ -3872,17 +3522,299 @@
   "gruposPerfil": {
     "total": 93,
     "especializacion": {
-      "venta": 3,
-      "alquiler": 12,
+      "venta": 2,
+      "alquiler": 13,
       "anticretico": 0,
       "mixto": 0
     }
   },
+  "oferta": {
+    "ambitoKm": 30.1,
+    "nota": "Bajas = inmuebles que salieron de publicación esa semana (activo→false): en su mayoría vendidos o alquilados, también retiros y avisos vencidos. Captadas = inmuebles nuevos incorporados al portal. Solo publicaciones dentro del ámbito urbano, sin duplicados ni borradores.",
+    "semana": {
+      "captadas": 1,
+      "bajas": 3,
+      "porNegocio": {
+        "alquiler": {
+          "captadas": 1,
+          "bajas": 3
+        }
+      },
+      "porZona": [
+        {
+          "nombre": "Asia",
+          "captadas": 1,
+          "bajas": 0,
+          "bajasPrev": 0
+        },
+        {
+          "nombre": "Centro",
+          "captadas": 0,
+          "bajas": 1,
+          "bajasPrev": 7
+        },
+        {
+          "nombre": "Equipetrol",
+          "captadas": 0,
+          "bajas": 1,
+          "bajasPrev": 52
+        },
+        {
+          "nombre": "Sur",
+          "captadas": 0,
+          "bajas": 1,
+          "bajasPrev": 16
+        },
+        {
+          "nombre": "Urubó",
+          "captadas": 0,
+          "bajas": 0,
+          "bajasPrev": 14
+        },
+        {
+          "nombre": "Obrajes",
+          "captadas": 0,
+          "bajas": 0,
+          "bajasPrev": 1
+        },
+        {
+          "nombre": "Norte",
+          "captadas": 0,
+          "bajas": 0,
+          "bajasPrev": 44
+        },
+        {
+          "nombre": "Oeste",
+          "captadas": 0,
+          "bajas": 0,
+          "bajasPrev": 10
+        },
+        {
+          "nombre": "Este",
+          "captadas": 0,
+          "bajas": 0,
+          "bajasPrev": 13
+        },
+        {
+          "nombre": "Warnes",
+          "captadas": 0,
+          "bajas": 0,
+          "bajasPrev": 7
+        },
+        {
+          "nombre": "Aranjuez",
+          "captadas": 0,
+          "bajas": 0,
+          "bajasPrev": 1
+        },
+        {
+          "nombre": "Sureste",
+          "captadas": 0,
+          "bajas": 0,
+          "bajasPrev": 5
+        },
+        {
+          "nombre": "Otras",
+          "captadas": 0,
+          "bajas": 0,
+          "bajasPrev": 204
+        }
+      ]
+    },
+    "semanaAnterior": {
+      "captadas": 771,
+      "bajas": 374,
+      "porNegocio": {
+        "venta": {
+          "captadas": 531,
+          "bajas": 206
+        },
+        "anticretico": {
+          "captadas": 8,
+          "bajas": 12
+        },
+        "alquiler": {
+          "captadas": 232,
+          "bajas": 156
+        }
+      },
+      "hueco": false
+    },
+    "semanas": [
+      {
+        "iso": "2026-W48",
+        "captadas": 1,
+        "bajas": 3,
+        "hueco": true,
+        "barrido": false,
+        "porNegocio": {
+          "alquiler": {
+            "captadas": 1,
+            "bajas": 3
+          }
+        }
+      },
+      {
+        "iso": "2026-W47",
+        "captadas": 771,
+        "bajas": 374,
+        "hueco": false,
+        "barrido": false,
+        "porNegocio": {
+          "venta": {
+            "captadas": 531,
+            "bajas": 206
+          },
+          "anticretico": {
+            "captadas": 8,
+            "bajas": 12
+          },
+          "alquiler": {
+            "captadas": 232,
+            "bajas": 156
+          }
+        }
+      },
+      {
+        "iso": "2026-W46",
+        "captadas": 580,
+        "bajas": 489,
+        "hueco": false,
+        "barrido": false,
+        "porNegocio": {
+          "venta": {
+            "captadas": 426,
+            "bajas": 349
+          },
+          "alquiler": {
+            "captadas": 143,
+            "bajas": 137
+          },
+          "anticretico": {
+            "captadas": 11,
+            "bajas": 3
+          }
+        }
+      },
+      {
+        "iso": "2026-W45",
+        "captadas": 434,
+        "bajas": 907,
+        "hueco": false,
+        "barrido": false,
+        "porNegocio": {
+          "venta": {
+            "captadas": 324,
+            "bajas": 628
+          },
+          "alquiler": {
+            "captadas": 109,
+            "bajas": 273
+          },
+          "anticretico": {
+            "captadas": 1,
+            "bajas": 6
+          }
+        }
+      },
+      {
+        "iso": "2026-W44",
+        "captadas": 776,
+        "bajas": 258,
+        "hueco": false,
+        "barrido": false,
+        "porNegocio": {
+          "venta": {
+            "captadas": 567,
+            "bajas": 193
+          },
+          "alquiler": {
+            "captadas": 202,
+            "bajas": 55
+          },
+          "anticretico": {
+            "captadas": 7,
+            "bajas": 10
+          }
+        }
+      },
+      {
+        "iso": "2026-W43",
+        "captadas": 608,
+        "bajas": 1114,
+        "hueco": false,
+        "barrido": false,
+        "porNegocio": {
+          "venta": {
+            "captadas": 474,
+            "bajas": 773
+          },
+          "alquiler": {
+            "captadas": 121,
+            "bajas": 339
+          },
+          "anticretico": {
+            "captadas": 13,
+            "bajas": 2
+          }
+        }
+      },
+      {
+        "iso": "2026-W42",
+        "captadas": 1081,
+        "bajas": 904,
+        "hueco": false,
+        "barrido": false,
+        "porNegocio": {
+          "venta": {
+            "captadas": 809,
+            "bajas": 619
+          },
+          "alquiler": {
+            "captadas": 267,
+            "bajas": 284
+          },
+          "anticretico": {
+            "captadas": 5,
+            "bajas": 1
+          }
+        }
+      },
+      {
+        "iso": "2026-W41",
+        "captadas": 437,
+        "bajas": 32749,
+        "hueco": false,
+        "barrido": true,
+        "porNegocio": {
+          "venta": {
+            "captadas": 308,
+            "bajas": 20909
+          },
+          "alquiler": {
+            "captadas": 121,
+            "bajas": 10694
+          },
+          "anticretico": {
+            "captadas": 8,
+            "bajas": 486
+          },
+          "otros": {
+            "captadas": 0,
+            "bajas": 660
+          }
+        }
+      }
+    ],
+    "balance": {
+      "neto": -2
+    }
+  },
   "narrativa": {
-    "titulo": "galpon en alquiler en Norte",
-    "descripcion": "Demanda declarada en grupos de WhatsApp de inmuebles: 306 pedidos en 7 días (-74.5% vs semana anterior).",
-    "datoAncla": "galpon en alquiler: 11.5 esta semana (+130%)",
+    "titulo": "depto en Norte",
+    "descripcion": "Demanda declarada en grupos de WhatsApp de inmuebles: 337 pedidos en 7 días (-75.1% vs semana anterior).",
+    "datoAncla": "depto: 3 pedidos en San Martín (+200% vs semana anterior)",
     "preguntaApertura": "¿Qué se está buscando esta semana en Norte?",
-    "citaMiercoles": "76.3 personas buscan casa en alquiler esta semana. El radar completo está en el mapa."
+    "citaMiercoles": "85.3 personas buscan casa en alquiler esta semana. El radar completo está en el mapa."
   }
 }

@@ -3,7 +3,7 @@
 // (global `RadarOpciones`, página /radar/ y posts) y en nodeLab
 // (`require()` desde stats/waInmuebles/ para SSR SVG→PNG).
 // API: RadarOpciones.opcion(id, datos, opts) → { option, ancho, alto }.
-//   id: 'g1'..'g8' | 'card_og' (1200×630) | 'card_tg' (1080×1350) | 'card_sq' (1080×1080)
+//   id: 'g1'..'g11' | 'card_og' (1200×630) | 'card_tg' (1080×1350) | 'card_sq' (1080×1080)
 //   datos: JSON público radar-<fecha>.json (para 'g7': {semanas:[...]})
 //   opts: { ancho?, negocio? (filtro g3), tema? }
 // Deps: solo construye objetos `option`; no requiere echarts ni DOM.
@@ -266,6 +266,117 @@
     return { option: o, ancho: 520, alto: 340 };
   }
 
+  // ------------------------------------------------------------- g9
+  // Demanda vs oferta que se cierra: por operación, pedidos WA vs altas y bajas
+  // del portal (bajas ≈ vendido/alquilado/retirado).
+  function g9(radar) {
+    var of = radar.oferta && radar.oferta.semana;
+    if (!of || !of.porNegocio) return null;
+    var negocios = ['venta', 'alquiler', 'anticretico'];
+    var pedidos = {};
+    (radar.negocioTipo || []).forEach(function (c) { pedidos[c.negocio] = (pedidos[c.negocio] || 0) + c.n; });
+    negocios = negocios.filter(function (n) { return pedidos[n] || (of.porNegocio[n] && (of.porNegocio[n].bajas || of.porNegocio[n].captadas)); });
+    if (!negocios.length) return null;
+    var o = base();
+    o.tooltip = { trigger: 'axis', axisPointer: { type: 'shadow' }, textStyle: { fontFamily: FUENTE } };
+    o.legend = { bottom: 0, textStyle: { color: PALETA.texto } };
+    o.grid = { left: 8, right: 20, top: 20, bottom: 40, containLabel: true };
+    o.xAxis = { type: 'category', data: negocios.map(function (n) { return cap(n); }), axisLabel: { color: PALETA.texto, fontSize: 12 } };
+    o.yAxis = { type: 'value', minInterval: 1, splitLine: { lineStyle: { color: '#e2e8f0' } } };
+    o.series = [
+      { name: 'Pedidos (grupos WA)', type: 'bar', barMaxWidth: 34, itemStyle: { color: PALETA.azul },
+        data: negocios.map(function (n) { return Math.round(pedidos[n] || 0); }) },
+      { name: 'Avisos nuevos (portal)', type: 'bar', barMaxWidth: 34, itemStyle: { color: PALETA.verde },
+        data: negocios.map(function (n) { return (of.porNegocio[n] || {}).captadas || 0; }) },
+      { name: 'Salieron del aire (portal)', type: 'bar', barMaxWidth: 34, itemStyle: { color: PALETA.rojo },
+        data: negocios.map(function (n) { return (of.porNegocio[n] || {}).bajas || 0; }) }
+    ];
+    return { option: o, ancho: 760, alto: 360 };
+  }
+
+  // ------------------------------------------------------------- g10
+  // Altas vs bajas por semana (últimas 8), apiladas por operación.
+  function g10(radar) {
+    var sem = (radar.oferta && radar.oferta.semanas || []).slice().reverse();
+    if (sem.length < 2) return null;
+    var negocios = ['venta', 'alquiler', 'anticretico', 'otros'];
+    var nombresNeg = { venta: 'Venta', alquiler: 'Alquiler', anticretico: 'Anticrético', otros: 'Otros' };
+    // Semana de barrido masivo (baja >> mediana): recorte visual a 1.25× el
+    // máximo de las semanas normales; el tooltip conserva los números reales.
+    var totalesB = sem.map(function (s) { return s.bajas; }).sort(function (a, b) { return a - b; });
+    var medianaB = totalesB[Math.floor(totalesB.length / 2)] || 1;
+    var barrido = function (s) { return s.bajas > Math.max(200, medianaB * 4); };
+    var maxNormal = Math.max.apply(null, sem.map(function (s) {
+      return barrido(s) ? 0 : Math.max(s.captadas, s.bajas);
+    }).concat([1]));
+    var factor = function (s) { return barrido(s) ? (maxNormal * 1.25) / s.bajas : 1; };
+    var o = base();
+    o.tooltip = { trigger: 'axis', axisPointer: { type: 'shadow' }, textStyle: { fontFamily: FUENTE },
+      formatter: function (ps) {
+        var s = sem[ps[0].dataIndex];
+        var lin = [s.iso + (s.hueco ? ' — colecta incompleta' : '') + (barrido(s) ? ' — barrido masivo (escala recortada)' : '')];
+        var totA = 0, totB = 0;
+        ps.forEach(function (p) {
+          var real = Math.round(p.value / factor(s));
+          if (p.seriesName.indexOf('(bajas)') >= 0) totB += real; else totA += real;
+          if (real) lin.push(p.marker + ' ' + p.seriesName + ': ' + real);
+        });
+        lin.push('Total altas: ' + totA + ' · bajas: ' + totB);
+        return lin.join('<br/>');
+      } };
+    o.legend = { bottom: 0, type: 'scroll', textStyle: { color: PALETA.texto } };
+    o.grid = { left: 8, right: 20, top: 20, bottom: 50, containLabel: true };
+    o.xAxis = { type: 'category', data: sem.map(function (s) { return s.iso + (s.hueco ? ' ◌' : '') + (barrido(s) ? ' ▲' : ''); }), axisLabel: { color: PALETA.texto, fontSize: 11 } };
+    o.yAxis = { type: 'value', minInterval: 1, splitLine: { lineStyle: { color: '#e2e8f0' } } };
+    var series = [];
+    negocios.forEach(function (n) {
+      series.push({ name: nombresNeg[n] + ' (altas)', stack: 'altas', type: 'bar', barMaxWidth: 26,
+        itemStyle: { color: NEGOCIOS_COLOR[n] || PALETA.gris },
+        data: sem.map(function (s) { var d = s.porNegocio[n]; return d ? d.captadas : 0; }) });
+    });
+    negocios.forEach(function (n) {
+      series.push({ name: nombresNeg[n] + ' (bajas)', stack: 'bajas', type: 'bar', barMaxWidth: 26,
+        itemStyle: { color: NEGOCIOS_COLOR[n] || PALETA.gris, opacity: 0.45 },
+        data: sem.map(function (s) { var d = s.porNegocio[n]; return (d ? d.bajas : 0) * factor(s); }) });
+    });
+    o.series = series;
+    return { option: o, ancho: 760, alto: 380 };
+  }
+
+  // ------------------------------------------------------------- g11
+  // Altas y bajas por zona (divergente): altas a la derecha, bajas a la izquierda.
+  function g11(radar) {
+    var zonas = (radar.oferta && radar.oferta.semana && radar.oferta.semana.porZona || [])
+      .filter(function (z) { return (z.captadas + z.bajas) >= 3; })
+      .slice(0, 10);
+    if (!zonas.length) return null;
+    var o = base();
+    o.tooltip = { trigger: 'axis', axisPointer: { type: 'shadow' }, textStyle: { fontFamily: FUENTE },
+      formatter: function (ps) {
+        var z = zonas[ps[0].dataIndex];
+        return z.nombre + '<br/>Avisos nuevos: ' + fmtN(z.captadas) + '<br/>Salieron del aire: ' + fmtN(z.bajas) +
+          (z.bajasPrev != null ? '<br/>Bajas sem. anterior: ' + fmtN(z.bajasPrev) : '');
+      } };
+    o.legend = { bottom: 0, textStyle: { color: PALETA.texto } };
+    o.grid = { left: 8, right: 30, top: 20, bottom: 40, containLabel: true };
+    o.xAxis = { type: 'value', splitLine: { lineStyle: { color: '#e2e8f0' } },
+      axisLabel: { formatter: function (v) { return Math.abs(v); } } };
+    o.yAxis = { type: 'category', inverse: true, data: zonas.map(function (z) { return z.nombre; }),
+      axisLabel: { color: PALETA.texto, fontSize: 12 } };
+    o.series = [
+      { name: 'Avisos nuevos', type: 'bar', stack: 'z', barMaxWidth: 18,
+        itemStyle: { color: PALETA.verde, borderRadius: [0, 3, 3, 0] },
+        label: { show: true, position: 'right', color: PALETA.texto, fontSize: 10 },
+        data: zonas.map(function (z) { return z.captadas; }) },
+      { name: 'Salieron del aire', type: 'bar', stack: 'z', barMaxWidth: 18,
+        itemStyle: { color: PALETA.rojo, borderRadius: [3, 0, 0, 3] },
+        label: { show: true, position: 'left', color: PALETA.texto, fontSize: 10,
+          formatter: function (p) { return Math.abs(p.value); } },
+        data: zonas.map(function (z) { return -z.bajas; }) }
+    ];
+    return { option: o, ancho: 760, alto: 60 + zonas.length * 32 };
+  }
+
   // ------------------------------------------------------------- helpers card
   function txt(x, y, texto, size, color, weight, width) {
     var t = { type: 'text', style: { x: x, y: y, text: texto, fill: color || PALETA.texto,
@@ -340,6 +451,9 @@
       case 'g5': return g5(datos);
       case 'g7': return g7(datos);
       case 'g8': return g8(datos);
+      case 'g9': return g9(datos);
+      case 'g10': return g10(datos);
+      case 'g11': return g11(datos);
       case 'card_og': return card(datos, 1200, 630, 'og');
       case 'card_tg': return card(datos, 1080, 1350, 'tg');
       case 'card_sq': return card(datos, 1080, 1080, 'sq');

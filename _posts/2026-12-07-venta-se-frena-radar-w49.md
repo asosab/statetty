@@ -4,7 +4,7 @@ title: "La venta se frena: radar de una semana con el dólar a Bs 12"
 date: 2026-12-07
 categories: radar, mercado-inmobiliario, santa-cruz, economia
 comments: true
-description: "Análisis del radar de requerimientos 2026-W49: 274 pedidos, la compraventa cae 39% mientras el alquiler aguanta, y la prensa económica de la semana explica por qué."
+description: "Análisis del radar de requerimientos 2026-W49: 274 pedidos, la compraventa cae 45% mientras el alquiler aguanta, 1.412 avisos salieron del aire y la prensa económica de la semana explica por qué."
 image: "posts/2026-12-07-venta-se-frena.jpg"
 tags: [statetty, radar, requerimientos, demanda, whatsapp, santa cruz, economia, dolar]
 hashtags: [articulo, conPodcast, radar, mercado, economia, santaCruz]
@@ -15,9 +15,9 @@ published: true
 
 {% include nl-suscripcion.html %}
 
-Hoy salió el [radar de la semana 2026-W49](https://statetty.com/radar-requerimientos-2026w49/): **274 pedidos de inmuebles** en los grupos de WhatsApp que leemos en Santa Cruz, un 18.7% menos que la semana anterior. Es la segunda semana seguida de mínimos: la W48 cerró con 306, y en noviembre el radar llegó a marcar 1.198 en siete días.
+Hoy salió el [radar de la semana 2026-W49](https://statetty.com/radar-requerimientos-2026w49/): **274 pedidos de inmuebles** en los grupos de WhatsApp que leemos en Santa Cruz, un 18.7% menos que la semana anterior. Es la segunda semana seguida de mínimos: la W48 cerró con 337, y en noviembre el radar llegó a marcar 1.198 en siete días.
 
-El número redondo importa menos que dónde se sienta la caída. Cuando abres el detalle aparece lo interesante: el mercado no se frenó parejo. **La compraventa se desplomó un 39% y el alquiler subió un 2%.**
+El número redondo importa menos que dónde se sienta la caída. Cuando abres el detalle aparece lo interesante: el mercado no se frenó parejo. **La compraventa se desplomó un 45% y el alquiler aguantó.**
 
 ## Los números de la semana
 
@@ -25,17 +25,23 @@ Repartidos por operación, los pedidos ponderados quedan así:
 
 | Operación | W48 | W49 | Variación |
 |---|---|---|---|
-| Alquiler | 165 | 168 | +2% |
-| Anticrético | 35 | 42 | +18% |
-| Venta | 94 | 58 | −39% |
+| Alquiler | 170 | 168 | −1% |
+| Anticrético | 41 | 42 | +2% |
+| Venta | 104 | 58 | −45% |
 
-La casa en venta pasó de 51 a 27 pedidos, el departamento en venta de 31 a 19. Mientras tanto, el departamento en alquiler (76 pedidos) superó por primera vez a la casa en alquiler (63) como lo más buscado de la semana. Lectura directa: la gente sigue necesitando dónde vivir, pero cada vez menos puede comprarlo.
+La casa en venta pasó de 52 a 27 pedidos, el departamento en venta de 39 a 19. Mientras tanto, el departamento en alquiler (76 pedidos) superó por primera vez a la casa en alquiler (63) como lo más buscado de la semana. Lectura directa: la gente sigue necesitando dónde vivir, pero cada vez menos puede comprarlo.
 
-La geografía también se concentró. La zona Norte juntó 138 de los 274 pedidos, la mitad de la demanda declarada de la ciudad. Equipetrol sumó 36 más, casi todo alquiler de departamentos. Urubó, el enclave premium, cayó de 20 a 11. Las Palmas pasó de 11 a 2.
+La geografía también se concentró. La zona Norte juntó 138 de los 274 pedidos, la mitad de la demanda declarada de la ciudad. Equipetrol sumó 36 más, casi todo alquiler de departamentos. Urubó, el enclave premium, cayó de 20 a 11. Las Palmas pasó de 13 a 2.
 
 El dato raro del radar fue el **terreno en alquiler**: de 1 a 6.5 pedidos en el Norte, +550%. Es el reverso de la anomalía de la semana pasada (el galpón en alquiler, que esta semana volvió a su ritmo normal). Quien no puede comprar tierra, la arrienda. La oficina en alquiler también duplicó su ritmo, mientras el local comercial desapareció del radar por debajo del umbral de publicación.
 
 En presupuestos, las medianas del alquiler no se movieron (casa en el Norte: 684 dólares al mes). En la venta, el techo sí bajó: el percentil 75 del departamento en venta en el Norte pasó de 130 mil a 100 mil dólares. Quien todavía busca comprar apunta a lo barato.
+
+## Lo que salió del aire
+
+Los pedidos en los grupos son solo la mitad de la foto. La otra mitad la pone el portal: esta semana **1.412 avisos salieron de publicación** en el área urbana —en su mayoría vendidos o alquilados, también retiros y avisos vencidos— contra apenas 367 captaciones nuevas. Una semana normal mueve entre 300 y 1.100 bajas; la anterior además tuvo un hueco de rastreo, así que parte del número arrastra rezago acumulado. Aun con ese descuento, la señal es fuerte: la oferta se vació casi cuatro veces más rápido de lo que se reponía.
+
+El detalle empeora donde la demanda grita más fuerte. De los avisos que salieron, 1.005 eran de venta y 398 de alquiler. Y por zona, el Norte —donde vive la mitad de la demanda declarada— perdió 394 avisos y ganó solo 37; Equipetrol perdió 177 y ganó 28; Urubó perdió 130 y ganó 14. La gente pide alquilar en el Norte justo cuando el Norte se está vaciando: esa presión no se ve en los grupos, se ve cruzando los dos datos.
 
 ## El país detrás del radar
 
