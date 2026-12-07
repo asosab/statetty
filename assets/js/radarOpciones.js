@@ -108,11 +108,14 @@
         return z.nombre + '<br/>Semana: ' + fmtN(z.n7d) + '<br/>Ritmo 30d: ' + fmtN(z.tasaSem30d) + '/sem';
       } };
     o.grid = { left: 8, right: 30, top: 30, bottom: 8, containLabel: true };
-    o.xAxis = { type: 'value', name: 'pedidos/sem', splitLine: { lineStyle: { color: '#e2e8f0' } } };
+    o.xAxis = { type: 'value', min: 0, name: 'pedidos/sem', splitLine: { lineStyle: { color: '#e2e8f0' } } };
     o.yAxis = { type: 'category', inverse: true, data: zonas.map(function (z) { return z.nombre; }),
       axisLabel: { color: PALETA.texto, fontSize: 12 } };
     o.series = [{
       type: 'custom',
+      // Sin encode, el eje X tomaría la dimensión 0 (índice de fila) para su
+      // escala y los dumbbells quedarían fuera del área de dibujo.
+      encode: { x: [1, 2], y: 0 },
       renderItem: function (params, api) {
         var y = api.coord([0, api.value(0)])[1];
         var x1 = api.coord([api.value(1), api.value(0)])[0];
