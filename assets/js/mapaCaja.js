@@ -85,7 +85,8 @@
   // al ver la clase .min. El estado se persiste como el de los otros iconos.
   function slotBaseX() {
     var ubx = document.getElementById('stt-ubx-btn');
-    return (ubx && ubx.offsetParent !== null) ? 66 : 12;
+    // offsetParent da null en elementos fixed: el chequeo de render es offsetWidth.
+    return (ubx && ubx.offsetWidth) ? 66 : 12;
   }
 
   function reubicarMin() {

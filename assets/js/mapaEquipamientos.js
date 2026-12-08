@@ -433,7 +433,9 @@
     movilBox.appendChild(btnIcono);
     document.body.appendChild(movilBox);
     cajaObs = new MutationObserver(function () { evaluarModoMovil(); });
-    cajaObs.observe(cajaEl, { attributes: true, attributeFilter: ['class'] });
+    // 'style' además de 'class': al minimizar, el left del icono de la caja
+    // lo fija mapaCaja en línea y puede moverse si aparece #stt-ubx-btn.
+    cajaObs.observe(cajaEl, { attributes: true, attributeFilter: ['class', 'style'] });
     cajaEl.addEventListener('click', function () {
       if (modoMovil && eqAbiertas) cerrarEqMovil();
     });

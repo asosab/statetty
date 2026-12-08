@@ -1738,7 +1738,9 @@
     // (fijarAbajo): ambos cambian su className → observer. Click en la caja
     // o su regreso al centro también repliega el panel a icono.
     cajaObs = new MutationObserver(function () { evaluarModoMovil(); });
-    cajaObs.observe(cajaEl, { attributes: true, attributeFilter: ['class'] });
+    // 'style' además de 'class': al minimizar, el left del icono de la caja
+    // lo fija mapaCaja en línea y puede moverse si aparece #stt-ubx-btn.
+    cajaObs.observe(cajaEl, { attributes: true, attributeFilter: ['class', 'style'] });
     cajaEl.addEventListener('click', function () {
       if (modoMovil && capasAbiertas) cerrarCapasMovil();
     });
