@@ -365,6 +365,16 @@
   function posicionarMovil() {
     if (!movilBox || !cajaEl) return;
     var r = cajaEl.getBoundingClientRect();
+    // Caja minimizada a icono: la fila baja a la base (misma línea que
+    // #stt-ubx-btn) y este icono va dos ranuras a la derecha del de la
+    // caja (detrás del de capas). Se lee el left fijado por mapaCaja.
+    if (cajaEl.classList.contains('min')) {
+      var bx = parseFloat(cajaEl.style.left);
+      if (isNaN(bx)) bx = Math.max(8, r.left);
+      movilBox.style.bottom = '14px';
+      movilBox.style.left = (bx + 104) + 'px';
+      return;
+    }
     movilBox.style.bottom = Math.max(8, window.innerHeight - r.top + 10) + 'px';
     movilBox.style.left = Math.max(8, r.left) + 52 + 'px';   // a la derecha del icono 🗂️ (44 px + 8)
   }

@@ -398,7 +398,9 @@ permalink: /manual/
       <div class="grid">
         <div class="card"><h4>Buscar desde la portada</h4><p>La home <a class="cmd" href="https://statetty.com/" target="_blank" rel="noopener">statetty.com</a> ya es el mapa:
         escribe lo que buscas o <a href="#dibujar-zona">dibuja la zona</a> y mira los resultados
-        públicos, sin pedirte nada.</p></div>
+        públicos, sin pedirte nada. Si la caja de búsqueda te tapa el mapa —pasa en pantallas
+        chicas—, la ✕ de su esquina la pliega en un icono 🔍 que se suma a la fila de abajo a la
+        izquierda; un toque sobre ese icono la devuelve.</p></div>
         <div class="card"><h4>Ver una ficha de inmueble</h4><p>Cada inmueble tiene una página pública en
         <a class="cmd" href="https://statetty.com/inmueble/:id" target="_blank" rel="noopener">statetty.com/inmueble/:id</a> con toda su información.</p></div>
         <div class="card"><h4>Enviar una consulta</h4><p>Completa nombre, correo, teléfono y tu mensaje;

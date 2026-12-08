@@ -27,6 +27,8 @@
   var _busquedaActiva = null; // handle del stream en curso: se cancela al re-buscar
   var slotAvatar = null;     // #avatar-flotante: refugio de la foto cuando sube el header
   var avatarObserver = null;
+  var minimizada = false;    // caja plegada a icono circular en la base-izquierda
+  var ubxObs = null;         // vigila la aparición tardía de #stt-ubx-btn (admin)
 
   function avisar(txt, esError) {
     if (!estado) return;
@@ -37,7 +39,7 @@
   function colocarCaja() {
     var m = window.map;
     var z = m ? m.getZoom() : zoomRef;
-    caja.className = (cajaFija || z > zoomRef) ? 'abajo' : '';
+    caja.className = ((cajaFija || z > zoomRef) ? 'abajo' : '') + (minimizada ? ' min' : '');
     if (!headerOculto && z > zoomRef) headerOculto = true;
     else if (headerOculto && z <= zoomRef - MARGEN_HEADER) headerOculto = false;
     if (document.body) document.body.classList.toggle('header-oculto', headerOculto);
@@ -73,6 +75,44 @@
   }
 
   function fijarAbajo() { cajaFija = true; colocarCaja(); }
+
+  // ── minimizar ─────────────────────────────────────────────────────────
+  // La caja se pliega a un icono circular 🔍 en la fila de la base-izquierda:
+  // si existe #stt-ubx-btn (utilbox del admin, left:14px, 44px de ancho) la
+  // fila arranca a su derecha (66px); si no, se pega a la izquierda (12px,
+  // la base de los iconos flotantes). A su derecha van capas (r.left+52) y
+  // equipamientos (r.left+104): los posicionan mapaCapas/mapaEquipamientos
+  // al ver la clase .min. El estado se persiste como el de los otros iconos.
+  function slotBaseX() {
+    var ubx = document.getElementById('stt-ubx-btn');
+    return (ubx && ubx.offsetParent !== null) ? 66 : 12;
+  }
+
+  function reubicarMin() {
+    if (minimizada && caja) caja.style.left = slotBaseX() + 'px';
+  }
+
+  function vigilarUbx() {
+    if (ubxObs || typeof MutationObserver !== 'function' || !document.body) return;
+    ubxObs = new MutationObserver(function () { reubicarMin(); });
+    ubxObs.observe(document.body, { childList: true });
+  }
+
+  function setMin(v) {
+    minimizada = !!v;
+    if (!caja) return;
+    if (minimizada) {
+      caja.style.left = slotBaseX() + 'px';
+      caja.title = 'Abrir el buscador';
+      vigilarUbx();
+    } else {
+      caja.style.left = '';
+      caja.title = '';
+      if (ubxObs) { ubxObs.disconnect(); ubxObs = null; }
+    }
+    colocarCaja();
+    try { localStorage.setItem('stt-caja-min', minimizada ? '1' : '0'); } catch (e) {}
+  }
 
   // Un painter (renderMap / pintar) avisa el zoom que dejó su encuadre
   // automático, para que ese salto programático no cuente como zoom del usuario.
@@ -307,6 +347,17 @@
     slotAvatar = opts.slotAvatar || document.getElementById('avatar-flotante');
     observarAvatar();
     reubicarAvatar();
+
+    // Minimizar a icono: [x] de la esquina pliega; click en el icono
+    // restaura. El estado guardado se reanuda al cargar.
+    var btnMin = opts.btnMin || document.getElementById('btn-min-caja');
+    if (btnMin) btnMin.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setMin(true);
+    });
+    caja.addEventListener('click', function () { if (minimizada) setMin(false); });
+    window.addEventListener('resize', reubicarMin);
+    try { if (localStorage.getItem('stt-caja-min') === '1') setMin(true); } catch (e) {}
 
     // Figuras: un solo stack, compartido con el resto de la página.
     if (window.STT_FIGURAS) {

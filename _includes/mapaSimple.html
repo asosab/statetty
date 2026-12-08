@@ -61,10 +61,34 @@
     z-index: 1100; width: min(92vw, 520px); background: #fff;
     border-radius: 12px; padding: 14px;
     box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
-    transition: top .5s ease, transform .5s ease;
+    transition: top .5s ease, transform .5s ease, left .5s ease,
+                width .5s ease, height .5s ease, border-radius .5s ease;
   }
   #caja.abajo { top: calc(100% - 28px); transform: translate(-50%, -100%); }
   @media (prefers-reduced-motion: reduce) { #caja { transition: none; } }
+
+  /* Minimizar: [x] chico en la esquina sup. der. Con .min la caja es un
+     icono circular en la fila de la base-izquierda (misma línea que
+     #stt-ubx-btn y los iconos de capas/equipamientos); mapaCaja.js fija
+     su `left` según haya ubx o no y los otros iconos se alinean a su
+     derecha sin solaparla. Click en el icono restaura. */
+  #btn-min-caja {
+    position: absolute; top: -9px; right: -9px; width: 22px; height: 22px;
+    padding: 0; border: 1px solid #cfe9f5; border-radius: 50%; cursor: pointer;
+    background: #e8f7fd; color: #04364a; font-size: 12px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+  }
+  #btn-min-caja:hover { background: #d2f0fb; }
+  .caja-min-icono { display: none; font-size: 20px; line-height: 1; }
+  #caja.min {
+    top: calc(100% - 58px); transform: none;
+    width: 44px; height: 44px; padding: 0; border-radius: 50%;
+    overflow: hidden; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #caja.min > form, #caja.min > #estado, #caja.min > #btn-min-caja { display: none; }
+  #caja.min .caja-min-icono { display: block; }
   #caja form { display: flex; gap: 8px; }
   #caja input {
     flex: 1; min-width: 0; padding: 10px 12px; font-size: 1rem;
@@ -312,6 +336,8 @@
 <div id="avatar-flotante" hidden></div>
 
 <div id="caja">
+  <button type="button" id="btn-min-caja" title="Minimizar" aria-label="Minimizar el buscador">✕</button>
+  <span class="caja-min-icono" aria-hidden="true">🔍</span>
   <form id="form-buscar" autocomplete="off">
     <input type="text" id="texto" name="texto" placeholder="escribe lo que estás buscando" aria-label="Qué inmueble estás buscando">
     <button type="button" class="herr" id="btn-lapiz" aria-pressed="false" title="Dibujar un polígono" aria-label="Dibujar un polígono">
@@ -343,7 +369,7 @@
 <script src="/assets/js/inmueblesPdf.js?v=9"></script>
 <script src="/assets/js/acm.js?v=5"></script>
 <script src="/assets/js/mapaAgente.js?v=12"></script>
-<script src="/assets/js/mapaCaja.js?v=6"></script>
+<script src="/assets/js/mapaCaja.js?v=7"></script>
 <!-- cajaAsistente.js: lo que no es búsqueda de inmueble va al autorespondedor; respuestas en globos bajo #caja -->
 <script src="/assets/js/cajaAsistente.js?v=3"></script>
 <script src="/assets/js/mapa.js?v=56"></script>
@@ -356,9 +382,9 @@
 <!-- h3-js: capa de demanda WA dibuja celdas por su índice (sin lat/lng del servidor) -->
 <script src="https://cdn.jsdelivr.net/npm/h3-js@4.4.0/dist/h3-js.umd.js"></script>
 <!-- mapaCapas.js: toolbox de capas abajo-izquierda (tipo de mapa, ruido, rutas) -->
-<script src="/assets/js/mapaCapas.js?v=26"></script>
+<script src="/assets/js/mapaCapas.js?v=27"></script>
 <!-- mapaEquipamientos.js: segundo icono junto a Capas (aparcamientos, escuelas…) -->
-<script src="/assets/js/mapaEquipamientos.js?v=8"></script>
+<script src="/assets/js/mapaEquipamientos.js?v=9"></script>
 <!-- menuIcons.js: colapsa headers inactivos a solo ícono cuando una sección está abierta -->
 <script src="/assets/js/menuIcons.js?v=5"></script>
 <script>
