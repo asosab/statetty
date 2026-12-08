@@ -25,6 +25,7 @@
   // Nombre visible por slug (fallback: slug capitalizado).
   var NOMBRES = {
     aparcamiento: 'Aparcamientos',
+    guarderia: 'Guarderías y nidos',
     escuela: 'Escuelas',
     universidad: 'Universidades',
     farmacia: 'Farmacias',
@@ -48,6 +49,7 @@
   // Emoji por categoría (los pines del mapa) — 📍 si no hay definido.
   var EMOJIS = {
     aparcamiento: '🅿️',
+    guarderia: '🧸',
     escuela: '🏫',
     universidad: '🎓',
     farmacia: '💊',
@@ -102,6 +104,7 @@
   // Nombre en singular para la caja informativa (fallback: slug capitalizado).
   var TIPOS = {
     aparcamiento: 'Aparcamiento',
+    guarderia: 'Guardería / nido',
     escuela: 'Escuela',
     universidad: 'Universidad',
     farmacia: 'Farmacia',
