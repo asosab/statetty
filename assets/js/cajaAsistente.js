@@ -14,6 +14,9 @@
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
   function pareceBusqueda(t) {
+    // Un URL va directo a la búsqueda normal: el backend resuelve el inmueble
+    // por URL (y encola la actualización si el usuario tiene permiso).
+    if (/https?:\/\//i.test(t)) return true;
     t = ' ' + norm(t) + ' ';
     var nTipo = TIPOS.some(function (w) { return t.indexOf(' ' + w) > -1; });
     var nNeg = NEGOCIO.some(function (w) { return t.indexOf(w) > -1; });

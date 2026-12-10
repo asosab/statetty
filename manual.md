@@ -401,7 +401,10 @@ permalink: /manual/
         escribe lo que buscas o <a href="#dibujar-zona">dibuja la zona</a> y mira los resultados
         públicos, sin pedirte nada. Si la caja de búsqueda te tapa el mapa —pasa en pantallas
         chicas—, la ✕ de su esquina la pliega en un icono 🔍 que se suma a la fila de abajo a la
-        izquierda; un toque sobre ese icono la devuelve.</p></div>
+        izquierda; un toque sobre ese icono la devuelve.</p>
+        <p>También acepta el enlace de una publicación: pega el URL del inmueble en la misma caja
+        y, si ya está en la base de datos, lo ves marcado en el mapa al instante. Si no existe te
+        lo dice, y usuarios con permiso disparan la actualización de esa publicación.</p></div>
         <div class="card"><h4>Ver una ficha de inmueble</h4><p>Cada inmueble tiene una página pública en
         <a class="cmd" href="https://statetty.com/inmueble/:id" target="_blank" rel="noopener">statetty.com/inmueble/:id</a> con toda su información.</p></div>
         <div class="card"><h4>Enviar una consulta</h4><p>Completa nombre, correo, teléfono y tu mensaje;

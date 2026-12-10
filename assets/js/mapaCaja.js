@@ -311,7 +311,7 @@
       var pintados = esAgente()
         ? pintarAgente(res.data.resultados)
         : (window.STT_MAPA_PUBLICO ? window.STT_MAPA_PUBLICO.pintar(res.data.resultados) : 0);
-      if (!tot) { avisar('Sin resultados. Probá con menos filtros u otra zona.', true); return; }
+      if (!tot) { avisar((res.data.avisos && res.data.avisos[0]) || 'Sin resultados. Probá con menos filtros u otra zona.', true); return; }
       // El formulario "Buscar Inmuebles" del toolbox (#fndInm-section) pasa a
       // reflejar la búsqueda recién hecha (solo modo agente): se vacía y se le
       // escriben los filtros del resultado, para ajustarlos y re-buscar desde ahí.
@@ -325,7 +325,8 @@
         avisar(tot + (tot === 1 ? ' inmueble encontrado' : ' inmuebles encontrados') + ', pero el mapa no pudo pintarlos.', true);
         return;
       }
-      avisar(tot + (tot === 1 ? ' inmueble encontrado' : ' inmuebles encontrados'), false);
+      avisar(tot + (tot === 1 ? ' inmueble encontrado' : ' inmuebles encontrados')
+        + (res.data.avisos && res.data.avisos.length ? '. ' + res.data.avisos.join(' ') : ''), false);
     }).catch(function (e) {
       console.log('[Statetty] [error] buscar:', e && e.message ? e.message : e);
       avisar('Falló la búsqueda. Revisá tu conexión e intentá de nuevo.', true);
