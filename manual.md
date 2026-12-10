@@ -333,6 +333,7 @@ permalink: /manual/
       <li class="item"><a href="#actualizar-datos">Actualizar mis datos</a></li>
       <li class="item"><a href="#mas-tiempo">Adquirir más tiempo de uso</a></li>
       <li class="item"><a href="#codigo-regalo">Canjear un código de regalo</a></li>
+      <li class="item"><a href="#confianza">Nivel de confianza</a></li>
       <li class="item" data-adm hidden><a href="#codigos-admin">Códigos de regalo: admin</a></li>
     </ol>
 
@@ -617,7 +618,8 @@ permalink: /manual/
         activo, 🟡 activo publicado hace más de un año, 🔴 inactivo). Al abrirlo tienes botones para
         seleccionarlo o quitarlo de la selección, ver sus fotos en pantalla completa, abrir su página
         oficial o su ficha de Statetty, copiarla para WhatsApp y contactar al agente. Los usuarios con
-        confianza máxima ven además "Desactivar inmueble", que lo marca como inactivo.</p></div>
+        <a href="#confianza">confianza máxima</a> ven además "Desactivar inmueble", que lo marca como
+        inactivo.</p></div>
       </div>
       <p class="plat plat-tg">Desde Telegram no editas los resultados directamente: el bot te entrega el
       enlace al mismo mapa y una hoja de cálculo, y desde ahí abres la vista web para filtrar, comparar o
@@ -1012,6 +1014,32 @@ permalink: /manual/
       </div>
     </section>
 
+    <!-- ============ CONFIANZA ============ -->
+    <section id="confianza">
+      <span class="kicker">MI CUENTA</span>
+      <h2>Nivel de confianza</h2>
+      <div class="reqs"><span class="reqs-label">REQUISITOS</span>
+        <a class="req-chip" href="#crear-cuenta">Tener una cuenta creada</a>
+      </div>
+      <p class="lede">Tu cuenta lleva un nivel de confianza: un número que empieza en 1 para todos y
+      que el equipo de Statetty sube a mano en las cuentas que conoce. No se compra ni se pide por
+      formulario; cuando te lo asignan, aparecen funciones nuevas sin que tengas que hacer nada.</p>
+      <div class="grid">
+        <div class="card"><h4>Qué habilita hoy</h4><p>Con confianza 10, la caja de información que se
+        abre al tocar un pin del mapa suma el botón "Desactivar inmueble". Sirve para dar de baja, con
+        su fecha, un aviso que ya comprobaste que no está disponible: le escribiste al captador y te
+        dijo que se alquiló o se vendió. El inmueble sale del mapa y de las búsquedas para todos.</p></div>
+        <div class="card"><h4>Dos reglas de uso</h4><p>Úsalo solo con la baja comprobada, nunca porque
+        el aviso no te convenza; el botón pide confirmación antes de actuar. Y cada desactivación queda
+        registrada con la cuenta que la hizo, sin vuelta atrás desde la web.</p></div>
+        <div class="card"><h4>Si no ves el botón</h4><p>Tu cuenta sigue en el nivel normal y nada
+        cambia: los inmuebles se desactivan solos cuando el rastreador detecta que la página origen
+        dejó de existir.</p></div>
+      </div>
+      <div class="note">El nivel de confianza es un experimento abierto: a medida que madure puede
+      habilitar otras acciones en la plataforma.</div>
+    </section>
+
     <!-- ============ ADMIN (oculto hasta verificar sesión admin) ============ -->
     <section id="codigos-admin" data-adm hidden>
       <span class="kicker">ADMINISTRACIÓN</span>
@@ -1160,6 +1188,12 @@ permalink: /manual/
         teléfonos. Ver <a href="#ver-radar">Ver el radar de demanda de la semana</a>.</p>
       </details>
       <details>
+        <summary>¿Qué es el nivel de confianza y cómo se consigue?</summary>
+        <p>Es un número interno de tu cuenta, 1 por defecto, que el equipo sube a las cuentas de
+        confianza comprobada. Hoy habilita el botón "Desactivar inmueble" en los pines del mapa.
+        Ver <a href="#confianza">Nivel de confianza</a>.</p>
+      </details>
+      <details>
         <summary>¿Qué pasa si se me acaba el tiempo de uso?</summary>
         <p>Puedes adquirir más desde la web (menú de usuario → "Adquirir tiempo", con QR y comprobante) o
         desde el bot de Telegram eligiendo un plan (2, 30, 90 o 180 días), con QR, la pasarela integrada o
@@ -1171,6 +1205,7 @@ permalink: /manual/
         <tr><td>Buscar inmuebles</td><td class="yes">Sí</td><td class="yes">Sí</td></tr>
         <tr><td>Dibujar la zona de búsqueda</td><td class="yes">Sí</td><td class="no">Radio y coordenadas</td></tr>
         <tr><td>Mapa, selección y PDF</td><td class="yes">Sí</td><td class="no">Solo enlace al mapa</td></tr>
+        <tr><td>Desactivar un inmueble (confianza 10)</td><td class="yes">Sí</td><td class="no">No</td></tr>
         <tr><td>Capas: ruido, micros, división administrativa, clima, nivel socioeconómico, demanda WhatsApp, equipamientos</td><td class="yes">Sí</td><td class="no">No</td></tr>
         <tr><td>Estimar valor (ACM)</td><td class="yes">Sí</td><td class="no">No</td></tr>
         <tr><td>Publicar inmuebles propios</td><td class="yes">Sí</td><td class="no">No</td></tr>
@@ -1211,6 +1246,7 @@ permalink: /manual/
     {title:"Actualizar mis datos", id:"actualizar-datos", kw:"perfil datos editar cambiar información"},
     {title:"Adquirir más tiempo de uso", id:"mas-tiempo", kw:"pagar plan suscripción tiempo qr abonar"},
     {title:"Canjear un código de regalo", id:"codigo-regalo", kw:"código regalo promocional canjear cupón qr enlace invitación días gratis geovalla zona"},
+    {title:"Nivel de confianza", id:"confianza", kw:"confianza nivel permisos privilegios desactivar inmueble dar de baja cuenta confiable"},
     {title:"Códigos de regalo: administración", id:"codigos-admin", adm:true, kw:"admin dashboard códigos regalo crear cupo geovalla shortlink qr flujo"},
     {title:"Hablar con el asistente", id:"asistentes", kw:"igor buddy asistente chatbot ia"},
     {title:"Preguntas frecuentes", id:"soporte", kw:"faq ayuda dudas soporte reporte reportar botón cámara problema error contactar video whatsapp"}
