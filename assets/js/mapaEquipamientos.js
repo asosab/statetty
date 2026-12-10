@@ -283,6 +283,7 @@
     var lab = document.createElement('label');
     var chk = document.createElement('input');
     chk.type = 'checkbox';
+    chk.setAttribute('data-cat', slug);
     chk.checked = !!activas[slug];
     chk.addEventListener('change', function () {
       activas[slug] = chk.checked;
@@ -303,6 +304,23 @@
     catsActivas().forEach(function (slug) {
       if (!vistos[slug]) agregarCheckbox({ categoria: slug, n: 0 });
     });
+  }
+
+  // Marca/desmarca todas las categorías de la lista en una sola pasada:
+  // un solo repintar (y por tanto una sola petición al endpoint).
+  function marcarTodas(v) {
+    if (!listaBox) return;
+    var chks = listaBox.querySelectorAll('input[type=checkbox][data-cat]');
+    if (v) {
+      chks.forEach(function (chk) {
+        chk.checked = true;
+        activas[chk.getAttribute('data-cat')] = true;
+      });
+    } else {
+      activas = {};
+      chks.forEach(function (chk) { chk.checked = false; });
+    }
+    repintar();
   }
 
   // Visibilidad del panel entero: en una ciudad sin equipamientos no se
@@ -462,6 +480,10 @@
       '.stt-equip-tit{font-weight:700;margin-bottom:4px;display:flex;align-items:center;' +
         'justify-content:space-between;gap:10px;}' +
       '.stt-equip label{display:flex;align-items:center;gap:6px;margin:2px 0;cursor:pointer;}' +
+      '.stt-equip-acc{display:flex;gap:8px;margin:0 0 5px;}' +
+      '.stt-equip-acc button{border:1px solid #cfe9f5;background:#fff;color:#074f66;' +
+        'border-radius:6px;font-size:11px;padding:3px 8px;cursor:pointer;line-height:1.3;}' +
+      '.stt-equip-acc button:hover{background:#eaf6fb;}' +
       '.stt-equip-estado{margin-top:6px;font-size:11px;color:#074f66;line-height:1.4;min-height:1em;}' +
       '.stt-equip-estado.error{color:#b3261e;}' +
       '.stt-equip-cerrar{display:none;border:0;background:none;color:#04364a;' +
@@ -504,11 +526,17 @@
       '<div class="stt-equip-tit"><span>🏙️ Equipamientos</span>' +
         '<button type="button" class="stt-equip-cerrar" id="stt-equip-cerrar" ' +
           'title="Cerrar" aria-label="Cerrar equipamientos">✕</button></div>' +
+      '<div class="stt-equip-acc">' +
+        '<button type="button" id="stt-equip-todas">Seleccionar todos</button>' +
+        '<button type="button" id="stt-equip-ninguna">Desmarcar todos</button>' +
+      '</div>' +
       '<div id="stt-equip-lista"></div>' +
       '<div class="stt-equip-estado" id="stt-equip-estado"></div>';
     listaBox = panelEq.querySelector('#stt-equip-lista');
     estEq = panelEq.querySelector('#stt-equip-estado');
     panelEq.querySelector('#stt-equip-cerrar').addEventListener('click', cerrarEqMovil);
+    panelEq.querySelector('#stt-equip-todas').addEventListener('click', function () { marcarTodas(true); });
+    panelEq.querySelector('#stt-equip-ninguna').addEventListener('click', function () { marcarTodas(false); });
     // Vive en un contenedor propio flotante (el mapa no lo aloja como control);
     // iniciarModoMovil → evaluarModoMovil lo muda a movilBox.
   }

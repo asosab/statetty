@@ -668,7 +668,9 @@ permalink: /manual/
       en la pantalla del celular.</p>
       <p>El segundo icono, 🏙️, abre <strong>Equipamientos</strong>: marca las categorías que quieras ver
       (salud, educación, seguridad, cultura, deporte, esparcimiento, abastecimiento, transporte,
-      aparcamientos, guarderías, escuelas, universidades) y aparecen como pines con su emoji. Al tocar uno ves su nombre, el tipo de lugar
+      aparcamientos, guarderías, escuelas, universidades) y aparecen como pines con su emoji.
+      Arriba de la lista hay dos atajos: "Seleccionar todos" enciende todas las categorías de una
+      vez y "Desmarcar todos" las apaga. Al tocar uno ves su nombre, el tipo de lugar
       y, cuando el dato existe, dirección, barrio y distrito. Los puntos que vienen de Google Maps
       llevan además su ranking: la puntuación ponderada de Statetty junto a la nota y las reseñas.
       Los de la Guía Urbana municipal (más de cinco mil lugares oficiales) no tienen estrellas pero
