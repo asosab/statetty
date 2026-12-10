@@ -69,6 +69,7 @@
         { label: 'Mis inmuebles', href: 'https://statetty.com/inmueble/registro' },
         { label: 'Mis datos', href: 'https://statetty.com/registro' },
         { label: 'Mapa', href: 'https://statetty.com/' },
+        { label: 'Radar de requerimientos', href: 'https://statetty.com/radar/' },
         { label: 'Acortador', href: 'https://statetty.com/shortlinks', superuser: true },
         { label: 'Manual de usuario', href: 'https://statetty.com/manual', target: 'manual-statetty' },
         { label: 'Adquirir tiempo', action: 'stt-open-checkout' }
