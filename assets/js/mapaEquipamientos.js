@@ -345,9 +345,6 @@
       if (miPet !== catsPet) return;
       var cats = (d && d.categorias) || [];
       if (!cats.length) { aplicarCobertura([]); return; }
-      var slugs = {};
-      cats.forEach(function (x) { slugs[x.categoria] = true; });
-      BASE_CATS.forEach(function (b) { if (!slugs[b.categoria]) cats.unshift(b); });
       aplicarCobertura(cats);
     }).catch(function () {
       if (miPet !== catsPet) return;
