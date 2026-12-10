@@ -135,7 +135,7 @@ GitHub Actions (`.github/workflows/jekyll.yml`):
 | `favicon.html`        | Favicons                                   |
 | `header.html`         | Barra de navegación principal              |
 | `headerb.html`        | Variante de navegación                     |
-| `headerp.html`        | Variante de navegación                     |
+| `headerp.html`        | Variante de navegación (sin uso — `defaultp` usa `header.html`) |
 | `headG.html`          | Head para gráficas                         |
 | `headMaps.html`       | Head para mapas                            |
 | `inicio.html`         | Hero section con CTA                       |
