@@ -404,7 +404,8 @@ permalink: /manual/
         izquierda; un toque sobre ese icono la devuelve.</p>
         <p>También acepta el enlace de una publicación: pega el URL del inmueble en la misma caja
         y, si ya está en la base de datos, lo ves marcado en el mapa al instante. Si no existe te
-        lo dice, y usuarios con permiso disparan la actualización de esa publicación.</p></div>
+        lo dice, y usuarios con permiso disparan la actualización de esa publicación.</p>
+        <figure><img src="/assets/images/manual/url-mapa.jpg" alt="Caja de búsqueda del mapa con un URL pegado y el inmueble encontrado marcado con un pin" loading="lazy"><figcaption>El URL pegado en la caja del mapa: el inmueble aparece marcado al instante</figcaption></figure></div>
         <div class="card"><h4>Ver una ficha de inmueble</h4><p>Cada inmueble tiene una página pública en
         <a class="cmd" href="https://statetty.com/inmueble/:id" target="_blank" rel="noopener">statetty.com/inmueble/:id</a> con toda su información.</p></div>
         <div class="card"><h4>Enviar una consulta</h4><p>Completa nombre, correo, teléfono y tu mensaje;
@@ -524,7 +525,9 @@ permalink: /manual/
           palabras que debe excluir, separadas por coma. La exclusión trae "infocasas" por defecto;
           bórrala si quieres verlos.</p></div>
           <div class="card"><h4>🔗 Búsqueda por URL</h4><p>Pega la URL de un inmueble y ese campo manda
-          solo: el resto del formulario se ignora y lo busca tal cual, esté activo o inactivo.</p></div>
+          solo: el resto del formulario se ignora y lo busca tal cual, esté activo o inactivo. Si tu
+          cuenta está activa también encola su actualización con lo último del sitio de origen.</p>
+          <figure><img src="/assets/images/manual/url-formulario.jpg" alt="Grupo Búsqueda por URL del buscador con el campo URL del inmueble completado" loading="lazy"><figcaption>El campo «Búsqueda por URL» del formulario Buscar inmuebles</figcaption></figure></div>
         </div>
         <p>Si <a href="#dibujar-zona">dibujaste una zona en el mapa</a>, el área dibujada manda sobre la
         ubicación y el radio del filtro.</p>
@@ -566,6 +569,11 @@ permalink: /manual/
         <p>Para lanzar la búsqueda, usa el botón correspondiente o simplemente escríbele al bot algo como
         <em>"ponte a buscar"</em> o <em>"búscalo"</em>. La búsqueda corre en segundo plano y el bot te
         responde con el mapa, los enlaces y una hoja de cálculo con los resultados.</p>
+        <p>También puedes mandarle el enlace de una publicación tal cual: si el bot reconoce el URL de
+        un inmueble, lo encola, le hace el webscraping de actualización y te avisa con un reporte —una
+        sola actualización a la vez y sin repetir la misma publicación dentro de 5 minutos. Con cuenta
+        activa basta; sin cuenta, si el inmueble ya estaba cargado te lo muestra igual.</p>
+        <figure><img src="/assets/images/manual/url-telegram.jpg" alt="Chat de Telegram con el URL enviado, el aviso de posición en la cola y el reporte de actualización" loading="lazy"><figcaption>El URL enviado al bot: la cola lo procesa y reporta al terminar</figcaption></figure>
         <p>El botón con el ícono de advertencia vacía el primer espacio de búsqueda si quieres empezar de
         cero.</p>
       </div>
@@ -1234,7 +1242,7 @@ permalink: /manual/
   // Índice de búsqueda del manual
   var searchIndex = [
     {title:"Qué es Statetty", id:"que-es", kw:"introducción presentación empezar"},
-    {title:"Explorar sin crear una cuenta", id:"sin-cuenta", kw:"anónimo visitante sin registro sin login"},
+    {title:"Explorar sin crear una cuenta", id:"sin-cuenta", kw:"anónimo visitante sin registro sin login url link enlace"},
     {title:"Crear mi cuenta", id:"crear-cuenta", kw:"registro registrarme signup cuenta nueva"},
     {title:"Iniciar sesión y vincular Web + Telegram", id:"iniciar-sesion", kw:"login entrar sesión vincular correo magic link"},
     {title:"Buscar inmuebles según mis filtros", id:"buscar-inmuebles", kw:"comprar filtros buscar propiedades búsqueda copiar pegar compartir url"},
