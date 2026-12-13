@@ -13,7 +13,9 @@ published: true
 
 ![Mapa del GVI medio por celda H3 en Lima Metropolitana y Callao: los hexágonos verdes se concentran en San Isidro, Miraflores y La Molina mientras la periferia queda en morado oscuro](/assets/images/posts/2026-12-14-indice-verde-lima-mapa.png)
 
-Este miércoles sale el capítulo 25 de Statetty Podcast, dedicado a este estudio.
+¿Sin tiempo para leer? Este estudio también es el capítulo 25 de [Statetty Podcast](https://open.spotify.com/episode/1FGD5iQOnzK4aacxDImiyP), que sale al aire este miércoles; suscríbete al newsletter aquí abajo y lo escuchas apenas salga:
+
+<iframe style="border-radius:8px" src="https://open.spotify.com/embed/episode/1FGD5iQOnzK4aacxDImiyP?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Podcast: El índice verde de Lima"></iframe>
 
 {% include nl-suscripcion.html %}
 
