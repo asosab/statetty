@@ -4,6 +4,10 @@ on:
   schedule:
     # Runs every Monday at 5 AM La Paz time (UTC-4) = 9 UTC
     - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   rebuild:
