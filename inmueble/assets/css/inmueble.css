@@ -266,6 +266,33 @@
   flex-shrink: 0;
 }
 
+/* ---- Asesor (Publicado por + badge RENAPSI) ---- */
+.inm-asesor {
+  color: #555;
+  font-size: .9rem;
+  margin: 6px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.inm-asesor-renapsi {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid #1a8f4c;
+  border-radius: 999px;
+  background: #e9f7ee;
+  color: #1a7a43;
+  font-size: .72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.inm-asesor-renapsi-off {
+  border-color: #b03030;
+  background: #fdeaea;
+  color: #b03030;
+}
+
 /* ---- Feature Grid ---- */
 .inm-features {
   display: grid;
