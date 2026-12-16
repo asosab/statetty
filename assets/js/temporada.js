@@ -8,6 +8,7 @@
 (function () {
   'use strict';
   var SS = 'stt_temporada_v1';
+  var TTL_MS = 60 * 1000; // revalida cada 60 s: la sessionStorage sobrevive al refresco
 
   function base() {
     var b = (window.STATETTY_CONFIG && window.STATETTY_CONFIG.WS_API_BASE) || 'https://api.statetty.com/api/';
@@ -61,13 +62,16 @@
     }
     try {
       var c = sessionStorage.getItem(SS);
-      if (c !== null) { cb(JSON.parse(c)); return; }
+      if (c !== null) {
+        var e0 = JSON.parse(c);
+        if (e0 && Date.now() - e0.ts < TTL_MS) { cb(e0.t); return; }
+      }
     } catch (e) { /* sin sessionStorage */ }
     fetch(base() + 'statetty/temporada')
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var t = (j && j.temporada) || null;
-        try { sessionStorage.setItem(SS, JSON.stringify(t)); } catch (e) { /* ok */ }
+        try { sessionStorage.setItem(SS, JSON.stringify({ ts: Date.now(), t: t })); } catch (e) { /* ok */ }
         cb(t);
       })
       .catch(function () { cb(null); });
