@@ -1033,7 +1033,8 @@
       if (!param || typeof param !== 'object') return;
       // Un slot vacío ( '{}' o solo con el defecto) se comporta como la
       // búsqueda de fábrica: blackList=infocasas.
-      if (esSlotVacio(jsonStr)) param = { blackList: BLACKLIST_DEFAULT };
+      var vacio = esSlotVacio(jsonStr);
+      if (vacio) param = { blackList: BLACKLIST_DEFAULT };
 
       var combined = document.getElementById('fndInm-latlng');
       if (combined && param.lat !== undefined && param.lng !== undefined) {
@@ -1093,6 +1094,14 @@
       if (form._fieldsetRefs) {
         refreshLegends(form, form._fieldsetRefs);
         refreshEstados(form, form._fieldsetRefs);
+      }
+
+      // Slot vacío = búsqueda nueva abierta: el blackList de fábrica se
+      // persiste en el slot vía auto-save (updtUsrBusqueda), igual que si
+      // el usuario lo hubiera escrito a mano.
+      if (vacio) {
+        var blEl = form.elements['blackList'];
+        if (blEl) blEl.dispatchEvent(new Event('input', { bubbles: true }));
       }
     });
 
@@ -1698,7 +1707,13 @@
         if (!pk) return;
         var sel = document.getElementById('fndInm-slots-select');
         var opt = sel && sel.options[sel.selectedIndex];
+        // Sin slot elegido (placeholder «Búsquedas guardadas…») la búsqueda
+        // en curso es la del slot 0 — igual que en el bot, donde nuevaBusqueda
+        // unshiftea y busClrSlt/iniciarb trabajan sobre busquedas[0]. Antes el
+        // placeholder caía en parseInt(null)=NaN y el save salía con i:null
+        // (parametros_invalidos): ninguna edición sin slot elegido persistía.
         var idx = opt ? parseInt(opt.getAttribute('data-index'), 10) : 0;
+        if (isNaN(idx)) idx = 0;
         var savedData = _pendingData;
         _pendingData = null;
         showSaveStatus('saving');
@@ -1770,6 +1785,21 @@
       });
     }
     attachSaveListeners(form);
+
+    // «Abrir una nueva búsqueda»: el form arranca en estado de fábrica y
+    // blackList ya muestra infocasas por `def`, pero ese valor solo se veía —
+    // ningún evento lo mandaba a la API. Si la búsqueda actual (slot 0, como
+    // en el bot) está vacía, se despacha `input` para que el auto-save la
+    // persista como una edición manual. Con slot 0 ocupado no se toca nada:
+    // la búsqueda guardada manda sobre el defecto del form.
+    var slot0 = usuario && Array.isArray(usuario.busquedas) ? usuario.busquedas[0] : '{}';
+    if (esSlotVacio(slot0)) {
+      var blInit = form.elements['blackList'];
+      if (blInit) {
+        blInit.value = BLACKLIST_DEFAULT;
+        blInit.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
 
     form.addEventListener('reset', function () {
       // Esperar a que el navegador aplique el reset nativo antes de
