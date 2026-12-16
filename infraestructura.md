@@ -133,6 +133,7 @@ GitHub Actions (`.github/workflows/jekyll.yml`):
 | `seo.html`            | Open Graph, Twitter Cards, schema.org      |
 | `analytics.html`      | Google Analytics + Metricool               |
 | `favicon.html`        | Favicons                                   |
+| `temporada.html`      | Logo/favicon de temporada (`assets/js/temporada.js` → API `statetty/temporada`) |
 | `header.html`         | Barra de navegación principal              |
 | `headerb.html`        | Variante de navegación                     |
 | `headerp.html`        | Variante de navegación (sin uso — `defaultp` usa `header.html`) |
