@@ -588,6 +588,17 @@
     open();
   });
 
+  // #planes en la URL (link de campaña, footer, compartido): con sesión
+  // abre la ventana de adquirir tiempo; sin sesión queda como anchor a la
+  // sección de tarifas (no se fuerza el login desde un simple anchor).
+  function siHashPlanes() {
+    if (String(location.hash || '').replace('#', '').toLowerCase() !== 'planes') return;
+    var ready = window.STT && window.STT.ready ? window.STT.ready : Promise.resolve();
+    ready.then(function () { if (haySesion()) open(); });
+  }
+  addEventListener('hashchange', siHashPlanes);
+  siHashPlanes();
+
   // Magic link verificado en ESTA pestaña → la página se recarga con sesión:
   // retomar el pago pendiente sin que el usuario tenga que volver a clickear.
   (function () {
