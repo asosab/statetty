@@ -14,6 +14,7 @@
   var ESTADOS = { LOADING: 'loading', READY: 'ready', ERROR: 'error' };
 
   var planes = [];
+  var oferta = null;
   var planSel = null;
   var estado = ESTADOS.LOADING;
   var archivo = null;
@@ -60,6 +61,13 @@
       'text-align:center;background:#fff;transition:border-color .15s;}' +
       '.stt-co-plan:hover{border-color:#0a7de0;}' +
       '.stt-co-plan.sel{border-color:#0a7de0;background:#eef6ff;box-shadow:0 0 0 1px #0a7de0;}' +
+      '.stt-co-plan.oferta{border:2px solid #c89000;background:#fffdf4;position:relative;}' +
+      '.stt-co-plan.oferta.sel{border-color:#c89000;background:#fdf3d7;box-shadow:0 0 0 1px #c89000;}' +
+      '.stt-co-plan.oferta .p-badge{position:absolute;top:-9px;left:50%;transform:translateX(-50%);' +
+      'background:#c89000;color:#fff;font-size:.68rem;font-weight:700;padding:1px 8px;border-radius:8px;white-space:nowrap;}' +
+      '.stt-co-regalo{margin-top:10px;background:#fffdf4;border:1px solid #ead9a0;border-radius:10px;' +
+      'padding:12px 14px;line-height:1.6;}' +
+      '.stt-co-regalo a{color:#0a7de0;word-break:break-all;}' +
       '.stt-co-plan .p-dias{font-weight:700;font-size:1.05rem;}' +
       '.stt-co-plan .p-monto{color:#0a7de0;font-weight:600;}' +
       '.stt-co-plan .p-cuentas{font-size:.8rem;color:#777;}' +
@@ -136,14 +144,7 @@
         ? '<div style="grid-column:1/-1;color:#777">Cargando tarifas…</div>'
         : estado === ESTADOS.ERROR
           ? '<div style="grid-column:1/-1;color:#b03a2e">No se pudieron cargar las tarifas.</div>'
-          : planes.map(function (p) {
-            return '<div class="stt-co-plan" data-cod="' + esc(p.cod) + '" data-dias="' + esc(p.dias) +
-              '" data-monto="' + esc(p.monto) + '" data-qr="' + esc(p.qr || '') + '">' +
-              '<div class="p-dias">' + esc(p.dias) + ' días</div>' +
-              '<div class="p-monto">' + esc(p.simbolo || 'Bs.') + ' ' + esc(p.monto) + '</div>' +
-              '<div class="p-cuentas">' + esc(p.cuentas) + ' cuenta(s)</div>' +
-              '</div>';
-          }).join('')) +
+          : planesHtml()) +
       '  </div>' +
       '  <div id="stt-co-detail" class="stt-co-detail"></div>' +
       '  <div id="stt-co-instr" class="stt-co-instr">' +
@@ -156,6 +157,30 @@
       '    </ol>' +
       '  </div>' +
       '</div>';
+  }
+
+  // Grilla de paquetes: tarjeta de oferta de temporada (si hay) + planes.
+  function planesHtml() {
+    var h = '';
+    if (oferta) {
+      h += '<div class="stt-co-plan oferta" data-oferta="' + esc(oferta.slug) + '" data-monto="' + esc(oferta.monto) +
+        '" data-qr="' + esc(oferta.qrUrl || '') + '" data-nombre="' + esc(oferta.nombre || '') +
+        '" data-usofin="' + esc(oferta.usoFin || '') + '" data-texto="' + esc(oferta.textoOferta || '') + '">' +
+        '<div class="p-badge">¡Oferta!</div>' +
+        '<div class="p-dias">' + esc(oferta.nombre || 'Especial') + '</div>' +
+        '<div class="p-monto">' + esc(oferta.simbolo || 'Bs.') + ' ' + esc(oferta.monto) + '</div>' +
+        '<div class="p-cuentas">regalo hasta ' + esc(fechatxt(oferta.usoFin).split(' a las')[0]) + '</div>' +
+        '</div>';
+    }
+    h += planes.map(function (p) {
+      return '<div class="stt-co-plan" data-cod="' + esc(p.cod) + '" data-dias="' + esc(p.dias) +
+        '" data-monto="' + esc(p.monto) + '" data-qr="' + esc(p.qr || '') + '">' +
+        '<div class="p-dias">' + esc(p.dias) + ' días</div>' +
+        '<div class="p-monto">' + esc(p.simbolo || 'Bs.') + ' ' + esc(p.monto) + '</div>' +
+        '<div class="p-cuentas">' + esc(p.cuentas) + ' cuenta(s)</div>' +
+        '</div>';
+    }).join('');
+    return h;
   }
 
   function calcDetalle(p) {
@@ -193,6 +218,15 @@
   }
 
   function renderDetalle(p) {
+    if (p.oferta) {
+      // Oferta de temporada: el pago verificado genera un código de regalo
+      // (uso hasta usoFin), no días directos.
+      return '<div class="stt-co-qr"><img src="' + esc(p.qr) + '" alt="QR de la oferta ' + esc(p.nombre || '') + '"></div>' +
+        '<div class="stt-co-regalo">' + (p.texto ? esc(p.texto) : '') +
+        '<br>Tu comprobante verificado genera un <b>código de regalo</b> con acceso a Statetty ' +
+        'hasta el <span class="stt-co-fecha">' + esc(fechatxt(p.usoFin).split(' a las')[0]) + '</span>. ' +
+        'Puedes usarlo tú o regalarlo.</div>';
+    }
     var det = calcDetalle(p);
     return '' +
       '<div class="stt-co-qr"><img src="' + esc(p.qr) + '" alt="QR de pago para ' + esc(p.dias) + ' días"></div>' +
@@ -209,9 +243,13 @@
       el.classList.add('sel');
       planSel = {
         cod: el.getAttribute('data-cod'),
+        oferta: el.getAttribute('data-oferta'),
         dias: el.getAttribute('data-dias'),
         monto: el.getAttribute('data-monto'),
-        qr: el.getAttribute('data-qr')
+        qr: el.getAttribute('data-qr'),
+        nombre: el.getAttribute('data-nombre'),
+        usoFin: el.getAttribute('data-usofin'),
+        texto: el.getAttribute('data-texto')
       };
       if (!planSel.qr) planSel.qr = planQR(planSel.cod);
       actualizaBtn();
@@ -313,6 +351,7 @@
       fd.append('planCod', planSel.cod);
       fd.append('diasSel', planSel.dias);
       fd.append('montoSel', planSel.monto);
+      if (planSel.oferta) fd.append('oferta', planSel.oferta);
     }
 
     try {
@@ -322,7 +361,16 @@
         body: fd
       });
       var data = await res.json();
-      if (data && data.ok) {
+      if (data && data.ok && data.oferta) {
+        // Oferta: el pago generó un código de regalo — el tiempo nace al
+        // canjearlo, no se acredita directo a esta cuenta.
+        mostrarResultado(true,
+          '<div style="font-size:1.05rem;font-weight:700;margin-bottom:6px">¡Pago verificado! 🎁</div>' +
+          'Tu código de regalo:<br><a href="' + esc(data.url || data.urlLarga || '#') + '" target="_blank" rel="noopener">' +
+          esc(data.url || data.urlLarga || '') + '</a><br>' +
+          'Da acceso a Statetty hasta el <b>' + esc(data.usoFinTxt || fechatxt(data.usoFin).split(' a las')[0]) + '</b>. ' +
+          'Ábrelo para activarlo — o regálalo: el primero que lo use se queda con el tiempo.');
+      } else if (data && data.ok) {
         actualizarUsuario(data);
         mostrarResultado(true,
           '<div style="font-size:1.05rem;font-weight:700;margin-bottom:6px">¡Gracias por usar Statetty! ❤</div>' +
@@ -375,26 +423,22 @@
       var data = await res.json();
       if (data && data.ok && Array.isArray(data.planes)) {
         planes = data.planes;
+        oferta = data.oferta || null;
         estado = ESTADOS.READY;
       } else {
         planes = [];
+        oferta = null;
         estado = ESTADOS.ERROR;
       }
     } catch (e) {
       planes = [];
+      oferta = null;
       estado = ESTADOS.ERROR;
     }
     if (body) {
       var cont = body.querySelector('#stt-co-plans');
       cont.innerHTML = estado === ESTADOS.READY
-        ? planes.map(function (p) {
-          return '<div class="stt-co-plan" data-cod="' + esc(p.cod) + '" data-dias="' + esc(p.dias) +
-            '" data-monto="' + esc(p.monto) + '" data-qr="' + esc(p.qr || '') + '">' +
-            '<div class="p-dias">' + esc(p.dias) + ' días</div>' +
-            '<div class="p-monto">Bs. ' + esc(p.monto) + '</div>' +
-            '<div class="p-cuentas">' + esc(p.cuentas) + ' cuenta(s)</div>' +
-            '</div>';
-          }).join('')
+        ? planesHtml()
         : '<div style="grid-column:1/-1;color:#b03a2e">No se pudieron cargar las tarifas. Recarga la página o inténtalo más tarde.</div>';
       if (estado === ESTADOS.READY) marcarPlan(diasSel);
     }
