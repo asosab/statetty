@@ -266,15 +266,25 @@
   flex-shrink: 0;
 }
 
-/* ---- Asesor (Publicado por + badge RENAPSI) ---- */
-.inm-asesor {
-  color: #555;
-  font-size: .9rem;
-  margin: 6px 0 0;
+/* ---- Publicante (solo inmuebles BO_statetty: usuario que comparte) ---- */
+.inm-pub {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fff;
+}
+.inm-pub-name {
+  font-size: 1rem;
+  color: #16324a;
+}
+.inm-pub-rol {
+  font-size: .8rem;
+  color: #777;
+  margin-bottom: 6px;
 }
 .inm-asesor-renapsi {
   display: inline-block;
@@ -286,6 +296,11 @@
   font-size: .72rem;
   font-weight: 600;
   white-space: nowrap;
+  text-decoration: none;
+  align-self: flex-start;
+}
+a.inm-asesor-renapsi:hover {
+  background: #d5efdd;
 }
 .inm-asesor-renapsi-off {
   border-color: #b03030;
