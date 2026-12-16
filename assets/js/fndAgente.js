@@ -74,6 +74,25 @@
   function usd(n) {
     return 'USD ' + Math.round(Number(n) || 0).toLocaleString('de-DE');
   }
+  function fmtFecha(f) {
+    var d = new Date(f);
+    if (isNaN(d.getTime())) return '';
+    var dd = ('0' + d.getDate()).slice(-2), mm = ('0' + (d.getMonth() + 1)).slice(-2);
+    return dd + '/' + mm + '/' + d.getFullYear();
+  }
+  // Badge público del código RENAPSI: «RENAPSI #000123 · activo · válido
+  // hasta el 28/11/2028» — activo verde, inactivo rojo.
+  function renapsiHtml(ren) {
+    if (!ren || !ren.codigo) return '';
+    var num = String(ren.codigo).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+    var vig = ren.vigente;
+    if (vig == null && ren.fechaExpiracion) vig = new Date(ren.fechaExpiracion).getTime() > Date.now();
+    var off = vig === false;
+    var txt = 'RENAPSI #' + num + ' · ' + (off ? 'inactivo' : 'activo');
+    var vto = fmtFecha(ren.fechaExpiracion);
+    if (vto) txt += ' · válido hasta el ' + vto;
+    return '<span class="fndag-renapsi' + (off ? ' fndag-renapsi-off' : '') + '">' + esc(txt) + '</span>';
+  }
   function waLink(numero) {
     return 'https://wa.me/' + String(numero || '').replace(/\D/g, '');
   }
@@ -102,6 +121,12 @@
       '#' + SECTION_ID + ' .fndag-item-txt{min-width:0;flex:1;}' +
       '#' + SECTION_ID + ' .fndag-item-txt b{display:block;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
       '#' + SECTION_ID + ' .fndag-item-txt span{display:block;font-size:.75rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+      '#' + SECTION_ID + ' .fndag-renapsi{display:inline-block !important;width:auto;margin-top:2px;padding:0 7px;' +
+      'border:1px solid #1c7c34;border-radius:9px;background:#e6f6e8;color:#1c7c34 !important;' +
+      'font-size:.68rem !important;font-weight:700;opacity:1 !important;white-space:nowrap;}' +
+      '#' + SECTION_ID + ' .fndag-renapsi.fndag-renapsi-off{border-color:#b03030;background:#fdeaea;color:#b03030 !important;}' +
+      '#' + SECTION_ID + ' .fndag-priv{margin-top:8px;border:1px dashed rgba(0,0,0,.25);border-radius:8px;' +
+      'background:#faf7ee;padding:6px 8px;font-size:.76rem;line-height:1.5;}' +
       '#' + SECTION_ID + ' .fndag-item-n{flex:0 0 auto;font-size:.72rem;background:#e8f4fa;color:#074f66;' +
       'border-radius:10px;padding:1px 7px;}' +
       '#' + SECTION_ID + ' .fndag-ficha{border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff;padding:10px;}' +
@@ -248,6 +273,7 @@
       return '<div class="fndag-item" data-agid="' + esc(a.id) + '" role="button" tabindex="0">' +
         avatarHtml(a.foto, a.nombre) +
         '<div class="fndag-item-txt"><b>' + esc(a.nombre || 'Sin nombre') + '</b>' +
+        renapsiHtml(a.renapsi) +
         '<span>' + esc(detalle) + '</span></div>' +
         (a.inmueblesActivos ? '<span class="fndag-item-n">' + a.inmueblesActivos + ' activos</span>' : '') +
         '</div>';
@@ -349,6 +375,7 @@
 
     html += '<div class="fndag-ficha-head">' + avatarHtml(a.foto, a.nombre) +
       '<div style="min-width:0"><b>' + esc(a.nombre || 'Sin nombre') + '</b>' +
+      renapsiHtml(a.renapsi) +
       (d.agencia && d.agencia.nombre ? '<span>🏢 ' + esc(d.agencia.nombre) + '</span>' : '<span>Sin agencia registrada</span>') +
       (d.perfil ? '<span>' + esc(d.perfil) + '</span>' : '') + '</div></div>';
 
@@ -413,6 +440,24 @@
       html += '<span class="fndag-tend' + (d.tendencia.variacion < 0 ? ' fndag-tend-baja' : '') + '">📈 ' +
         d.tendencia.nuevosCount + ' este mes vs. ' + Number(d.tendencia.promedioMes).toFixed(1) +
         ' promedio (' + signo + d.tendencia.variacion + '%)</span>';
+    }
+
+    // Bloque privado — el servidor solo lo envía a role==='admin'
+    // (carnet, licencia, email, CITE y empresas donde es rep. legal).
+    if (d.privado) {
+      var pv = d.privado, lineas = [];
+      if (pv.documento) lineas.push('CI: ' + esc(pv.documento));
+      if (pv.licencia) lineas.push('Licencia: ' + esc(pv.licencia));
+      if (pv.email) lineas.push('Email: ' + esc(pv.email));
+      if (pv.cite) lineas.push('CITE: ' + esc(pv.cite));
+      (pv.renapsiEmpresas || []).forEach(function (e) {
+        lineas.push('Empresa: ' + esc(e.razonSocial || '') + (e.nit ? ' · NIT ' + esc(e.nit) : '') +
+          (e.codigo ? ' · ' + esc(e.codigo) : ''));
+      });
+      if (lineas.length) {
+        html += '<div class="fndag-priv"><b>🔒 Solo admin</b>' +
+          lineas.map(function (l) { return '<div>' + l + '</div>'; }).join('') + '</div>';
+      }
     }
 
     html += '</div>';
@@ -574,7 +619,7 @@
     body.innerHTML =
       '<div class="fndag-bar">' +
         '<select id="fndag-pais" aria-label="País"><option value="' + paisPorDefecto(usuario) + '">…</option></select>' +
-        '<input type="text" id="fndag-texto" placeholder="nombre, agencia, teléfono…" aria-label="Buscar agente">' +
+        '<input type="text" id="fndag-texto" placeholder="nombre, agencia, teléfono, renapsi…" aria-label="Buscar agente">' +
         '<button type="button" id="fndag-btn">Buscar</button>' +
       '</div>' +
       '<div class="fndag-res"></div>';
