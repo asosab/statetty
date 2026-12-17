@@ -80,15 +80,15 @@
     var dd = ('0' + d.getDate()).slice(-2), mm = ('0' + (d.getMonth() + 1)).slice(-2);
     return dd + '/' + mm + '/' + d.getFullYear();
   }
-  // Badge público del código RENAPSI: «RENAPSI #000123 · activo · válido
-  // hasta el 28/11/2028» — activo verde, inactivo rojo.
+  // Badge público del código RENAPSI: «RENAPSI #000123 · válido hasta el
+  // 28/11/2028» — el color marca el estado: vigente verde, vencido rojo.
   function renapsiHtml(ren) {
     if (!ren || !ren.codigo) return '';
     var num = String(ren.codigo).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
     var vig = ren.vigente;
     if (vig == null && ren.fechaExpiracion) vig = new Date(ren.fechaExpiracion).getTime() > Date.now();
     var off = vig === false;
-    var txt = 'RENAPSI #' + num + ' · ' + (off ? 'inactivo' : 'activo');
+    var txt = 'RENAPSI #' + num;
     var vto = fmtFecha(ren.fechaExpiracion);
     if (vto) txt += ' · válido hasta el ' + vto;
     return '<span class="fndag-renapsi' + (off ? ' fndag-renapsi-off' : '') + '">' + esc(txt) + '</span>';
@@ -385,6 +385,13 @@
       }).join('') + '</div>';
     }
 
+    // Licencia y email son públicos (regla del dueño, 2026-12-16): la
+    // línea sale en la ficha de cualquier usuario con tiempo activo.
+    var contacto = [];
+    if (a.licencia) contacto.push('🪪 Licencia: ' + esc(a.licencia));
+    if (a.email) contacto.push('✉️ ' + esc(a.email));
+    if (contacto.length) html += '<div class="fndag-bloque">' + contacto.join(' · ') + '</div>';
+
     if (d.agencia && (d.agencia.direccion || (d.agencia.lat && d.agencia.lng))) {
       html += '<div class="fndag-bloque">📍 ' + esc(d.agencia.direccion || [d.agencia.localidad, d.agencia.region].filter(Boolean).join(', '));
       if (d.agencia.lat && d.agencia.lng) {
@@ -443,12 +450,10 @@
     }
 
     // Bloque privado — el servidor solo lo envía a role==='admin'
-    // (carnet, licencia, email, CITE y empresas donde es rep. legal).
+    // (CI del cert renapsi, CITE y empresas donde es rep. legal).
     if (d.privado) {
       var pv = d.privado, lineas = [];
       if (pv.documento) lineas.push('CI: ' + esc(pv.documento));
-      if (pv.licencia) lineas.push('Licencia: ' + esc(pv.licencia));
-      if (pv.email) lineas.push('Email: ' + esc(pv.email));
       if (pv.cite) lineas.push('CITE: ' + esc(pv.cite));
       (pv.renapsiEmpresas || []).forEach(function (e) {
         lineas.push('Empresa: ' + esc(e.razonSocial || '') + (e.nit ? ' · NIT ' + esc(e.nit) : '') +
