@@ -1,2 +1,8 @@
+# robots.txt para https://statetty.com
+#
+# ¿Buscas acceso programático al catálogo inmobiliario de Statetty?
+# El scraping automatizado está prohibido. Solicita autorización en:
+# hola@statetty.com
+
 User-agent: *
 Disallow:
