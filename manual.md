@@ -523,7 +523,9 @@ permalink: /manual/
           del manzano del inmueble (0-100, percentil nacional del Censo 2024), como en la capa NSE.</p></div>
           <div class="card"><h4>📝 Términos de texto</h4><p>Palabras que el inmueble debe incluir, y
           palabras que debe excluir, separadas por coma. La exclusión trae "infocasas" por defecto;
-          bórrala si quieres verlos.</p></div>
+          bórrala si quieres verlos. También reconoce el celular o el email del captador y el nombre o
+          dominio del portal (tubalcon, remax): con solo un celular o un email la búsqueda trae los
+          avisos de ese captador en todo el país, ignorando la zona.</p></div>
           <div class="card"><h4>🔗 Búsqueda por URL</h4><p>Pega la URL de un inmueble y ese campo manda
           solo: el resto del formulario se ignora y lo busca tal cual, esté activo o inactivo. Si tu
           cuenta está activa también encola su actualización con lo último del sitio de origen.</p>

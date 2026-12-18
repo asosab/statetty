@@ -319,7 +319,7 @@
       legend: 'Términos de texto',
       tooltip: 'Filtra según palabras que deben o no aparecer en la descripción del inmueble.',
       fields: [
-        { name: 'whiteList', type: 'text', label: 'Debe incluir (separados por coma)', placeholder: 'ej: piscina, garaje', tooltip: 'Solo incluye inmuebles cuya descripción contenga estas palabras (separadas por coma).' },
+        { name: 'whiteList', type: 'text', label: 'Debe incluir (separados por coma)', placeholder: 'ej: piscina, garaje', tooltip: 'Solo incluye inmuebles que contengan estas palabras (separadas por coma). Si escribes solo un celular (con o sin código de país) o un email, busca los inmuebles de ese captador sin importar la zona. También reconoce dominios y nombres de portal (ej: remax, infocasas, tubalcon.com.bo).' },
         { name: 'blackList', type: 'text', label: 'Debe excluir (separados por coma)', placeholder: 'ej: anticrético', def: 'infocasas', tooltip: 'Excluye inmuebles cuya descripción contenga estas palabras (separadas por coma).' }
       ],
       summary: function (form) {
