@@ -773,7 +773,7 @@ function _popupDeDato(dato) {
   var btnRow =
     '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">' +
     popupBtnLink('🔗 ver en ' + esc(nombreFuente(dato)), url) +
-    popupBtnLink('🔗 Página Statetty', 'https://statetty.com/inmueble/' + encodeURIComponent(dato._id) + '?t=' + encodeURIComponent(waphoneUsuario)) +
+    popupBtnLink('🔗 Ver en Statetty', 'https://statetty.com/inmueble/' + encodeURIComponent(dato._id) + '?t=' + encodeURIComponent(waphoneUsuario)) +
     '<button type="button" style="' + popupBtnStyle() + '" data-tippy-content="Copy para usar en WhatsApp" ' +
       'onclick="return copyFichaWhatsApp(\'' + encodeURIComponent(dato._id) + '\', this);">🗨️ Copy</button>' +
     linkWA +
