@@ -938,12 +938,14 @@ permalink: /manual/
         <p>Si hay varias coincidencias verás la lista; al tocar una se abre su ficha con foto, agencia
         (con su pin en el mapa de Statetty), el código RENAPSI si lo tiene (verde si está vigente,
         rojo si ya venció), licencia y correo, teléfonos con botón directo a WhatsApp, sus
-        estadísticas y sus captaciones del mes. Al abrir la ficha se cargan también todas las
-        captaciones ligadas a sus celulares: la lista sale debajo de «Ver captaciones», el check
-        «Incluye las inactivas» suma las retiradas y «Ver en el mapa» limpia el mapa y las pinta
-        como pines con su ficha al tocarlos (los dos vienen marcados; desmárcalos si no los quieres).
-        Tocar la
-        foto la abre a pantalla completa. Si solo hay una coincidencia, la ficha se abre directo.</p>
+        estadísticas y sus captaciones del mes. El botón «Ver captaciones» trae todos los avisos
+        ligados a sus celulares y los checks junto a él vienen marcados, pero no hacen nada por sí
+        solos: solo definen qué dispara ese click. Con «Ver en el mapa» marcado, el click corre una
+        búsqueda normal del buscador con el celular del agente ya cargado en «Debe incluir» — el
+        mismo resultado que escribirlo a mano, pines con su ficha completa al tocarlos. Sin ese
+        check, los avisos se listan debajo de la ficha. «Incluye las inactivas» suma las retiradas en
+        cualquiera de los dos casos. Tocar la foto la abre a pantalla completa. Si solo hay una
+        coincidencia, la ficha se abre directo.</p>
         <p>Desde la caja del mapa también funciona: escribe "agente" seguido del nombre (por ejemplo
         "agente pérez") y el buscador se abre solo con el resultado cargado.</p>
         <p>La cuenta de administrador ve además un paginador con hasta 100 resultados y una caja

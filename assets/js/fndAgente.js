@@ -449,9 +449,11 @@
         }).join('') + '</div>';
     }
 
-    // Todas las captaciones del agente: se cargan solas al abrir la ficha
-    // y los checks (marcados por defecto) deciden si la lista suma las
-    // retiradas y si el mapa se limpia y las pinta como pines.
+    // Todas las captaciones del agente: el botón es el único disparo.
+    // Con «Ver en el mapa» corre una búsqueda normal ya preparada con un
+    // celular del agente (el backend lo resuelve a todos sus números —
+    // modo captador); sin el check, lista debajo. «Incluye las inactivas»
+    // decide el estado en ambos destinos.
     html += '<div class="fndag-bloque">' +
       '<button type="button" class="fndag-capt-btn">📋 Ver captaciones</button>' +
       '<label class="fndag-capt-chk"><input type="checkbox" class="fndag-capt-inac" checked> Incluye las inactivas</label>' +
@@ -485,10 +487,18 @@
     return html;
   }
 
-  // «Ver captaciones»: al abrir la ficha se cargan solas (un solo fetch
-  // trae activas + retiradas por los celulares del agente) y los checks
-  // —marcados por defecto— repintan lista y mapa con lo ya traído.
-  function wireCaptaciones(res, agenteId) {
+  // «Ver captaciones»: el botón es el único disparo y los checks
+  // (marcados por defecto) son pasivos — solo definen qué hace el click.
+  // · «Ver en el mapa» marcado → búsqueda normal preparada: el buscador de
+  //   inmuebles recibe un celular del agente en «Debe incluir» y el backend
+  //   lo resuelve a TODOS sus números (modo captador, sin geografía). Si el
+  //   formulario no está en la página se cae a pines públicos o deep-link.
+  // · «Ver en el mapa» apagado → lista bajo la ficha via endpoint
+  //   captaciones (un solo fetch trae activas + retiradas).
+  // · «Incluye las inactivas» decide el estado en ambos destinos: el
+  //   «Estado del inmueble» de la búsqueda (Todos vs. Solo activos) o el
+  //   filtro de la lista.
+  function wireCaptaciones(res, agenteId, fichaData) {
     var btn = res.querySelector('.fndag-capt-btn');
     if (!btn) return;
     var chk = res.querySelector('.fndag-capt-inac');
@@ -525,6 +535,8 @@
             (p.duplicado ? ' · dup' : '') + '</a>';
         }).join('') : '<div class="fndag-msg">Sin captaciones registradas.</div>');
     }
+    // Respaldo cuando el buscador de inmuebles no está en la página:
+    // limpia el mapa y pinta los pines simples (popups con «Ver ficha»).
     function pintarMapa(cerrarPanel) {
       if (!hayMapa()) return;
       limpiarEstadoMapa();
@@ -550,39 +562,64 @@
         seguro();
       }).catch(function () { btn.disabled = false; msgError(); });
     }
+    // El primer celular con número: prepararBusqueda lo pasa al buscador
+    // y _captador (terminosEspeciales) lo expande a todos los phones del
+    // agente + sus agenteID. Varios celulares en whiteList caerían en $and
+    // (resultado vacío), por eso se manda uno solo.
+    function primerTelefono() {
+      var ph = (fichaData && fichaData.phones) || [];
+      for (var i = 0; i < ph.length; i++) {
+        if (ph[i] && ph[i].numero) return ph[i].numero;
+      }
+      return '';
+    }
     function irAlMapa() {
       window.location.href = '/?captaciones=' + encodeURIComponent(agenteId) +
         ((chk && chk.checked) ? '&inactivas=1' : '');
     }
-    function aplicar(navegarSinMapa) {
-      cargar(function () {
-        pintar();
-        if (chkMapa && chkMapa.checked) {
-          // Pinta sin cerrar el panel: cerrar solo responde al check
-          // explícito (acción deliberada «ver en el mapa»).
-          if (hayMapa()) pintarMapa(false);
-          else if (navegarSinMapa) irAlMapa();
-        }
-      });
-    }
-    // Auto-carga al abrir la ficha: la lista aparece siempre; el mapa
-    // solo si existe (nunca se navega solo desde una página standalone).
-    aplicar(false);
-    btn.addEventListener('click', function () { aplicar(true); });
+    btn.addEventListener('click', function () {
+      if (chkMapa && chkMapa.checked) {
+        if (prepararBusqueda(primerTelefono(), !!(chk && chk.checked))) return;
+        if (hayMapa()) { cargar(function () { pintar(); pintarMapa(true); }); return; }
+        irAlMapa();
+        return;
+      }
+      cargar(pintar);
+    });
+    // Los checks repintan solo lo que ya está visible (sin fetch): la
+    // lista filtra de nuevo al instante y el mapa de respaldo repinta;
+    // marcar «Ver en el mapa» no dispara nada hasta el próximo click.
     if (chk) chk.addEventListener('change', function () {
       if (!_capt) return;
       pintar();
       if (_enMapa) pintarMapa(false);
     });
     if (chkMapa) chkMapa.addEventListener('change', function () {
-      if (chkMapa.checked) {
-        if (!hayMapa()) { irAlMapa(); return; }
-        cargar(function () { pintarMapa(true); });
-      } else {
+      if (!chkMapa.checked && _enMapa) {
         _enMapa = false;
-        try { if (window.STT_MAPA_PUBLICO) window.STT_MAPA_PUBLICO.limpiar(); } catch (e) {}
+        try { window.STT_MAPA_PUBLICO.limpiar(); } catch (e) {}
       }
     });
+  }
+
+  // Búsqueda normal preparada desde las captaciones: rellena el
+  // formulario del buscador de inmuebles (#fndInm-*) con un celular del
+  // agente en «Debe incluir» y «Estado del inmueble» según el check de
+  // inactivas, y dispara su botón Buscar — mismo pipeline que el usuario
+  // (overlay, polling, renderMap con pines ricos, selección y círculo).
+  // Devuelve false cuando el buscador no está montado en la página.
+  function prepararBusqueda(telefono, conInactivas) {
+    var btnBuscar = document.getElementById('fndInm-btn-buscar');
+    var wl = document.getElementById('fndInm-whiteList');
+    if (!telefono || !btnBuscar || !wl) return false;
+    var btnReset = document.getElementById('fndInm-btn-reset');
+    if (btnReset) btnReset.click();
+    wl.value = telefono;
+    var act = document.getElementById('fndInm-activos');
+    if (act) act.value = conInactivas ? '2' : '1';
+    btnBuscar.click();
+    try { if (window.STT_TOOLBOX && STT_TOOLBOX.cerrar) STT_TOOLBOX.cerrar(false); } catch (e) {}
+    return true;
   }
 
   // Limpia el estado visible del mapa: figuras dibujadas, pines de la
@@ -624,23 +661,31 @@
     });
   }
 
-  // ?captaciones=<id>[&inactivas=1]: deep-link desde una página sin mapa —
-  // cuando el widget monta en la portada limpia el mapa y pinta ahí.
+  // ?captaciones=<id>[&inactivas=1]: deep-link desde una página sin mapa.
+  // En la portada espera al buscador de inmuebles y corre la misma
+  // búsqueda normal preparada del botón; si el buscador nunca monta, cae
+  // a los pines públicos sobre el mapa.
   function intentarCaptacionesDeUrl(intentos) {
     try {
       var q = new URLSearchParams(window.location.search);
       var agId = q.get('captaciones');
       if (!agId) return;
-      if (!window.map || !window.L || !window.STT_MAPA_PUBLICO) {
+      var formListo = !!document.getElementById('fndInm-btn-buscar');
+      var mapaListo = !!(window.map && window.L && window.STT_MAPA_PUBLICO);
+      if (!formListo && !(mapaListo && intentos <= 0)) {
         if (intentos > 0) setTimeout(function () { intentarCaptacionesDeUrl(intentos - 1); }, 600);
         return;
       }
       var conInac = q.get('inactivas') === '1';
       apiGet('statetty/agentes/' + encodeURIComponent(agId) + '/captaciones?inactivas=1').then(function (r2) {
         if (!r2 || !r2.ok || !r2.data) return;
-        limpiarEstadoMapa();
-        var lista = (r2.data.captaciones || []).filter(function (c) { return conInac || c.activo; });
-        window.STT_MAPA_PUBLICO.pintar(captacionesAMapa(lista));
+        var tel = (r2.data.phones || [])[0] || '';
+        if (formListo && tel && prepararBusqueda(tel, conInac)) return;
+        if (mapaListo) {
+          limpiarEstadoMapa();
+          var lista = (r2.data.captaciones || []).filter(function (c) { return conInac || c.activo; });
+          window.STT_MAPA_PUBLICO.pintar(captacionesAMapa(lista));
+        }
       });
       q.delete('captaciones'); q.delete('inactivas');
       var resto = q.toString();
@@ -758,7 +803,7 @@
           window.location.href = urlMapaAgencia(ag);
         }
       });
-      wireCaptaciones(res, id);
+      wireCaptaciones(res, id, r.data);
     }).catch(function () { msg('Error de conexión cargando la ficha.'); });
   }
 
