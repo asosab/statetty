@@ -189,8 +189,8 @@ function getTipoEmoji(tipo) { return emojiTipo(tipo); }
 // -------------------------------
 var PUNTEROS = {
   bo_remax: 'remax', pe_remax: 'remax',
-  bo_c21: 'C21', pe_c21: 'C21',
-  bo_bien: 'bieni', bo_idi: 'IDI', bo_uc: 'UC',
+  bo_c21: 'c21', pe_c21: 'c21',
+  bo_bien: 'bieni', bo_idi: 'idi', bo_uc: 'uc',
   bo_ic: 'ic', pe_ic: 'ic',
   bo_capital: 'capital', bo_kw: 'kw', bo_sce: 'sce',
   bo_si: 'si', pe_laenc: 'laenc', pe_nexoi: 'nexoi',
@@ -205,19 +205,39 @@ var PUNTEROS = {
 // suprime la marca aunque la tabla la reconozca. Sin API → solo lo estático.
 // -------------------------------
 var _PTR = {};
-// Keys del registro (minúsculas) → clave de archivo histórica cuando difiere.
-var _PTR_CANON = { c21: 'C21', idi: 'IDI', uc: 'UC' };
+// Respaldo local del registro (las tablas estáticas quedan solo para el caso
+// en que fallen juntos la API y este caché). La API devuelve `v` = epoch que
+// el dashboard bumpea con «Vaciar cachés»: al cambiar, se descarta lo viejo.
+var PTR_CACHE_KEY = 'stt-pointers';
+function _ptrCacheLeer() {
+  try {
+    var c = JSON.parse(localStorage.getItem(PTR_CACHE_KEY) || 'null');
+    return (c && Array.isArray(c.items)) ? c : null;
+  } catch (e) { return null; }
+}
+function _ptrAplicar(items) {
+  _PTR = {};
+  (items || []).forEach(function (it) { if (it && it.key) _PTR[String(it.key).toLowerCase()] = it; });
+}
 function _cargarPunteros() {
   var fin = function () {};
   try {
     var base = (window.STATETTY_CONFIG && STATETTY_CONFIG.WS_API_BASE) || '';
+    var cache = _ptrCacheLeer();
+    if (cache) _ptrAplicar(cache.items);
     if (!base || typeof fetch !== 'function') return Promise.resolve();
-    return fetch(base.replace(/\/?$/, '/') + 'statetty/pointers')
+    var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 7000) : 0;
+    return fetch(base.replace(/\/?$/, '/') + 'statetty/pointers', ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (d && d.ok && Array.isArray(d.items)) {
-          d.items.forEach(function (it) { if (it && it.key) _PTR[String(it.key).toLowerCase()] = it; });
+        if (timer) clearTimeout(timer);
+        if (!d || !d.ok || !Array.isArray(d.items)) return;
+        if (cache && d.v && cache.v !== d.v) {
+          try { localStorage.removeItem(PTR_CACHE_KEY); } catch (e) {}
         }
+        _ptrAplicar(d.items);
+        try { localStorage.setItem(PTR_CACHE_KEY, JSON.stringify({ v: d.v || 0, items: d.items })); } catch (e) {}
       })
       .catch(fin);
   } catch (e) { return Promise.resolve(); }
@@ -232,7 +252,7 @@ function _marcaPorRegistro(hay) {
     var p = _PTR[keys[i]];
     if (p.enabled === false || !Array.isArray(p.urls)) continue;
     for (var j = 0; j < p.urls.length; j++) {
-      if (p.urls[j] && hay.indexOf(p.urls[j]) > -1) return _PTR_CANON[p.key] || p.key;
+      if (p.urls[j] && hay.indexOf(p.urls[j]) > -1) return p.key;
     }
   }
   return null;
@@ -278,11 +298,11 @@ function _marcaPorTexto(hay) {
 
 function _marcaPorUrl(hay) {
   if (hay.indexOf('houstyle') > -1) return 'houstyle';
-  if (hay.indexOf('c21.com') > -1 || hay.indexOf('century21') > -1) return 'C21';
+  if (hay.indexOf('c21.com') > -1 || hay.indexOf('century21') > -1) return 'c21';
   if (hay.indexOf('remax') > -1) return 'remax';
   if (hay.indexOf('bieninmuebles') > -1) return 'bieni';
-  if (hay.indexOf('dueodeinmueble') > -1) return 'IDI';
-  if (hay.indexOf('ultracasas') > -1) return 'UC';
+  if (hay.indexOf('dueodeinmueble') > -1) return 'idi';
+  if (hay.indexOf('ultracasas') > -1) return 'uc';
   if (hay.indexOf('uno.com') > -1) return 'uno';
   if (hay.indexOf('infocasas') > -1) return 'ic';
   if (hay.indexOf('sin-intermediarios') > -1) return 'si';
@@ -297,7 +317,7 @@ function _marcaPorUrl(hay) {
 }
 
 /** Marca de un inmueble (objeto) o de una URL (string). Devuelve la clave
- *  que completa `pointer_<marca>.png` ('remax','C21','ic','statetty',…). */
+ *  que completa `pointer_<marca>.png` ('remax','c21','ic','statetty',…). */
 function marcaDe(input) {
   if (!input) return 'statetty';
   var dato = (typeof input === 'object' && input.dato) ? input.dato : input;
