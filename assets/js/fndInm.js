@@ -319,8 +319,8 @@
       legend: 'Términos de texto',
       tooltip: 'Filtra según palabras que deben o no aparecer en la descripción del inmueble.',
       fields: [
-        { name: 'whiteList', type: 'text', label: 'Debe incluir (separados por coma)', placeholder: 'ej: piscina, garaje', tooltip: 'Solo incluye inmuebles que contengan estas palabras (separadas por coma). Si escribes solo un celular (con o sin código de país) o un email, busca los inmuebles de ese captador sin importar la zona. También reconoce dominios y nombres de portal (ej: remax, infocasas, tubalcon.com.bo).' },
-        { name: 'blackList', type: 'text', label: 'Debe excluir (separados por coma)', placeholder: 'ej: anticrético', def: 'infocasas', tooltip: 'Excluye inmuebles cuya descripción contenga estas palabras (separadas por coma).' }
+        { name: 'whiteList', type: 'text', label: 'Debe incluir (separados por coma)', placeholder: 'ej: piscina, parrilla o quincho', preview: 'incluye', tooltip: 'Cada frase separada por coma es obligatoria. Para que baste con una entre varias, escríbelas juntas con "o": garaje o cochera. Si escribes solo un celular (con o sin código de país) o un email —también varios unidos con "o"— busca los inmuebles de ese captador sin importar la zona. También reconoce dominios y nombres de portal (ej: remax, infocasas, tubalcon.com.bo).' },
+        { name: 'blackList', type: 'text', label: 'Debe excluir (separados por coma)', placeholder: 'ej: anticrético', def: 'infocasas', preview: 'excluye', tooltip: 'Excluye inmuebles cuya descripción contenga estas palabras (separadas por coma).' }
       ],
       summary: function (form) {
         var parts = [];
@@ -381,6 +381,20 @@
 
   function truncate(str, max) {
     return str.length > max ? str.slice(0, max) + '…' : str;
+  }
+
+  // Misma gramática que el backend (terminosEspeciales.partirTerminos, plan
+  // buscarinmuebles-listas-logicas): coma = Y entre items; dentro del item,
+  // " o " (con espacios) o "|" separan alternativas — basta una. Un par de
+  // paréntesis que envuelva todo el item se tolera y se quita.
+  function partirTerminos(str) {
+    return String(str || '').split(',')
+      .map(function (part) {
+        var t = part.trim();
+        if (t.length > 2 && t.charAt(0) === '(' && t.charAt(t.length - 1) === ')') t = t.slice(1, -1).trim();
+        return t.split(/\s+[oó]\s+|\|/i).map(function (x) { return x.trim(); }).filter(function (x) { return x.length >= 2; });
+      })
+      .filter(function (alts) { return alts.length; });
   }
 
   // ------------------------------------------------------------------
@@ -1001,6 +1015,27 @@
       row.appendChild(note);
     }
 
+    // Línea de interpretación en vivo (plan listas-logicas): muestra lo que
+    // el buscador entendió — cada item obligatorio separado por "+" y los
+    // grupos entre paréntesis con sus alternativas unidas por "o".
+    if (field.preview) {
+      var prev = document.createElement('div');
+      prev.className = 'fndinm-note fndinm-preview';
+      var renderPrev = function () {
+        var items = partirTerminos(input.value);
+        if (!items.length) { prev.style.display = 'none'; prev.textContent = ''; return; }
+        prev.style.display = '';
+        prev.textContent = (field.preview === 'excluye' ? 'Excluye: ' : 'Debe contener: ') +
+          items.map(function (alts) {
+            return alts.length > 1 ? '( ' + alts.join(' o ') + ' )' : alts[0];
+          }).join('  +  ');
+      };
+      input.addEventListener('input', renderPrev);
+      input.addEventListener('fndinm:refresh', renderPrev);
+      renderPrev();
+      row.appendChild(prev);
+    }
+
     return row;
   }
 
@@ -1095,6 +1130,12 @@
         refreshLegends(form, form._fieldsetRefs);
         refreshEstados(form, form._fieldsetRefs);
       }
+      // Los campos se rellenaron sin eventos: refrescar las líneas de
+      // interpretación de whiteList/blackList.
+      ['whiteList', 'blackList'].forEach(function (n) {
+        var el = form.elements[n];
+        if (el) el.dispatchEvent(new Event('fndinm:refresh'));
+      });
 
       // Slot vacío = búsqueda nueva abierta: el blackList de fábrica se
       // persiste en el slot vía auto-save (updtUsrBusqueda), igual que si
@@ -1807,6 +1848,10 @@
       setTimeout(function () {
         var combined = document.getElementById('fndInm-latlng');
         if (combined) combined.dispatchEvent(new Event('input', { bubbles: true }));
+        ['whiteList', 'blackList'].forEach(function (n) {
+          var el = form.elements[n];
+          if (el) el.dispatchEvent(new Event('fndinm:refresh'));
+        });
         refreshLegends(form, fieldsetRefs);
         refreshEstados(form, fieldsetRefs);
       }, 0);

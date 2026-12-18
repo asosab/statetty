@@ -522,7 +522,9 @@ permalink: /manual/
           <div class="card"><h4>🏘️ Nivel socioeconómico</h4><p>Exige un rango de nivel socioeconómico
           del manzano del inmueble (0-100, percentil nacional del Censo 2024), como en la capa NSE.</p></div>
           <div class="card"><h4>📝 Términos de texto</h4><p>Palabras que el inmueble debe incluir, y
-          palabras que debe excluir, separadas por coma. La exclusión trae "infocasas" por defecto;
+          palabras que debe excluir, separadas por coma. Si basta con que aparezca una entre varias,
+          júntalas con "o" dentro de la misma frase: parrilla o quincho —debajo del campo verás cómo
+          quedó interpretada tu lista. La exclusión trae "infocasas" por defecto;
           bórrala si quieres verlos. También reconoce el celular o el email del captador y el nombre o
           dominio del portal (tubalcon, remax): con solo un celular o un email la búsqueda trae los
           avisos de ese captador en todo el país, ignorando la zona.</p></div>
@@ -564,7 +566,8 @@ permalink: /manual/
           <div class="card"><h4>Monto y m²</h4><p>Monto mínimo y máximo, y un submenú <code>/m2</code> para
           fijar metros de terreno o construcción, mayor o menor a un valor.</p></div>
           <div class="card"><h4>Listas de palabras</h4><p>Una lista de inclusión y otra de exclusión para
-          filtrar por texto.</p></div>
+          filtrar por texto. En la de inclusión, varias alternativas juntas con "o" bastan con una:
+          parrilla o quincho.</p></div>
           <div class="card"><h4>Ubicación</h4><p>Comparte tu ubicación de Telegram, pega coordenadas o un
           enlace de Google Maps.</p></div>
         </div>
@@ -817,7 +820,7 @@ permalink: /manual/
         <div class="card"><h4>Listar tus grupos</h4><p>Todos los grupos de Statetty en los que ya
         participas.</p></div>
         <div class="card"><h4>Palabras de inclusión y exclusión</h4><p>Define qué debe o no debe mencionar
-        un mensaje para avisarte.</p></div>
+        un mensaje para avisarte. En la inclusión, "a o b" basta con que aparezca una de las dos.</p></div>
         <div class="card"><h4>Activar o desactivar</h4><p>Prende o apaga el aviso sin borrar tu
         configuración.</p></div>
       </div>
@@ -1254,7 +1257,7 @@ permalink: /manual/
     {title:"Explorar sin crear una cuenta", id:"sin-cuenta", kw:"anónimo visitante sin registro sin login url link enlace"},
     {title:"Crear mi cuenta", id:"crear-cuenta", kw:"registro registrarme signup cuenta nueva"},
     {title:"Iniciar sesión y vincular Web + Telegram", id:"iniciar-sesion", kw:"login entrar sesión vincular correo magic link"},
-    {title:"Buscar inmuebles según mis filtros", id:"buscar-inmuebles", kw:"comprar filtros buscar propiedades búsqueda copiar pegar compartir url"},
+    {title:"Buscar inmuebles según mis filtros", id:"buscar-inmuebles", kw:"comprar filtros buscar propiedades búsqueda copiar pegar compartir url alternativas"},
     {title:"Buscar dibujando la zona en el mapa", id:"dibujar-zona", kw:"polígono circunferencia círculo dibujar área zona lápiz pin radio deshacer"},
     {title:"Ver y comparar resultados en el mapa", id:"ver-resultados", kw:"mapa resultados comparar seleccionar desactivar inmueble"},
     {title:"Explorar capas y equipamientos de la zona", id:"capas-equipamientos", kw:"capas ruido micros rutas clima lluvia temperatura satélite relieve aparcamientos escuelas equipamientos salud farmacias hospitales colegios mercados guía urbana nivel socioeconómico censo ingreso manzano división administrativa distritos área urbana límite municipal cotoca guardia demanda whatsapp requerimientos pedidos presupuesto oportunidad intensidad"},
