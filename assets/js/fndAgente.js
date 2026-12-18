@@ -152,6 +152,13 @@
       '#' + SECTION_ID + ' .fndag-barra b{flex:0 0 30px;text-align:right;font-weight:600;}' +
       '#' + SECTION_ID + ' .fndag-nuevo{display:block;padding:4px 6px;border-radius:6px;text-decoration:none;color:#074f66;font-size:.78rem;}' +
       '#' + SECTION_ID + ' .fndag-nuevo:hover{background:#f2f7fa;}' +
+      '#' + SECTION_ID + ' .fndag-capt-btn{border:1px solid #17baef;color:#074f66;border-radius:14px;' +
+      'padding:2px 10px;font-size:.78rem;background:#eaf7fd;cursor:pointer;}' +
+      '#' + SECTION_ID + ' .fndag-capt-btn:hover{background:#d3eefb;}' +
+      '#' + SECTION_ID + ' .fndag-capt-btn:disabled{opacity:.5;cursor:default;}' +
+      '#' + SECTION_ID + ' .fndag-capt-chk{margin-left:8px;font-size:.76rem;opacity:.85;cursor:pointer;}' +
+      '#' + SECTION_ID + ' .fndag-capt-list{margin-top:4px;}' +
+      '#' + SECTION_ID + ' .fndag-capt-off{opacity:.55;}' +
       '#' + SECTION_ID + ' .fndag-tend{display:inline-block;margin-top:8px;border-radius:10px;padding:2px 10px;' +
       'font-size:.74rem;background:#e6f6e8;color:#1c7c34;}' +
       '#' + SECTION_ID + ' .fndag-tend.fndag-tend-baja{background:#fdeaea;color:#b03030;}' +
@@ -442,6 +449,13 @@
         }).join('') + '</div>';
     }
 
+    // Todas las captaciones del agente: el botón consulta por todos sus
+    // celulares y el check suma las retiradas (filtro en cliente, un fetch).
+    html += '<div class="fndag-bloque">' +
+      '<button type="button" class="fndag-capt-btn">📋 Ver captaciones</button>' +
+      '<label class="fndag-capt-chk"><input type="checkbox" class="fndag-capt-inac"> Incluye las inactivas</label>' +
+      '<div class="fndag-capt-list"></div></div>';
+
     if (d.tendencia) {
       var signo = d.tendencia.variacion >= 0 ? '+' : '';
       html += '<span class="fndag-tend' + (d.tendencia.variacion < 0 ? ' fndag-tend-baja' : '') + '">📈 ' +
@@ -467,6 +481,51 @@
 
     html += '</div>';
     return html;
+  }
+
+  // «Ver captaciones»: un solo fetch trae todas (activas + retiradas) por
+  // los celulares del agente; el check solo filtra lo ya traído.
+  function wireCaptaciones(res, agenteId) {
+    var btn = res.querySelector('.fndag-capt-btn');
+    if (!btn) return;
+    var chk = res.querySelector('.fndag-capt-inac');
+    var box = res.querySelector('.fndag-capt-list');
+    var _capt = null;
+    function pintar() {
+      if (!box || !_capt) return;
+      var conInac = !!(chk && chk.checked);
+      var lista = _capt.filter(function (c) { return conInac || c.activo; });
+      var nAct = _capt.filter(function (c) { return c.activo; }).length;
+      var titulo = nAct + ' activa' + (nAct === 1 ? '' : 's') +
+        (conInac ? ' · ' + (_capt.length - nAct) + ' inactiva' + ((_capt.length - nAct) === 1 ? '' : 's') : '');
+      box.innerHTML = '<div class="fndag-msg">' + esc(titulo) + '</div>' +
+        (lista.length ? lista.map(function (p) {
+          return '<a class="fndag-nuevo' + (p.activo ? '' : ' fndag-capt-off') +
+            '" href="/inmueble/' + encodeURIComponent(p._id) + '" target="_blank" rel="noopener">' +
+            esc(p.tipoInmueble || 'Inmueble') + ' en ' + esc(String(p.tipoNegocio || '—').toLowerCase()) +
+            ' · ' + usd(p.precio) + ' · ' + esc(p.zona || '—') +
+            (p.fecha ? ' · ' + fmtFecha(p.fecha) : '') +
+            (p.activo ? '' : ' · retirada') +
+            (p.duplicado ? ' · dup' : '') + '</a>';
+        }).join('') : '<div class="fndag-msg">Sin captaciones' + (conInac ? '' : ' activas') + ' registradas.</div>');
+    }
+    btn.addEventListener('click', function () {
+      if (_capt) { pintar(); return; }
+      btn.disabled = true;
+      apiGet('statetty/agentes/' + encodeURIComponent(agenteId) + '/captaciones?inactivas=1').then(function (r2) {
+        btn.disabled = false;
+        if (!r2 || !r2.ok || !r2.data) {
+          if (box) box.innerHTML = '<div class="fndag-msg">No se pudieron cargar las captaciones.</div>';
+          return;
+        }
+        _capt = r2.data.captaciones || [];
+        pintar();
+      }).catch(function () {
+        btn.disabled = false;
+        if (box) box.innerHTML = '<div class="fndag-msg">Error de conexión cargando captaciones.</div>';
+      });
+    });
+    if (chk) chk.addEventListener('change', function () { if (_capt) pintar(); });
   }
 
   // ------------------------------------------------------------------
@@ -579,6 +638,7 @@
           window.location.href = urlMapaAgencia(ag);
         }
       });
+      wireCaptaciones(res, id);
     }).catch(function () { msg('Error de conexión cargando la ficha.'); });
   }
 
