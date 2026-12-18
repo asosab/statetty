@@ -314,6 +314,38 @@ function marcaDe(input) {
 // Alias del viejo mapa.js (aceptaba marker/string/dato): misma salida.
 function getBrand(input) { return marcaDe(input); }
 
+// Nombre legible de la fuente del inmueble (botón «ver en …» del popup):
+// nombre administrado del registro de pointers > tabla estática > hostname
+// de la URL > 'la fuente'. A diferencia de marcaDe no castiga marcas
+// deshabilitadas: el pin cae a statetty pero el portal del link es el real.
+var NOMBRE_MARCA = {
+  remax: 'RE/MAX', c21: 'Century 21', bieni: 'Bien Inmuebles', idi: 'IDI',
+  uc: 'UltraCasas', ic: 'InfoCasas', capital: 'Capital Corp',
+  kw: 'Keller Williams', sce: 'Santa Cruz Estate', si: 'Sin Intermediarios',
+  laenc: 'LaEncontre', nexoi: 'Nexo Inmobiliario', houstyle: 'Houstyle',
+  tubalcon: 'TuBalcón', elfaro: 'El Faro', uno: 'Uno', hogaria: 'Hogaria',
+  statetty: 'Statetty'
+};
+
+function nombreFuente(dato) {
+  var key = '';
+  if (dato && typeof dato === 'object') {
+    var brocker = String(dato.brocker || dato.broker || '').toLowerCase();
+    key = PUNTEROS[brocker] || '';
+  }
+  if (!key) {
+    var hay = _haystackMarca(dato);
+    key = _marcaPorRegistro(hay) || _marcaPorTexto(hay) || _marcaPorUrl(hay) || '';
+  }
+  var reg = key ? _PTR[String(key).toLowerCase()] : null;
+  var nombre = (reg && reg.nombre) || (key && NOMBRE_MARCA[String(key).toLowerCase()]);
+  if (nombre) return nombre;
+  var m = String((dato && (dato.uid || dato.URL || dato.url)) || '')
+    .match(/^https?:\/\/(?:www\.)?([^/]+)/i);
+  if (!m) return 'la fuente';
+  return /(^|\.)statetty\.com$/i.test(m[1]) ? 'Statetty' : m[1];
+}
+
 // -------------------------------
 // Detección de país + teléfono wa.me
 // -------------------------------
