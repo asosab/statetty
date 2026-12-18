@@ -490,9 +490,9 @@
   // «Ver captaciones»: el botón es el único disparo y los checks
   // (marcados por defecto) son pasivos — solo definen qué hace el click.
   // · «Ver en el mapa» marcado → búsqueda normal preparada: el buscador de
-  //   inmuebles recibe un celular del agente en «Debe incluir» y el backend
-  //   lo resuelve a TODOS sus números (modo captador, sin geografía). Si el
-  //   formulario no está en la página se cae a pines públicos o deep-link.
+  //   inmuebles recibe todos los celulares del agente unidos con « o » en
+  //   «Debe incluir» (modo captador, sin geografía). Si el formulario no
+  //   está en la página se cae a pines públicos o deep-link.
   // · «Ver en el mapa» apagado → lista bajo la ficha via endpoint
   //   captaciones (un solo fetch trae activas + retiradas).
   // · «Incluye las inactivas» decide el estado en ambos destinos: el
@@ -562,16 +562,16 @@
         seguro();
       }).catch(function () { btn.disabled = false; msgError(); });
     }
-    // El primer celular con número: prepararBusqueda lo pasa al buscador
-    // y _captador (terminosEspeciales) lo expande a todos los phones del
-    // agente + sus agenteID. Varios celulares en whiteList caerían en $and
-    // (resultado vacío), por eso se manda uno solo.
-    function primerTelefono() {
-      var ph = (fichaData && fichaData.phones) || [];
-      for (var i = 0; i < ph.length; i++) {
-        if (ph[i] && ph[i].numero) return ph[i].numero;
-      }
-      return '';
+    // Todos los celulares del agente unidos con " o " en UN item del
+    // whiteList (plan listas-logicas: dentro del item las alternativas
+    // son OR). Cada una resuelve al agente → sus phones + agenteID, y si
+    // alguna no está consolidada su propio regex de 8 dígitos igual
+    // matchea — cobertura total de todos los números registrados.
+    function telefonos() {
+      return ((fichaData && fichaData.phones) || [])
+        .map(function (p) { return p && p.numero; })
+        .filter(Boolean)
+        .join(' o ');
     }
     function irAlMapa() {
       window.location.href = '/?captaciones=' + encodeURIComponent(agenteId) +
@@ -579,7 +579,7 @@
     }
     btn.addEventListener('click', function () {
       if (chkMapa && chkMapa.checked) {
-        if (prepararBusqueda(primerTelefono(), !!(chk && chk.checked))) return;
+        if (prepararBusqueda(telefonos(), !!(chk && chk.checked))) return;
         if (hayMapa()) { cargar(function () { pintar(); pintarMapa(true); }); return; }
         irAlMapa();
         return;
@@ -603,7 +603,7 @@
   }
 
   // Búsqueda normal preparada desde las captaciones: rellena el
-  // formulario del buscador de inmuebles (#fndInm-*) con un celular del
+  // formulario del buscador de inmuebles (#fndInm-*) con los celulares del
   // agente en «Debe incluir» y «Estado del inmueble» según el check de
   // inactivas, y dispara su botón Buscar — mismo pipeline que el usuario
   // (overlay, polling, renderMap con pines ricos, selección y círculo).
@@ -679,7 +679,7 @@
       var conInac = q.get('inactivas') === '1';
       apiGet('statetty/agentes/' + encodeURIComponent(agId) + '/captaciones?inactivas=1').then(function (r2) {
         if (!r2 || !r2.ok || !r2.data) return;
-        var tel = (r2.data.phones || [])[0] || '';
+        var tel = (r2.data.phones || []).filter(Boolean).join(' o ');
         if (formListo && tel && prepararBusqueda(tel, conInac)) return;
         if (mapaListo) {
           limpiarEstadoMapa();
