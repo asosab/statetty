@@ -800,7 +800,7 @@ function _pintarLoc(dato) {
   var brand = dato.brand;
 
   var icon = new L.Icon({
-    iconUrl: '/assets/images/pointers/pointer_' + brand + '.png',
+    iconUrl: pointerSrcDe(brand),
     shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
     iconSize: [40, 60], iconAnchor: [20, 60], popupAnchor: [1, -54], shadowSize: [60, 60]
   });

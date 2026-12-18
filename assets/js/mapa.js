@@ -339,6 +339,9 @@ async function init() {
   }
 
   await waitForKey();
+  // Registro de pointers (colección en la API): se descarga al cargar
+  // mapaShared; acá se espera para brandear ya con él en la primera pintada.
+  if (window.STT && STT.pointersReady) { try { await STT.pointersReady; } catch (e) {} }
   var usuario = window.STT && window.STT.getUsuario ? window.STT.getUsuario() : null;
 
   if (!_esAgente()) {

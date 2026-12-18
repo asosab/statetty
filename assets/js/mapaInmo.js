@@ -295,6 +295,7 @@ $(document).ready(function () {
       else if ((fullUrl || '').includes("santa-cruz.estate")) brand = 'sce';
       else if ((fullUrl || '').includes("bolivia.kw.com"))     brand = 'kw';
       else if ((fullUrl || '').includes("tubalcon"))           brand = 'tubalcon';
+      else if ((fullUrl || '').includes("hogaria"))            brand = 'hogaria';
       else brand = 'statetty';
 
       var icon = new L.Icon({

@@ -15,7 +15,7 @@
   var PIN = '/assets/images/pointers/pointer_statetty.png';
 
   function iconoPara(tipo, marca) {
-    var src = '/assets/images/pointers/pointer_' + (marca || 'statetty') + '.png';
+    var src = pointerSrcDe(marca || 'statetty');
     return L.divIcon({
       className: 'pin-tipo',
       html: '<img class="pin-img" src="' + src + '" alt=""' +

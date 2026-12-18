@@ -217,7 +217,11 @@
     // getToken() devuelve null hasta que auth.js termina su flujo: esperar (lo mismo
     // que datos.js) para no buscar en la shape pública habiendo sesión. Sin sesión
     // pendiente el fetch sale directo (no hay nada que esperar).
-    var listo = (window.STT && window.STT.ready) ? window.STT.ready.catch(function () {}) : null;
+    var listo = Promise.all([
+      (window.STT && window.STT.ready) ? window.STT.ready.catch(function () {}) : null,
+      // pointersReady: el registro de la colección `pointers` brandea las URLs.
+      (window.STT && window.STT.pointersReady) ? window.STT.pointersReady.catch(function () {}) : null,
+    ]);
     var lanzarBusqueda = function () {
       var token = window.STT && window.STT.getToken ? window.STT.getToken() : '';
       // Stream NDJSON apagado (decisión del dueño 2026-11-10): más lento y

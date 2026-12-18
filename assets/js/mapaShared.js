@@ -194,8 +194,62 @@ var PUNTEROS = {
   bo_ic: 'ic', pe_ic: 'ic',
   bo_capital: 'capital', bo_kw: 'kw', bo_sce: 'sce',
   bo_si: 'si', pe_laenc: 'laenc', pe_nexoi: 'nexoi',
-  bo_houstyle: 'houstyle', bo_tub: 'tubalcon'
+  bo_houstyle: 'houstyle', bo_tub: 'tubalcon', bo_hog: 'hogaria'
 };
+
+// -------------------------------
+// Registro dinámico de pointers (colección `pointers` en la API).
+// GET /statetty/pointers devuelve [{key,enabled,urls,imagen}]; se descarga al
+// cargar el script y marcaDe/pointerSrcDe lo consultan de forma síncrona.
+// Las `urls` del registro ganan a las tablas estáticas; un doc deshabilitado
+// suprime la marca aunque la tabla la reconozca. Sin API → solo lo estático.
+// -------------------------------
+var _PTR = {};
+// Keys del registro (minúsculas) → clave de archivo histórica cuando difiere.
+var _PTR_CANON = { c21: 'C21', idi: 'IDI', uc: 'UC' };
+function _cargarPunteros() {
+  var fin = function () {};
+  try {
+    var base = (window.STATETTY_CONFIG && STATETTY_CONFIG.WS_API_BASE) || '';
+    if (!base || typeof fetch !== 'function') return Promise.resolve();
+    return fetch(base.replace(/\/?$/, '/') + 'statetty/pointers')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok && Array.isArray(d.items)) {
+          d.items.forEach(function (it) { if (it && it.key) _PTR[String(it.key).toLowerCase()] = it; });
+        }
+      })
+      .catch(fin);
+  } catch (e) { return Promise.resolve(); }
+}
+window.STT = window.STT || {};
+window.STT.pointersReady = _cargarPunteros();
+
+// Match del haystack contra las urls de los pointers habilitados del registro.
+function _marcaPorRegistro(hay) {
+  var keys = Object.keys(_PTR);
+  for (var i = 0; i < keys.length; i++) {
+    var p = _PTR[keys[i]];
+    if (p.enabled === false || !Array.isArray(p.urls)) continue;
+    for (var j = 0; j < p.urls.length; j++) {
+      if (p.urls[j] && hay.indexOf(p.urls[j]) > -1) return _PTR_CANON[p.key] || p.key;
+    }
+  }
+  return null;
+}
+
+// Aplica el estado del registro a una key ya resuelta: disabled → statetty.
+function _puntoFinal(key) {
+  var d = _PTR[String(key).toLowerCase()];
+  return (d && d.enabled === false) ? 'statetty' : key;
+}
+
+// URL de la imagen del pin: la administrada (storage del API) si el registro
+// la trae, si no el archivo del sitio pointer_<key>.png.
+function pointerSrcDe(key) {
+  var d = _PTR[String(key || '').toLowerCase()];
+  return (d && d.imagen) ? d.imagen : '/assets/images/pointers/pointer_' + (key || 'statetty') + '.png';
+}
 
 // Marcas chicas: sin brocker propio en la BD, se reconocen por otros medios.
 // string = substring (minúsculas); RegExp = la que escribas.
@@ -238,6 +292,7 @@ function _marcaPorUrl(hay) {
   if (hay.indexOf('nexoinmobiliario.pe') > -1) return 'nexoi';
   if (hay.indexOf('kw.com') > -1 || hay.indexOf('kwbolivia.com') > -1) return 'kw';
   if (hay.indexOf('tubalcon') > -1) return 'tubalcon';
+  if (hay.indexOf('hogaria') > -1) return 'hogaria';
   return null;
 }
 
@@ -248,12 +303,12 @@ function marcaDe(input) {
   var dato = (typeof input === 'object' && input.dato) ? input.dato : input;
   if (typeof dato === 'object' && dato) {
     var brocker = String(dato.brocker || dato.broker || '').toLowerCase();
-    if (PUNTEROS[brocker]) return PUNTEROS[brocker];
+    if (PUNTEROS[brocker]) return _puntoFinal(PUNTEROS[brocker]);
   }
   var hay = (typeof input === 'string')
     ? input.toLowerCase()
     : _haystackMarca(dato);
-  return _marcaPorTexto(hay) || _marcaPorUrl(hay) || 'statetty';
+  return _puntoFinal(_marcaPorRegistro(hay) || _marcaPorTexto(hay) || _marcaPorUrl(hay) || 'statetty');
 }
 
 // Alias del viejo mapa.js (aceptaba marker/string/dato): misma salida.
