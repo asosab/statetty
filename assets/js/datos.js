@@ -23,14 +23,22 @@ async function fetchBuscarMapa(token) {
   console.log('[fetchBuscarMapa] Iniciando petición a:', url);
 
   var res;
+  // Timeout: un socket colgado (server que no responde ni cierra) dejaba el
+  // fetch pendiente para siempre y el cartel "Recuperando tu última búsqueda"
+  // pegado en pantalla. El abort también corta un res.json() trabado a mitad
+  // de cuerpo.
+  var abortFetch = new AbortController();
+  var fetchTimer = setTimeout(function () { abortFetch.abort(); }, 60000);
   try {
     res = await fetch(url, {
       method: 'POST',
       cache: 'no-store',
+      signal: abortFetch.signal,
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
       body: JSON.stringify({ ultima: true, pos: window.STT_CODIGO_POS || undefined })
     });
   } catch (e) {
+    clearTimeout(fetchTimer);
     console.error('[fetchBuscarMapa] Error de red al hacer fetch:', e);
     return null;
   }
@@ -43,6 +51,8 @@ async function fetchBuscarMapa(token) {
   } catch (e) {
     console.error('[fetchBuscarMapa] Respuesta no JSON. status=', res.status);
     return { ok: false, error: 'HTTP ' + res.status };
+  } finally {
+    clearTimeout(fetchTimer);
   }
 
   console.log('[fetchBuscarMapa] JSON parseado. Claves recibidas:', Object.keys(data || {}));

@@ -31,6 +31,10 @@ function _esAgente() { return window.STT_MAPA.modo === 'agente'; }
 // abierta). El avatar queda: sigue dando acceso a los links de usuario.
 function _degradarAPublico() {
   window.STT_MAPA.modo = 'publico';
+  // __activo se libera: si la sesión recupera acceso (evaluar o recargarMapa)
+  // el modo agente puede re-activarse; con el latch puesto quedaba en público
+  // para siempre y el siguiente init() dejaba el cartel de carga pegado.
+  __activo = false;
   _toolboxCerrar(false);
 }
 
@@ -337,7 +341,15 @@ async function init() {
   await waitForKey();
   var usuario = window.STT && window.STT.getUsuario ? window.STT.getUsuario() : null;
 
-  if (!_esAgente()) { $('#loading-indicator').hide(); return; }
+  if (!_esAgente()) {
+    // La recarga llegó tras una búsqueda que el backend aceptó pero el modo
+    // quedó en 'publico' (sesión degradada o evaluada sin token a tiempo):
+    // si el usuario tiene acceso se re-activa el modo agente y se repinta.
+    if (!_usuarioConTiempo()) { _cargandoOcultar(); return; }
+    var reactivar = activarModoAgente();
+    if (reactivar) return reactivar;
+    window.STT_MAPA.modo = 'agente';
+  }
 
   // Stream NDJSON apagado (decisión del dueño 2026-11-10): era más lento y
   // rompió el arranque — se vuelve al JSON único de fetchBuscarMapa.
@@ -498,7 +510,7 @@ async function init() {
 // ---------- Activación del modo agente ----------
 
 function activarModoAgente() {
-  if (__activo) return;
+  if (__activo) return null;
   __activo = true;
   window.STT_MAPA.modo = 'agente';
   if (typeof initACMTools === 'function') initACMTools();
@@ -506,7 +518,9 @@ function activarModoAgente() {
   if (window.map && typeof initACMMapClickMarker === 'function') {
     try { initACMMapClickMarker(map); } catch (e) {}
   }
-  init().catch(function(e) {
+  // Devuelve la promesa del init: recargarMapa (fndInm) la espera para quitar
+  // su overlay solo cuando el repintado terminó.
+  return init().catch(function(e) {
     console.error('Error al cargar datos del mapa', e);
     _cargandoOcultar();
   });
