@@ -23,8 +23,8 @@ Lo activamos en periodo de prueba: la regla ya corre todas las noches, pero los 
 
 Cada fuente define cuánto vive un aviso según el tipo de negocio:
 
-- **Galerías** (InfoCasas, TuBalcón y portales parecidos): alquileres a los 3 meses, ventas y anticréticos a los 12.
-- **Inmobiliarias** (RE/MAX, Century 21, Capital y las demás agencias): alquileres a los 6 meses, ventas a los 24 y anticréticos a los 12.
+- **Galerías** (InfoCasas y portales parecidos): alquileres a los 3 meses, ventas y anticréticos a los 12.
+- **Inmobiliarias** (RE/MAX, Century 21, TuBalcón, Capital y las demás agencias): alquileres a los 6 meses, ventas a los 24 y anticréticos a los 12.
 
 Cada noche un proceso revisa la antigüedad de todo lo activo. El aviso que pasó su límite se desactiva con motivo «caducidad»: no se borra, queda guardado como inactivo. Y si el portal de origen lo sigue mostrando, no vuelve a colarse por el raspado — un aviso caducado no se reactiva solo.
 
