@@ -450,10 +450,12 @@
     }
 
     // Todas las captaciones del agente: el botón consulta por todos sus
-    // celulares y el check suma las retiradas (filtro en cliente, un fetch).
+    // celulares, el check de inactivas suma las retiradas y «Ver en el
+    // mapa» limpia el estado del mapa y las pinta ahí (filtro en cliente).
     html += '<div class="fndag-bloque">' +
       '<button type="button" class="fndag-capt-btn">📋 Ver captaciones</button>' +
       '<label class="fndag-capt-chk"><input type="checkbox" class="fndag-capt-inac"> Incluye las inactivas</label>' +
+      '<label class="fndag-capt-chk"><input type="checkbox" class="fndag-capt-mapa"> Ver en el mapa</label>' +
       '<div class="fndag-capt-list"></div></div>';
 
     if (d.tendencia) {
@@ -484,17 +486,21 @@
   }
 
   // «Ver captaciones»: un solo fetch trae todas (activas + retiradas) por
-  // los celulares del agente; el check solo filtra lo ya traído.
+  // los celulares del agente; los checks solo repintan lo ya traído.
   function wireCaptaciones(res, agenteId) {
     var btn = res.querySelector('.fndag-capt-btn');
     if (!btn) return;
     var chk = res.querySelector('.fndag-capt-inac');
+    var chkMapa = res.querySelector('.fndag-capt-mapa');
     var box = res.querySelector('.fndag-capt-list');
     var _capt = null;
+    function listaFiltrada() {
+      var conInac = !!(chk && chk.checked);
+      return (_capt || []).filter(function (c) { return conInac || c.activo; });
+    }
     function pintar() {
       if (!box || !_capt) return;
-      var conInac = !!(chk && chk.checked);
-      var lista = _capt.filter(function (c) { return conInac || c.activo; });
+      var lista = listaFiltrada();
       var nAct = _capt.filter(function (c) { return c.activo; }).length;
       var titulo = nAct + ' activa' + (nAct === 1 ? '' : 's') +
         (conInac ? ' · ' + (_capt.length - nAct) + ' inactiva' + ((_capt.length - nAct) === 1 ? '' : 's') : '');
@@ -509,23 +515,109 @@
             (p.duplicado ? ' · dup' : '') + '</a>';
         }).join('') : '<div class="fndag-msg">Sin captaciones' + (conInac ? '' : ' activas') + ' registradas.</div>');
     }
-    btn.addEventListener('click', function () {
-      if (_capt) { pintar(); return; }
+    function pintarMapa() {
+      limpiarEstadoMapa();
+      window.STT_MAPA_PUBLICO.pintar(captacionesAMapa(listaFiltrada()));
+      try { if (window.STT_TOOLBOX && STT_TOOLBOX.cerrar) STT_TOOLBOX.cerrar(false); } catch (e) {}
+    }
+    function cargar(luego, fallo) {
+      if (_capt) { luego(); return; }
       btn.disabled = true;
       apiGet('statetty/agentes/' + encodeURIComponent(agenteId) + '/captaciones?inactivas=1').then(function (r2) {
         btn.disabled = false;
-        if (!r2 || !r2.ok || !r2.data) {
-          if (box) box.innerHTML = '<div class="fndag-msg">No se pudieron cargar las captaciones.</div>';
-          return;
-        }
+        if (!r2 || !r2.ok || !r2.data) { if (fallo) fallo(); return; }
         _capt = r2.data.captaciones || [];
-        pintar();
-      }).catch(function () {
-        btn.disabled = false;
-        if (box) box.innerHTML = '<div class="fndag-msg">Error de conexión cargando captaciones.</div>';
+        luego();
+      }).catch(function () { btn.disabled = false; if (fallo) fallo(); });
+    }
+    btn.addEventListener('click', function () {
+      cargar(pintar, function () {
+        if (box) box.innerHTML = '<div class="fndag-msg">No se pudieron cargar las captaciones.</div>';
       });
     });
-    if (chk) chk.addEventListener('change', function () { if (_capt) pintar(); });
+    if (chk) chk.addEventListener('change', function () {
+      if (!_capt) return;
+      pintar();
+      if (chkMapa && chkMapa.checked) pintarMapa();
+    });
+    if (chkMapa) chkMapa.addEventListener('change', function () {
+      if (chkMapa.checked) {
+        if (!window.map || !window.STT_MAPA_PUBLICO) {
+          // Fuera del mapa (páginas standalone): deep-link a la portada;
+          // intentarCaptacionesDeUrl() lo pinta cuando el mapa monta.
+          window.location.href = '/?captaciones=' + encodeURIComponent(agenteId) +
+            ((chk && chk.checked) ? '&inactivas=1' : '');
+          return;
+        }
+        cargar(function () { pintar(); pintarMapa(); },
+          function () { chkMapa.checked = false; });
+      } else {
+        try { if (window.STT_MAPA_PUBLICO) window.STT_MAPA_PUBLICO.limpiar(); } catch (e) {}
+      }
+    });
+  }
+
+  // Limpia el estado visible del mapa: figuras dibujadas, pines de la
+  // búsqueda anterior (con sus overlays del modo agente), círculo/cruz de
+  // renderMap, selección y el pin de agencia de este widget.
+  function limpiarEstadoMapa() {
+    if (!window.map || !window.L) return;
+    try { if (_pinAg) { window.map.removeLayer(_pinAg); _pinAg = null; } } catch (e) {}
+    try { if (window.STT_FIGURAS && STT_FIGURAS.limpiar) STT_FIGURAS.limpiar(); } catch (e) {}
+    try {
+      (window.markers || []).forEach(function (o) {
+        [o && o.overlay, o && o.nuevoOverlay].forEach(function (l) {
+          if (l && window.map.hasLayer(l)) window.map.removeLayer(l);
+        });
+      });
+    } catch (e) {}
+    try {
+      ['circuloBusqueda', 'cruzCentro'].forEach(function (g) {
+        var l = window[g];
+        if (l && window.map.hasLayer(l)) window.map.removeLayer(l);
+      });
+      window.seleccionados = [];
+    } catch (e) {}
+  }
+
+  // Forma que entiende STT_MAPA_PUBLICO.pintar(): lat/lng numéricos,
+  // marca del brocker, popup con «Ver ficha» a la página local.
+  function captacionesAMapa(lista) {
+    return (lista || []).filter(function (c) {
+      return isFinite(parseFloat(c.lat)) && isFinite(parseFloat(c.lng));
+    }).map(function (c) {
+      return {
+        lat: c.lat, lng: c.lng, tipoInmueble: c.tipoInmueble,
+        tipoNegocio: c.tipoNegocio, precio: c.precio, nombre: c.nombre,
+        dormitorios: c.dormitorios, banos: c.banos, m2c: c.m2c, m2t: c.m2t,
+        brocker: c.brocker, url: '/inmueble/' + encodeURIComponent(c._id),
+        _id: c._id, activo: c.activo,
+      };
+    });
+  }
+
+  // ?captaciones=<id>[&inactivas=1]: deep-link desde una página sin mapa —
+  // cuando el widget monta en la portada limpia el mapa y pinta ahí.
+  function intentarCaptacionesDeUrl(intentos) {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var agId = q.get('captaciones');
+      if (!agId) return;
+      if (!window.map || !window.L || !window.STT_MAPA_PUBLICO) {
+        if (intentos > 0) setTimeout(function () { intentarCaptacionesDeUrl(intentos - 1); }, 600);
+        return;
+      }
+      var conInac = q.get('inactivas') === '1';
+      apiGet('statetty/agentes/' + encodeURIComponent(agId) + '/captaciones?inactivas=1').then(function (r2) {
+        if (!r2 || !r2.ok || !r2.data) return;
+        limpiarEstadoMapa();
+        var lista = (r2.data.captaciones || []).filter(function (c) { return conInac || c.activo; });
+        window.STT_MAPA_PUBLICO.pintar(captacionesAMapa(lista));
+      });
+      q.delete('captaciones'); q.delete('inactivas');
+      var resto = q.toString();
+      try { history.replaceState(null, '', window.location.pathname + (resto ? '?' + resto : '')); } catch (e) {}
+    } catch (e) {}
   }
 
   // ------------------------------------------------------------------
@@ -752,6 +844,7 @@
     containerEl.appendChild(buildSection(usuario, opts));
     poblarPaises(paisPorDefecto(usuario));
     intentarPinDeUrl(8);
+    intentarCaptacionesDeUrl(8);
     return true;
   }
 

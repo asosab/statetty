@@ -937,7 +937,8 @@ permalink: /manual/
         (con su pin en el mapa de Statetty), el código RENAPSI si lo tiene (verde si está vigente,
         rojo si ya venció), licencia y correo, teléfonos con botón directo a WhatsApp, sus
         estadísticas y sus captaciones del mes. El botón «Ver captaciones» lista todos los avisos
-        ligados a sus celulares; con «Incluye las inactivas» suma también los retirados. Tocar la
+        ligados a sus celulares; con «Incluye las inactivas» suma también los retirados, y con
+        «Ver en el mapa» limpia el mapa y los pinta como pines con su ficha al tocarlos. Tocar la
         foto la abre a pantalla completa. Si solo hay una coincidencia, la ficha se abre directo.</p>
         <p>Desde la caja del mapa también funciona: escribe "agente" seguido del nombre (por ejemplo
         "agente pérez") y el buscador se abre solo con el resultado cargado.</p>
