@@ -693,7 +693,7 @@ function _popupDeDato(dato) {
         .trim()
     : '';
 
-  const nombreCorto   = limpio ? ' ' + limpio.split(/\s+/).slice(0,2).join(' ') : '';
+  const nombreCorto   = limpio ? ' ' + limpio.split(/\s+/).slice(0,2).join(' ') : ' captador/dueño';
   const nombreCortito = limpio ? ' ' + limpio.split(/\s+/).slice(0,1).join(' ') : '';
 
   var cel = '';
