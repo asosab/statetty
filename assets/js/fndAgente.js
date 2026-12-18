@@ -449,13 +449,13 @@
         }).join('') + '</div>';
     }
 
-    // Todas las captaciones del agente: el botón consulta por todos sus
-    // celulares, el check de inactivas suma las retiradas y «Ver en el
-    // mapa» limpia el estado del mapa y las pinta ahí (filtro en cliente).
+    // Todas las captaciones del agente: se cargan solas al abrir la ficha
+    // y los checks (marcados por defecto) deciden si la lista suma las
+    // retiradas y si el mapa se limpia y las pinta como pines.
     html += '<div class="fndag-bloque">' +
       '<button type="button" class="fndag-capt-btn">📋 Ver captaciones</button>' +
-      '<label class="fndag-capt-chk"><input type="checkbox" class="fndag-capt-inac"> Incluye las inactivas</label>' +
-      '<label class="fndag-capt-chk"><input type="checkbox" class="fndag-capt-mapa"> Ver en el mapa</label>' +
+      '<label class="fndag-capt-chk"><input type="checkbox" class="fndag-capt-inac" checked> Incluye las inactivas</label>' +
+      '<label class="fndag-capt-chk"><input type="checkbox" class="fndag-capt-mapa" checked> Ver en el mapa</label>' +
       '<div class="fndag-capt-list"></div></div>';
 
     if (d.tendencia) {
@@ -485,21 +485,31 @@
     return html;
   }
 
-  // «Ver captaciones»: un solo fetch trae todas (activas + retiradas) por
-  // los celulares del agente; los checks solo repintan lo ya traído.
+  // «Ver captaciones»: al abrir la ficha se cargan solas (un solo fetch
+  // trae activas + retiradas por los celulares del agente) y los checks
+  // —marcados por defecto— repintan lista y mapa con lo ya traído.
   function wireCaptaciones(res, agenteId) {
     var btn = res.querySelector('.fndag-capt-btn');
     if (!btn) return;
     var chk = res.querySelector('.fndag-capt-inac');
     var chkMapa = res.querySelector('.fndag-capt-mapa');
     var box = res.querySelector('.fndag-capt-list');
-    var _capt = null;
+    var _capt = null, _enMapa = false;
+    var hayMapa = function () { return !!(window.map && window.L && window.STT_MAPA_PUBLICO); };
     function listaFiltrada() {
       var conInac = !!(chk && chk.checked);
       return (_capt || []).filter(function (c) { return conInac || c.activo; });
     }
+    function msgError(r2) {
+      if (!box) return;
+      var t = (r2 && r2.error === 'demasiadas_busquedas')
+        ? 'Demasiadas búsquedas seguidas — espera un momento.'
+        : 'No se pudieron cargar las captaciones.';
+      box.innerHTML = '<div class="fndag-msg">' + esc(t) + '</div>';
+    }
     function pintar() {
       if (!box || !_capt) return;
+      var conInac = !!(chk && chk.checked);
       var lista = listaFiltrada();
       var nAct = _capt.filter(function (c) { return c.activo; }).length;
       var titulo = nAct + ' activa' + (nAct === 1 ? '' : 's') +
@@ -513,45 +523,63 @@
             (p.fecha ? ' · ' + fmtFecha(p.fecha) : '') +
             (p.activo ? '' : ' · retirada') +
             (p.duplicado ? ' · dup' : '') + '</a>';
-        }).join('') : '<div class="fndag-msg">Sin captaciones' + (conInac ? '' : ' activas') + ' registradas.</div>');
+        }).join('') : '<div class="fndag-msg">Sin captaciones registradas.</div>');
     }
-    function pintarMapa() {
+    function pintarMapa(cerrarPanel) {
+      if (!hayMapa()) return;
       limpiarEstadoMapa();
       window.STT_MAPA_PUBLICO.pintar(captacionesAMapa(listaFiltrada()));
-      try { if (window.STT_TOOLBOX && STT_TOOLBOX.cerrar) STT_TOOLBOX.cerrar(false); } catch (e) {}
+      _enMapa = true;
+      if (cerrarPanel) {
+        try { if (window.STT_TOOLBOX && STT_TOOLBOX.cerrar) STT_TOOLBOX.cerrar(false); } catch (e) {}
+      }
     }
-    function cargar(luego, fallo) {
-      if (_capt) { luego(); return; }
+    // fetch único; un error del servidor NO toca los checks (la
+    // preferencia del usuario no se borra por un fallo de red).
+    function cargar(luego) {
+      var seguro = function () {
+        try { luego(); }
+        catch (e) { try { console.warn('fndag captaciones:', e && e.message); } catch (_) {} }
+      };
+      if (_capt) { seguro(); return; }
       btn.disabled = true;
       apiGet('statetty/agentes/' + encodeURIComponent(agenteId) + '/captaciones?inactivas=1').then(function (r2) {
         btn.disabled = false;
-        if (!r2 || !r2.ok || !r2.data) { if (fallo) fallo(); return; }
+        if (!r2 || !r2.ok || !r2.data) { msgError(r2); return; }
         _capt = r2.data.captaciones || [];
-        luego();
-      }).catch(function () { btn.disabled = false; if (fallo) fallo(); });
+        seguro();
+      }).catch(function () { btn.disabled = false; msgError(); });
     }
-    btn.addEventListener('click', function () {
-      cargar(pintar, function () {
-        if (box) box.innerHTML = '<div class="fndag-msg">No se pudieron cargar las captaciones.</div>';
+    function irAlMapa() {
+      window.location.href = '/?captaciones=' + encodeURIComponent(agenteId) +
+        ((chk && chk.checked) ? '&inactivas=1' : '');
+    }
+    function aplicar(navegarSinMapa) {
+      cargar(function () {
+        pintar();
+        if (chkMapa && chkMapa.checked) {
+          // Pinta sin cerrar el panel: cerrar solo responde al check
+          // explícito (acción deliberada «ver en el mapa»).
+          if (hayMapa()) pintarMapa(false);
+          else if (navegarSinMapa) irAlMapa();
+        }
       });
-    });
+    }
+    // Auto-carga al abrir la ficha: la lista aparece siempre; el mapa
+    // solo si existe (nunca se navega solo desde una página standalone).
+    aplicar(false);
+    btn.addEventListener('click', function () { aplicar(true); });
     if (chk) chk.addEventListener('change', function () {
       if (!_capt) return;
       pintar();
-      if (chkMapa && chkMapa.checked) pintarMapa();
+      if (_enMapa) pintarMapa(false);
     });
     if (chkMapa) chkMapa.addEventListener('change', function () {
       if (chkMapa.checked) {
-        if (!window.map || !window.STT_MAPA_PUBLICO) {
-          // Fuera del mapa (páginas standalone): deep-link a la portada;
-          // intentarCaptacionesDeUrl() lo pinta cuando el mapa monta.
-          window.location.href = '/?captaciones=' + encodeURIComponent(agenteId) +
-            ((chk && chk.checked) ? '&inactivas=1' : '');
-          return;
-        }
-        cargar(function () { pintar(); pintarMapa(); },
-          function () { chkMapa.checked = false; });
+        if (!hayMapa()) { irAlMapa(); return; }
+        cargar(function () { pintarMapa(true); });
       } else {
+        _enMapa = false;
         try { if (window.STT_MAPA_PUBLICO) window.STT_MAPA_PUBLICO.limpiar(); } catch (e) {}
       }
     });
