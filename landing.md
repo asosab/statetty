@@ -160,14 +160,14 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
       <article class="camino">
         <h3>Si eres agente</h3>
         <ol>
-          <li>Crea tu cuenta en la web. Tarda menos de un minuto.</li>
+          <li>Entra con tu correo: si es tu primera vez, la cuenta se crea al instante. Completas tus datos en «Mis Datos» y ya está.</li>
           <li>Busca en el mapa con filtros de zona, radio y precio. Cada resultado trae datos de mercado y un pin de análisis comparativo.</li>
           <li>Activa el monitor: Statetty sigue más de 100 grupos de WhatsApp y te avisa cuando algo coincide con tu búsqueda o tu captación.</li>
           <li>Genera un reporte PDF o exporta a Google Sheets y se lo mandas a tu cliente.</li>
         </ol>
         <p class="nota">Si te sirve, las alertas también te pueden llegar por Telegram con @StatettyBot. Es opcional: todo lo demás funciona igual desde la web.</p>
         <div class="acciones">
-          <a class="btn" href="https://wa.me/59178447518?text=Hola%20Statetty%2C%20soy%20agente%20inmobiliario%20y%20quiero%20mi%20cuenta" target="_blank" rel="noopener">Quiero mi cuenta</a>
+          <a class="btn" href="#" onclick="window.STT&&STT.startLogin&&STT.startLogin();return false">Quiero mi cuenta</a>
           <a class="btn sec" href="https://t.me/statettybot" target="_blank" rel="noopener">Abrir el bot en Telegram</a>
         </div>
       </article>
@@ -214,7 +214,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
     <p>El mapa es gratis para quien busca. Las herramientas son para quien vende.</p>
     <div class="acciones">
       <a class="btn" href="/">Buscar inmuebles</a>
-      <a class="btn sec" href="https://wa.me/59178447518?text=Hola%20Statetty%2C%20soy%20agente%20inmobiliario%20y%20quiero%20mi%20cuenta" target="_blank" rel="noopener">Soy agente</a>
+      <a class="btn sec" href="#" onclick="window.STT&&STT.startLogin&&STT.startLogin();return false">Soy agente</a>
     </div>
   </div>
 </section>
