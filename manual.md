@@ -944,7 +944,8 @@ permalink: /manual/
         estadísticas y sus captaciones del mes. El botón "Ver captaciones" trae todos los avisos
         ligados a sus celulares y los checks junto a él vienen marcados, pero no hacen nada por sí
         solos: solo definen qué dispara ese click. Con "Ver en el mapa" marcado, el click corre una
-        búsqueda normal del buscador con los celulares del agente ya cargados en "Debe incluir" — el
+        búsqueda normal del buscador con los celulares del agente ya cargados en "Debe incluir" — sin
+        límite de antigüedad ni de zona, trae todo lo del captador — el
         mismo resultado que escribirlo a mano, pines con su ficha completa al tocarlos. Sin ese
         check, los avisos se listan debajo de la ficha. "Incluye las inactivas" suma las retiradas en
         cualquiera de los dos casos. Tocar la foto la abre a pantalla completa. Si solo hay una

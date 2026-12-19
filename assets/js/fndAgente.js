@@ -602,21 +602,39 @@
     });
   }
 
-  // Búsqueda normal preparada desde las captaciones: rellena el
-  // formulario del buscador de inmuebles (#fndInm-*) con los celulares del
-  // agente en «Debe incluir» y «Estado del inmueble» según el check de
-  // inactivas, y dispara su botón Buscar — mismo pipeline que el usuario
-  // (overlay, polling, renderMap con pines ricos, selección y círculo).
+  // Búsqueda normal preparada desde las captaciones: resetea el
+  // formulario del buscador (#fndInm-form) y rellena «Debe incluir» con
+  // los celulares del agente unidos con « o » — mismo pipeline que el
+  // usuario (overlay, polling, renderMap con pines ricos, selección y
+  // círculo). La búsqueda debe traer TODO lo del captador: sin antigüedad
+  // (el def del form es 3 meses), sin exclusiones (el def de blackList es
+  // «infocasas») y sin zona (el modo captador la ignora, pero si algún
+  // celular no se detecta como tal, una zona vieja filtraría de más).
+  // «Estado del inmueble» queda Todos o Solo activos según el check.
+  // Ojo: el backend defaultea antiguedad=3 cuando el param viene vacío,
+  // por eso se manda 999 meses (≈sin límite) y no ''.
+  // No se usa #fndInm-btn-reset porque su click abre un confirm().
   // Devuelve false cuando el buscador no está montado en la página.
-  function prepararBusqueda(telefono, conInactivas) {
+  function prepararBusqueda(telefonos, conInactivas) {
     var btnBuscar = document.getElementById('fndInm-btn-buscar');
-    var wl = document.getElementById('fndInm-whiteList');
-    if (!telefono || !btnBuscar || !wl) return false;
-    var btnReset = document.getElementById('fndInm-btn-reset');
-    if (btnReset) btnReset.click();
-    wl.value = telefono;
-    var act = document.getElementById('fndInm-activos');
-    if (act) act.value = conInactivas ? '2' : '1';
+    var form = document.getElementById('fndInm-form');
+    if (!telefonos || !btnBuscar || !form) return false;
+    form.reset();
+    var set = function (name, v) {
+      var el = form.elements[name];
+      if (!el) return;
+      el.value = v;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    set('whiteList', telefonos);
+    set('blackList', '');
+    set('antiguedad', '999');
+    set('pMin', '0');
+    set('latlng', '');
+    set('lat', '');
+    set('lng', '');
+    set('dist', '');
+    set('activos', conInactivas ? '2' : '1');
     btnBuscar.click();
     try { if (window.STT_TOOLBOX && STT_TOOLBOX.cerrar) STT_TOOLBOX.cerrar(false); } catch (e) {}
     return true;
