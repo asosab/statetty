@@ -243,13 +243,18 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
     var ul=document.getElementById('stt-fuentes');
     if(ul&&d.fuentes&&d.fuentes.length){
       ul.innerHTML='';
-      d.fuentes.slice(0,8).forEach(function(f){
+      var vistos={},top=[];
+      d.fuentes.forEach(function(f){
+        if(vistos[f.nombre]||top.length>=8)return;
+        vistos[f.nombre]=1;top.push(f);
+      });
+      top.forEach(function(f){
         var li=document.createElement('li');
         li.textContent=f.nombre;
         li.title=miles(f.total)+' inmuebles';
         ul.appendChild(li);
       });
-      if(d.fuentes.length>8){var mas=document.createElement('li');mas.textContent='y más';ul.appendChild(mas);}
+      if(d.fuentes.length>top.length){var mas=document.createElement('li');mas.textContent='y más';ul.appendChild(mas);}
     }
   }).catch(function(){});
 })();
