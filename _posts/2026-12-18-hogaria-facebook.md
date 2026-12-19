@@ -25,7 +25,7 @@ Acá lo ves en un minuto:
 
 ## Cómo se ven
 
-Los avisos de Hogaria llevan el pin verde de la marca y su ficha tiene dos botones para seguir el hilo: «ver en Hogaria» te lleva a la publicación en el portal, y desde ahí podés saltar al anuncio original en Facebook cuando existe. El contacto que muestra la ficha es el del captador con su número de WhatsApp, igual que en el resto de fuentes.
+Los avisos de Hogaria llevan el pin verde de la marca y su ficha tiene dos botones para seguir el hilo: "ver en Hogaria" te lleva a la publicación en el portal, y desde ahí podés saltar al anuncio original en Facebook cuando existe. El contacto que muestra la ficha es el del captador con su número de WhatsApp, igual que en el resto de fuentes.
 
 ![Pin de Hogaria en el mapa con la ficha del inmueble y el botón "ver en Hogaria"](/assets/images/posts/2026-12-18-hogaria-pin.jpg)
 

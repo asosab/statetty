@@ -33,7 +33,7 @@ Y acá la parte que me gusta: esto **no pide cuenta ni saldo**. Si el aviso ya e
 
 Con cuenta activa, cuando el aviso todavía no está en la base, Statetty va y lo busca del sitio de origen mientras esperás. Desde el menú de tu cuenta abrí **Buscar Inmuebles**, expandí el grupo "Búsqueda por URL" y pegá el link ahí: ese campo manda solo, el resto del formulario se ignora.
 
-La búsqueda espera al scraping y cuando termina el inmueble entra como **«¡Nuevo!»**, marcado en el mapa con su ficha completa: fotos, precio, ubicación y datos del agente. Recién ingresado, con "Publicado hoy" en la ficha.
+La búsqueda espera al scraping y cuando termina el inmueble entra como **"¡Nuevo!"**, marcado en el mapa con su ficha completa: fotos, precio, ubicación y datos del agente. Recién ingresado, con "Publicado hoy" en la ficha.
 
 ![Campo Búsqueda por URL del buscador de inmuebles](/assets/images/posts/2026-12-10-url-formulario.jpg)
 
