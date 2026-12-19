@@ -404,8 +404,11 @@ permalink: /manual/
         izquierda; un toque sobre ese icono la devuelve.</p>
         <p>También acepta el enlace de una publicación: pega el URL del inmueble en la misma caja
         y, si ya está en la base de datos, lo ves marcado en el mapa al instante. Si no existe te
-        lo dice, y usuarios con permiso disparan la actualización de esa publicación.</p>
-        <figure><img src="/assets/images/manual/url-mapa.jpg" alt="Caja de búsqueda del mapa con un URL pegado y el inmueble encontrado marcado con un pin" loading="lazy"><figcaption>El URL pegado en la caja del mapa: el inmueble aparece marcado al instante</figcaption></figure></div>
+        lo dice, y usuarios con permiso disparan la actualización de esa publicación. Vale también
+        el enlace de un aviso de Facebook: Hogaria agrega publicaciones de grupos de compraventa y
+        las que llevan teléfono del captador aparecen en el mapa con su pin verde.</p>
+        <figure><img src="/assets/images/manual/url-mapa.jpg" alt="Caja de búsqueda del mapa con un URL pegado y el inmueble encontrado marcado con un pin" loading="lazy"><figcaption>El URL pegado en la caja del mapa: el inmueble aparece marcado al instante</figcaption></figure>
+        <figure><img src="/assets/images/posts/2026-12-18-hogaria-pin.jpg" alt="Pin verde de Hogaria en el mapa con la ficha del inmueble y los botones ver en Hogaria y Contactar" loading="lazy"><figcaption>Un aviso de Hogaria (origen Facebook) encontrado por su enlace: pin de la marca y contacto del captador</figcaption></figure></div>
         <div class="card"><h4>Ver una ficha de inmueble</h4><p>Cada inmueble tiene una página pública en
         <a class="cmd" href="https://statetty.com/inmueble/:id" target="_blank" rel="noopener">statetty.com/inmueble/:id</a> con toda su información.</p></div>
         <div class="card"><h4>Enviar una consulta</h4><p>Completa nombre, correo, teléfono y tu mensaje;
@@ -530,7 +533,8 @@ permalink: /manual/
           avisos de ese captador en todo el país, ignorando la zona.</p></div>
           <div class="card"><h4>🔗 Búsqueda por URL</h4><p>Pega la URL de un inmueble y ese campo manda
           solo: el resto del formulario se ignora y lo busca tal cual, esté activo o inactivo. Si tu
-          cuenta está activa también encola su actualización con lo último del sitio de origen.</p>
+          cuenta está activa también encola su actualización con lo último del sitio de origen.
+          Acepta también el enlace de un aviso de Facebook agregado por Hogaria.</p>
           <figure><img src="/assets/images/manual/url-formulario.jpg" alt="Grupo Búsqueda por URL del buscador con el campo URL del inmueble completado" loading="lazy"><figcaption>El campo "Búsqueda por URL" del formulario Buscar inmuebles</figcaption></figure></div>
         </div>
         <p>Si <a href="#dibujar-zona">dibujaste una zona en el mapa</a>, el área dibujada manda sobre la
@@ -1255,10 +1259,10 @@ permalink: /manual/
   // Índice de búsqueda del manual
   var searchIndex = [
     {title:"Qué es Statetty", id:"que-es", kw:"introducción presentación empezar"},
-    {title:"Explorar sin crear una cuenta", id:"sin-cuenta", kw:"anónimo visitante sin registro sin login url link enlace"},
+    {title:"Explorar sin crear una cuenta", id:"sin-cuenta", kw:"anónimo visitante sin registro sin login url link enlace facebook hogaria"},
     {title:"Crear mi cuenta", id:"crear-cuenta", kw:"registro registrarme signup cuenta nueva"},
     {title:"Iniciar sesión y vincular Web + Telegram", id:"iniciar-sesion", kw:"login entrar sesión vincular correo magic link"},
-    {title:"Buscar inmuebles según mis filtros", id:"buscar-inmuebles", kw:"comprar filtros buscar propiedades búsqueda copiar pegar compartir url alternativas"},
+    {title:"Buscar inmuebles según mis filtros", id:"buscar-inmuebles", kw:"comprar filtros buscar propiedades búsqueda copiar pegar compartir url alternativas facebook hogaria"},
     {title:"Buscar dibujando la zona en el mapa", id:"dibujar-zona", kw:"polígono circunferencia círculo dibujar área zona lápiz pin radio deshacer"},
     {title:"Ver y comparar resultados en el mapa", id:"ver-resultados", kw:"mapa resultados comparar seleccionar desactivar inmueble"},
     {title:"Explorar capas y equipamientos de la zona", id:"capas-equipamientos", kw:"capas ruido micros rutas clima lluvia temperatura satélite relieve aparcamientos escuelas equipamientos salud farmacias hospitales colegios mercados guía urbana nivel socioeconómico censo ingreso manzano división administrativa distritos área urbana límite municipal cotoca guardia demanda whatsapp requerimientos pedidos presupuesto oportunidad intensidad"},
