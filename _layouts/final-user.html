@@ -6,6 +6,11 @@
 
     {{ content }}
 
+    {% if page.url == '/landing/' %}
+    <script defer src="{{ '/assets/fontawesome/js/all.min.js' | prepend: site.url }}"></script>
+    {% include footer.html %}
+    {% else %}
     {% include foot-final-user.html %}
+    {% endif %}
   </body>
 </html>
