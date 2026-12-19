@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "Los avisos de Hogaria ya están en el mapa — y con ellos, los nacidos en Facebook"
+title: "Los avisos de Hogaria ya están en el mapa — y con ellos, los provenientes de Facebook"
 date: 2026-12-18
 categories: novedades, producto
 comments: true
@@ -17,7 +17,7 @@ published: true
 
 Hay un portal nuevo alimentando el mapa: **Hogaria** ([hogaria.com](https://hogaria.com)), una galería boliviana que reúne unos 28.700 avisos de venta, alquiler, anticrético y preventa. Desde esta actualización sus publicaciones entran a las mismas búsquedas que ya usás, sin que tengas que configurar nada.
 
-Lo que lo hace distinto de las demás fuentes es de dónde salen sus avisos: una buena parte de lo que Hogaria publica nació como anuncio en grupos de Facebook de compraventa. Es la primera vez que inmuebles con origen en Facebook aparecen en Statetty, algo que hasta ahora era un agujero en la cobertura del mapa.
+Lo que lo hace distinto de las demás fuentes es de dónde salen sus avisos: una buena parte de lo que Hogaria publica proviene de anuncios en grupos de Facebook de compraventa. Es la primera vez que inmuebles con origen en Facebook aparecen en Statetty, algo que hasta ahora era un agujero en la cobertura del mapa.
 
 Acá lo ves en un minuto:
 
