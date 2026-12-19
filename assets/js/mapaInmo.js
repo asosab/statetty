@@ -296,6 +296,7 @@ $(document).ready(function () {
       else if ((fullUrl || '').includes("bolivia.kw.com"))     brand = 'kw';
       else if ((fullUrl || '').includes("tubalcon"))           brand = 'tubalcon';
       else if ((fullUrl || '').includes("hogaria"))            brand = 'hogaria';
+      else if ((fullUrl || '').includes("mobiliario"))         brand = 'mobiliario';
       else if ((fullUrl || '').includes("ubicasa"))            brand = 'ubicasa';
       else brand = 'statetty';
 
