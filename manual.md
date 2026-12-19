@@ -531,7 +531,7 @@ permalink: /manual/
           <div class="card"><h4>🔗 Búsqueda por URL</h4><p>Pega la URL de un inmueble y ese campo manda
           solo: el resto del formulario se ignora y lo busca tal cual, esté activo o inactivo. Si tu
           cuenta está activa también encola su actualización con lo último del sitio de origen.</p>
-          <figure><img src="/assets/images/manual/url-formulario.jpg" alt="Grupo Búsqueda por URL del buscador con el campo URL del inmueble completado" loading="lazy"><figcaption>El campo «Búsqueda por URL» del formulario Buscar inmuebles</figcaption></figure></div>
+          <figure><img src="/assets/images/manual/url-formulario.jpg" alt="Grupo Búsqueda por URL del buscador con el campo URL del inmueble completado" loading="lazy"><figcaption>El campo "Búsqueda por URL" del formulario Buscar inmuebles</figcaption></figure></div>
         </div>
         <p>Si <a href="#dibujar-zona">dibujaste una zona en el mapa</a>, el área dibujada manda sobre la
         ubicación y el radio del filtro.</p>
@@ -941,12 +941,12 @@ permalink: /manual/
         <p>Si hay varias coincidencias verás la lista; al tocar una se abre su ficha con foto, agencia
         (con su pin en el mapa de Statetty), el código RENAPSI si lo tiene (verde si está vigente,
         rojo si ya venció), licencia y correo, teléfonos con botón directo a WhatsApp, sus
-        estadísticas y sus captaciones del mes. El botón «Ver captaciones» trae todos los avisos
+        estadísticas y sus captaciones del mes. El botón "Ver captaciones" trae todos los avisos
         ligados a sus celulares y los checks junto a él vienen marcados, pero no hacen nada por sí
-        solos: solo definen qué dispara ese click. Con «Ver en el mapa» marcado, el click corre una
-        búsqueda normal del buscador con los celulares del agente ya cargados en «Debe incluir» — el
+        solos: solo definen qué dispara ese click. Con "Ver en el mapa" marcado, el click corre una
+        búsqueda normal del buscador con los celulares del agente ya cargados en "Debe incluir" — el
         mismo resultado que escribirlo a mano, pines con su ficha completa al tocarlos. Sin ese
-        check, los avisos se listan debajo de la ficha. «Incluye las inactivas» suma las retiradas en
+        check, los avisos se listan debajo de la ficha. "Incluye las inactivas" suma las retiradas en
         cualquiera de los dos casos. Tocar la foto la abre a pantalla completa. Si solo hay una
         coincidencia, la ficha se abre directo.</p>
         <p>Desde la caja del mapa también funciona: escribe "agente" seguido del nombre (por ejemplo
