@@ -203,7 +203,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
     <details><summary>¿Quién me atiende si contacto por un inmueble?</summary><p>Un agente inmobiliario de la red Statetty en tu ciudad. Te muestra el inmueble y, si no resulta, sigue la búsqueda contigo.</p></details>
     <details><summary>¿Qué es el anticrético?</summary><p>Es una modalidad boliviana en la que entregas una suma de dinero al propietario y usas el inmueble durante un plazo. Al terminar, te devuelve ese monto. Puedes buscarlo en el mapa igual que una venta o un alquiler.</p></details>
     <details><summary>¿En qué países funciona?</summary><p id="stt-faq-paises">Bolivia y Perú, con las mayores concentraciones en Santa Cruz de la Sierra y Lima.</p></details>
-    <details><summary>¿Cuánto le cuesta Statetty a un agente?</summary><p>Un plan individual: el precio por día baja mientras más días compres. Si te registras en la <a href="/newsletter/">lista de correo</a> te enteras de las ofertas de temporada, de los planes especiales que salen de vez en cuando y hasta de los pases gratuitos. Hay que estar sintonizado.</p></details>
+    <details><summary>¿Cuánto le cuesta Statetty a un agente?</summary><p>Un plan individual: el precio por día baja mientras más días compres — <a href="#" id="stt-faq-planes">conoce los planes</a>. Si te registras en la <a href="/newsletter/">lista de correo</a> te enteras de las ofertas de temporada, de los planes especiales que salen de vez en cuando y hasta de los pases gratuitos. Hay que estar sintonizado.</p></details>
     <details><summary>¿De dónde vienen los inmuebles?</summary><p>De los sitios de agencias inmobiliarias reconocidas y de las publicaciones de los propios agentes. Cada aviso enlaza con su fuente original.</p></details>
   </div>
 </section>
@@ -221,6 +221,21 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
 
 <script>
 (function(){
+  // FAQ precio: con sesión abre la caja de planes (checkout); sin sesión el
+  // link invita a loguearse (el magic link crea la cuenta si es la primera vez).
+  var lp=document.getElementById('stt-faq-planes');
+  if(lp){
+    var sesion=function(){return !!(window.STT&&STT.getUsuario&&STT.getUsuario());};
+    var pintar=function(){lp.textContent=sesion()?'conoce los planes':'loguéate para conocer los planes, sin costo';};
+    lp.addEventListener('click',function(e){
+      e.preventDefault();
+      if(sesion()&&window.STTCheckout&&STTCheckout.open){STTCheckout.open();}
+      else if(window.STT&&STT.startLogin){STT.startLogin();}
+    });
+    pintar();
+    Promise.resolve(window.STT&&STT.ready).then(pintar).catch(pintar);
+    document.addEventListener('statetty:auth-ready',pintar);
+  }
   var base=(window.STATETTY_CONFIG&&STATETTY_CONFIG.WS_API_BASE)||'https://api.statetty.com/api/';
   function miles(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
   fetch(base+'statetty/inmstats').then(function(r){return r.json();}).then(function(d){
