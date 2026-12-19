@@ -181,7 +181,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
     <div class="stats">
       <div class="stat"><b data-stt-inm-total>+90.000</b><span>inmuebles indexados</span></div>
       <div class="stat"><b>+100</b><span>grupos de WhatsApp monitoreados</span></div>
-      <div class="stat"><b>+145</b><span>agentes usándolo ahora</span></div>
+      <div class="stat"><b>+200</b><span>agentes usándola ahora</span></div>
     </div>
     <p>La mayoría de los avisos sale de los sitios oficiales de las agencias y de las publicaciones de los propios agentes, así que el precio, la zona y el contacto se pueden verificar en la fuente.</p>
     <ul class="fuentes" id="stt-fuentes">
