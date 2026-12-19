@@ -110,7 +110,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
         <circle cx="215" cy="120" r="9" fill="#f2a33a" stroke="#0e2238" stroke-width="3"/>
         <circle cx="215" cy="120" r="18" fill="none" stroke="#f2a33a" stroke-width="3"/>
       </svg>
-      <figcaption>Más de 160.000 inmuebles indexados en Bolivia y Perú.</figcaption>
+      <figcaption id="stt-inm-figcap">Inmuebles indexados en Bolivia y Perú, contados a diario.</figcaption>
     </figure>
   </div>
 </section>
@@ -179,18 +179,18 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
   <div class="wrap">
     <h2>Lo que hay detrás</h2>
     <div class="stats">
-      <div class="stat"><b>+160.000</b><span>inmuebles indexados</span></div>
+      <div class="stat"><b data-stt-inm-total>+90.000</b><span>inmuebles indexados</span></div>
       <div class="stat"><b>+100</b><span>grupos de WhatsApp monitoreados</span></div>
       <div class="stat"><b>+145</b><span>agentes usándolo ahora</span></div>
     </div>
     <p>La mayoría de los avisos sale de los sitios oficiales de las agencias y de las publicaciones de los propios agentes, así que el precio, la zona y el contacto se pueden verificar en la fuente.</p>
-    <ul class="fuentes">
+    <ul class="fuentes" id="stt-fuentes">
       <li>RE/MAX</li>
       <li>Century 21</li>
-      <li>Bien Inmuebles</li>
-      <li>Grupo Uno Corporación</li>
-      <li>Inversionistas de Impacto</li>
+      <li>Keller Williams</li>
+      <li>InfoCasas</li>
       <li>Hogaria</li>
+      <li>LaEncontre</li>
       <li>y más</li>
     </ul>
   </div>
@@ -202,8 +202,8 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
     <details><summary>¿Tengo que pagar o crear una cuenta para buscar?</summary><p>No. Abre el mapa y busca: es gratis y no pide registro. La cuenta solo la necesitan los agentes.</p></details>
     <details><summary>¿Quién me atiende si contacto por un inmueble?</summary><p>Un agente inmobiliario de la red Statetty en tu ciudad. Te muestra el inmueble y, si no resulta, sigue la búsqueda contigo.</p></details>
     <details><summary>¿Qué es el anticrético?</summary><p>Es una modalidad boliviana en la que entregas una suma de dinero al propietario y usas el inmueble durante un plazo. Al terminar, te devuelve ese monto. Puedes buscarlo en el mapa igual que una venta o un alquiler.</p></details>
-    <details><summary>¿En qué países funciona?</summary><p>Bolivia y Perú. La cobertura más amplia está en Santa Cruz de la Sierra, y en Perú comienza por Lima.</p></details>
-    <details><summary>¿Cuánto le cuesta Statetty a un agente?</summary><p>Desde Bs. 100 por 30 días de acceso individual en Bolivia, con planes más económicos por persona para equipos de 5 o más. <a href="https://wa.me/59178447518?text=Hola%20Statetty%2C%20quiero%20saber%20los%20precios%20para%20agentes" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y te pasamos el detalle.</p></details>
+    <details><summary>¿En qué países funciona?</summary><p id="stt-faq-paises">Bolivia y Perú, con las mayores concentraciones en Santa Cruz de la Sierra y Lima.</p></details>
+    <details><summary>¿Cuánto le cuesta Statetty a un agente?</summary><p>Un plan individual: el precio por día baja mientras más días compres. Si te registras en la <a href="/newsletter/">lista de correo</a> te enteras de las ofertas de temporada, de los planes especiales que salen de vez en cuando y hasta de los pases gratuitos. Hay que estar sintonizado.</p></details>
     <details><summary>¿De dónde vienen los inmuebles?</summary><p>De los sitios de agencias inmobiliarias reconocidas y de las publicaciones de los propios agentes. Cada aviso enlaza con su fuente original.</p></details>
   </div>
 </section>
@@ -218,5 +218,41 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
     </div>
   </div>
 </section>
+
+<script>
+(function(){
+  var base=(window.STATETTY_CONFIG&&STATETTY_CONFIG.WS_API_BASE)||'https://api.statetty.com/api/';
+  function miles(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+  fetch(base+'statetty/inmstats').then(function(r){return r.json();}).then(function(d){
+    if(!d||!d.ok)return;
+    var n=d.indexados||d.total||0;
+    if(n>0){
+      document.querySelectorAll('[data-stt-inm-total]').forEach(function(e){e.textContent='+'+miles(Math.floor(n/1000)*1000);});
+      var fc=document.getElementById('stt-inm-figcap');
+      if(fc)fc.textContent='Más de '+miles(Math.floor(n/1000)*1000)+' inmuebles indexados en Bolivia y Perú.';
+    }
+    var fp=document.getElementById('stt-faq-paises');
+    if(fp&&d.paises){
+      var BO=d.paises.BO,PE=d.paises.PE;
+      if(BO&&PE){
+        var cBO=(BO.ciudades&&BO.ciudades[0])?BO.ciudades[0].nombre:'Santa Cruz de la Sierra';
+        var cPE=(PE.ciudades&&PE.ciudades[0])?PE.ciudades[0].nombre:'Lima';
+        fp.textContent='Bolivia y Perú. Al día de hoy el mapa cubre '+miles(BO.total)+' inmuebles activos en Bolivia —con '+cBO+' a la cabeza— y '+miles(PE.total)+' en Perú, donde '+cPE+' ya reúne la mayor oferta de todo el mapa.';
+      }
+    }
+    var ul=document.getElementById('stt-fuentes');
+    if(ul&&d.fuentes&&d.fuentes.length){
+      ul.innerHTML='';
+      d.fuentes.slice(0,8).forEach(function(f){
+        var li=document.createElement('li');
+        li.textContent=f.nombre;
+        li.title=miles(f.total)+' inmuebles';
+        ul.appendChild(li);
+      });
+      if(d.fuentes.length>8){var mas=document.createElement('li');mas.textContent='y más';ul.appendChild(mas);}
+    }
+  }).catch(function(){});
+})();
+</script>
 
 </main>
