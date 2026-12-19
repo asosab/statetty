@@ -5,10 +5,13 @@ date: 2026-12-18
 categories: novedades, producto
 comments: true
 description: 'Escribe alternativas con "o" en la lista de inclusión del buscador: "parrilla o quincho" basta con que el aviso mencione una de las dos.'
+image: "posts/2026-12-18-incluir-con-o.jpg"
 tags: [statetty, buscador, filtros]
 hashtags: [novedad, buscador, filtros]
 published: true
 ---
+
+![El campo "Debe incluir" del buscador con "piscina, parrilla o quincho" escrito y la línea "Debe contener: piscina + ( parrilla o quincho )" debajo](/assets/images/posts/2026-12-18-incluir-con-o.jpg)
 
 {% include nl-suscripcion.html %}
 
