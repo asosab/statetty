@@ -128,7 +128,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
       <article class="audiencia">
         <h3>Vendo o alquilo el mío</h3>
         <p>Le cuentas a un agente qué tienes. Lo publica donde lo ven los compradores adecuados, filtra a los interesados, te ayuda con el precio y cuida el papeleo.</p>
-        <button type="button" class="btn" data-stt-intent="publicar" data-stt-msg="Quiero publicar un inmueble.">Hablar con un agente</button>
+        <button type="button" class="btn" data-stt-intent="publicar" data-stt-titulo="Cuéntanos qué tienes" data-stt-msg="Quiero publicar un inmueble.">Hablar con un agente</button>
       </article>
       <article class="audiencia">
         <h3>Soy agente inmobiliario</h3>
@@ -154,7 +154,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
         <p class="nota">¿Sin tiempo de buscar? Escríbenos por WhatsApp con lo que quieres y un agente hace la búsqueda por ti, incluso entre inmuebles que aún no se publican. No te cuesta nada.</p>
         <div class="acciones">
           <a class="btn" href="/">Buscar en el mapa</a>
-          <button type="button" class="btn sec" data-stt-intent="buscar" data-stt-msg="Busco un inmueble para comprar o alquilar.">Pedir mi búsqueda</button>
+          <button type="button" class="btn sec" data-stt-intent="buscar" data-stt-titulo="Cuéntanos qué buscas" data-stt-msg="Busco un inmueble para comprar o alquilar.">Pedir mi búsqueda</button>
         </div>
       </article>
       <article class="camino">
