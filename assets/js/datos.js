@@ -209,6 +209,8 @@ function apiItemToLocation(item) {
     estacionamientos: 'estacionamientos',
     createdAt: 'createdAt',
     activo: 'activo',
+    fuenteExterna: 'fuenteExterna',
+    portalOrigen: 'portalOrigen',
     _id: '_id'
   };
 

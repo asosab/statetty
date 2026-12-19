@@ -770,10 +770,14 @@ function _popupDeDato(dato) {
     : '';
 
   var selMarcado = seleccionados.some(function (s) { return s.uid === dato.uid; });
+  // Aviso original en OTRO portal (agregadores: hogaria→facebook, mobiliario→
+  // c21/remax…): tercer botón «ver en <fuente>» tras «Ver en Statetty».
+  var fuenteExt = fuenteExternaDe(dato);
   var btnRow =
     '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">' +
-    popupBtnLink('🔗 ver en ' + esc(nombreFuente(dato)), url) +
+    popupBtnFuente('🔗 ver en ' + esc(nombreFuente(dato)), url, linkSrv, 'fuente') +
     popupBtnLink('🔗 Ver en Statetty', 'https://statetty.com/inmueble/' + encodeURIComponent(dato._id) + '?t=' + encodeURIComponent(waphoneUsuario)) +
+    (fuenteExt ? popupBtnFuente('🔗 ver en ' + esc(fuenteExt.nombre), fuenteExt.url, linkSrv, 'fuenteExt') : '') +
     '<button type="button" style="' + popupBtnStyle() + '" data-tippy-content="Copy para usar en WhatsApp" ' +
       'onclick="return copyFichaWhatsApp(\'' + encodeURIComponent(dato._id) + '\', this);">🗨️ Copy</button>' +
     linkWA +

@@ -371,6 +371,48 @@ function nombreFuente(dato) {
   return /(^|\.)statetty\.com$/i.test(m[1]) ? 'Statetty' : m[1];
 }
 
+// ── Fuente original del aviso (agregadores: hogaria→Facebook, mobiliario→portal) ──
+// Host de una URL sin prefijos de espejo (www./m.): sirve para comparar si la
+// fuente original es realmente otra casa que la del pin.
+function _hostDe(u) {
+  var m = String(u || '').match(/^https?:\/\/([^/?#]+)/i);
+  return m ? m[1].toLowerCase().replace(/^www\./, '').replace(/^m\./, '') : '';
+}
+
+// Nombre corto desde el hostname cuando la marca no está en el registro:
+// facebook.com → Facebook, urbania.pe → Urbania.
+function _nombreDeHost(host) {
+  var partes = String(host || '').split('.').filter(Boolean);
+  if (!partes.length) return 'la fuente';
+  var base = partes.length >= 2 ? partes[partes.length - 2] : partes[0];
+  return base.charAt(0).toUpperCase() + base.slice(1);
+}
+
+// Nombre del botón «ver en <fuente original>»: portalOrigen declarado por el
+// scraper > marca conocida en la URL (pointers/tabla) > hostname.
+function nombreFuenteExterna(dato, url, host) {
+  var p = String((dato && dato.portalOrigen) || '').trim().slice(0, 40);
+  if (p) return p.charAt(0).toUpperCase() + p.slice(1);
+  var key = _marcaPorRegistro(String(url).toLowerCase()) || _marcaPorUrl(String(url).toLowerCase());
+  if (key) {
+    var reg = _PTR[String(key).toLowerCase()];
+    var nombre = (reg && reg.nombre) || NOMBRE_MARCA[String(key).toLowerCase()];
+    if (nombre) return nombre;
+  }
+  return _nombreDeHost(host || _hostDe(url));
+}
+
+// {url, nombre} cuando el inmueble agregado trae el aviso original en OTRO
+// sitio (hogaria→facebook, mobiliario→c21/remax…). null si no trae fuente
+// externa o es el mismo host que el pin (misma fuente, no duplicar botón).
+function fuenteExternaDe(dato) {
+  var u = String((dato && dato.fuenteExterna) || '').trim();
+  if (!/^https?:\/\//i.test(u)) return null;
+  var host = _hostDe(u);
+  if (!host || host === _hostDe(dato && (dato.uid || dato.URL || dato.url))) return null;
+  return { url: u, nombre: nombreFuenteExterna(dato, u, host) };
+}
+
 // -------------------------------
 // Detección de país + teléfono wa.me
 // -------------------------------
@@ -586,6 +628,26 @@ function popupBtnLink(texto, url, tippy) {
   return '<button type="button" style="' + popupBtnStyle() + '" data-href="' + url + '"' +
     (tippy ? ' data-tippy-content="' + tippy + '"' : '') +
     ' onclick="window.open(this.dataset.href,\'_blank\');return false;">' + texto + '</button>';
+}
+
+// Click de un botón «ver en …»: con data-track registra el click vía beacon
+// (usrClckWsInm, igual que «📱 Contactar») y abre la URL; sin track solo abre.
+function verFuentePopup(btn) {
+  var d = btn && btn.dataset ? btn.dataset : {};
+  if (d.track) { openWsRedirect(d.track, d.href); }
+  else if (d.href) { window.open(d.href, '_blank'); }
+  return false;
+}
+
+// Botón «ver en <fuente>» con telemetría: el beacon es el mismo usrClckWsInm
+// del botón Contactar (inmuebleclicks), con &c=<canal> para distinguir la
+// fuente clicada ('fuente' = sitio del pin, 'fuenteExt' = aviso original).
+function popupBtnFuente(texto, url, trackUrl, canal) {
+  var track = String(trackUrl || '');
+  if (track && canal) track += '&c=' + encodeURIComponent(canal);
+  return '<button type="button" style="' + popupBtnStyle() + '" data-href="' + esc(url) + '"' +
+    ' data-track="' + esc(track) + '"' +
+    ' onclick="return verFuentePopup(this);">' + texto + '</button>';
 }
 
 // ── Desactivar inmueble (solo confianza>=10) ───────────────────────────────
