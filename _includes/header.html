@@ -24,11 +24,13 @@
 {% unless page.url == '/' %}
       <a href="/">Buscar inmuebles</a>
 {% endunless %}
-{% unless page.url == '/como-funciona/' %}
+{% unless page.url == '/como-funciona/' or page.url == '/landing/' %}
       <a href="/como-funciona/">Cómo funciona</a>
 {% endunless %}
       <button type="button" class="btn-nav-cta" data-stt-intent="buscar" data-stt-msg="Busco un inmueble para comprar o alquilar.">Hablar con un asesor</button>
+{% unless page.url == '/landing/' %}
       <a href="/ai/">¿Eres asesor inmobiliario?</a>
+{% endunless %}
 {% unless page.url == '/blog/' %}
       <a href="/blog/">Blog</a>
 {% endunless %}
