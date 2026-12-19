@@ -13,7 +13,7 @@ published: true
 
 ![Caducidad de avisos en Statetty](/assets/images/posts/2026-12-18-caducidad.jpg)
 
-Abrí cualquier aviso en el mapa y vas a ver una línea que dice «Publicado hace tantos meses». Esa antigüedad ahora decide algo: cada publicación tiene fecha de caducidad y, cuando vence, el aviso se apaga solo del mapa.
+Abrí cualquier aviso en el mapa y vas a ver una línea que dice "Publicado hace tantos meses". Esa antigüedad ahora decide algo: cada publicación tiene fecha de caducidad y, cuando vence, el aviso se apaga solo del mapa.
 
 Lo activamos en periodo de prueba: la regla ya corre todas las noches, pero los plazos todavía se pueden ajustar.
 
@@ -30,13 +30,13 @@ Cada fuente define cuánto vive un aviso según el tipo de negocio. De base hay 
 
 Las galerías son los portales donde publica cualquiera: InfoCasas en Bolivia y Perú, UltraCasas, Bien Inmuebles, Hogaria, Sin Intermediarios, LaEncontre, Nexo Inmobiliario, Ubicasa, IDI y Santa Cruz Estate. Las inmobiliarias son las agencias con cartera propia: RE/MAX y Century 21 en los dos países, Keller Williams, Capital Corp, TuBalcón y los avisos que publican los usuarios en Statetty.
 
-Los plazos de la tabla son el punto de partida. Cada fuente puede llevar los suyos: TuBalcón, por ejemplo, ya corre con valores propios (alquiler a los 6 meses, venta y anticrético a los 24).
+Los plazos de la tabla son el punto de partida: TuBalcón ya corre con valores propios (alquiler a los 6 meses, venta y anticrético a los 24).
 
-Cada noche un proceso revisa la antigüedad de todo lo activo. El aviso que pasó su límite se desactiva con motivo «caducidad»: no se borra, queda guardado como inactivo. Y si el portal de origen lo sigue mostrando, no vuelve a colarse por el raspado — un aviso caducado no se reactiva solo.
+Cada noche un proceso revisa la antigüedad de todo lo activo. El aviso que pasó su límite se desactiva con motivo "caducidad": no se borra, queda guardado como inactivo. Y si el portal de origen lo sigue mostrando, no vuelve a colarse por el raspado: un aviso caducado no se reactiva solo.
 
 ## Qué caduca y qué no
 
-Caduca todo lo publicado: una preventa, un inmueble en planos o una reserva también vencen, porque siguen siendo ofertas visibles. Lo único exento es el borrador, que de todos modos no se muestra, y el aviso marcado a mano como «sin caducidad».
+Caduca todo lo publicado: una preventa, un inmueble en planos o una reserva también vencen, porque siguen siendo ofertas visibles. Lo único exento es el borrador, que de todos modos no se muestra, y el aviso marcado a mano como "sin caducidad".
 
 ## El primer barrido
 
