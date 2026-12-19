@@ -51,13 +51,13 @@ section{padding:clamp(3rem,7vw,5.5rem) 0}
 @media(max-width:860px){.caminos{grid-template-columns:1fr}}
 
 /* numeros */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2rem 0 2.5rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin:2rem 0 2.5rem}
 .stat{border-top:3px solid var(--azul);padding-top:.9rem}
 .stat b{display:block;font:700 clamp(1.8rem,4vw,2.6rem) "Bricolage Grotesque",sans-serif;line-height:1}
 .stat span{color:var(--pizarra);font-size:.98rem}
 .fuentes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;padding:0;list-style:none}
 .fuentes li{background:var(--blanco);border:1px solid var(--linea);border-radius:999px;padding:.35rem .9rem;font-size:.95rem;color:var(--pizarra)}
-@media(max-width:860px){.stats{grid-template-columns:1fr;gap:1.2rem}}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr);gap:1.2rem}}
 
 /* faq */
 details{border-bottom:1px solid var(--linea);padding:1rem 0}
@@ -182,6 +182,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
       <div class="stat"><b data-stt-inm-total>+90.000</b><span>inmuebles indexados</span></div>
       <div class="stat"><b>+100</b><span>grupos de WhatsApp monitoreados</span></div>
       <div class="stat"><b>+200</b><span>agentes usándola ahora</span></div>
+      <div class="stat"><b data-stt-busq>+60</b><span>búsquedas al día</span></div>
     </div>
     <p>La mayoría de los avisos sale de los sitios oficiales de las agencias y de las publicaciones de los propios agentes, así que el precio, la zona y el contacto se pueden verificar en la fuente.</p>
     <ul class="fuentes" id="stt-fuentes">
@@ -241,6 +242,8 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
   fetch(base+'statetty/inmstats').then(function(r){return r.json();}).then(function(d){
     if(!d||!d.ok)return;
     var n=d.indexados||d.total||0;
+    var bq=d.busquedas&&d.busquedas.pico;
+    if(bq>0)document.querySelectorAll('[data-stt-busq]').forEach(function(e){e.textContent='+'+miles(bq);});
     if(n>0){
       document.querySelectorAll('[data-stt-inm-total]').forEach(function(e){e.textContent='+'+miles(Math.floor(n/1000)*1000);});
       var fc=document.getElementById('stt-inm-figcap');
