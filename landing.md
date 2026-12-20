@@ -347,13 +347,21 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
   // /landing/#planes (link de campaña, anchors heredados de /ai/): abre la
   // caja de planes. Sin sesión, open() invita a loguearse primero (la
   // cuenta se crea sola con el correo) y muestra «Adquirir tiempo» al volver.
-  // checkout.js carga con defer: esperamos a que STTCheckout+STT existan.
+  // Buddy carga con defer y auth sube como módulo async: disparamos en
+  // buddy:ready (momento canónico) con poll de respaldo por si llegamos tarde.
   if(location.hash==='#planes'){
-    var intentos=0,abrePlanes=setInterval(function(){
-      var listo=window.STTCheckout&&STTCheckout.open&&window.STT&&STT.startLogin&&window.Buddy&&Buddy.auth&&Buddy.auth.enabled;
-      if(!listo){if(++intentos>40)clearInterval(abrePlanes);return;}
-      clearInterval(abrePlanes);STTCheckout.open();
-    },250);
+    var abiertoPlanes=false;
+    var intentaPlanes=function(){
+      if(abiertoPlanes)return;
+      if(!(window.STTCheckout&&STTCheckout.open&&window.STT&&STT.startLogin&&window.Buddy&&Buddy.auth&&Buddy.auth.enabled))return;
+      abiertoPlanes=true;STTCheckout.open();
+    };
+    window.addEventListener('buddy:ready',intentaPlanes);
+    var intentosPlanes=0,ivPlanes=setInterval(function(){
+      intentaPlanes();
+      if(abiertoPlanes||++intentosPlanes>80)clearInterval(ivPlanes);
+    },500);
+    intentaPlanes();
   }
   // FAQ precio: con sesión abre la caja de planes (checkout); sin sesión el
   // link invita a loguearse (el magic link crea la cuenta si es la primera vez).
