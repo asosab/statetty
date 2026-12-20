@@ -12,7 +12,7 @@ sitemap: false
 <title>Statetty para agentes</title>
 </head>
 <body>
-<script>location.replace('/landing/');</script>
+<script>location.replace('/landing/' + location.hash);</script>
 <p><a href="/landing/">Statetty para agentes</a></p>
 </body>
 </html>

@@ -12,7 +12,7 @@ sitemap: false
 <title>Cómo funciona Statetty</title>
 </head>
 <body>
-<script>location.replace('/landing/');</script>
+<script>location.replace('/landing/' + location.hash);</script>
 <p><a href="/landing/">Cómo funciona Statetty</a></p>
 </body>
 </html>
