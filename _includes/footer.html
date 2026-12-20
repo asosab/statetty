@@ -40,7 +40,7 @@
   <div class="footer-grid">
 
     <div class="footer-brand">
-      <a href="{{ fhash }}#inicio" class="footer-logo">
+      <a href="{% if page.url == '/landing/' %}#inicio{% else %}{{ fhash }}#inicio{% endif %}" class="footer-logo">
         <img data-stt-logo src="{{ '/assets/images/favicon/favicon.ico' | prepend: site.url }}" alt="" width="28" height="28"
              onerror="this.style.display='none'">
         <span>{{ site.title }}</span>
@@ -64,11 +64,19 @@
     <div class="footer-col">
       <h4>Plataforma</h4>
       <ul>
+{% if page.url == '/landing/' %}
+        <li><a href="#como-funciona">Funciones</a></li>
+        <li><a href="#planes" data-stt-checkout>Planes</a></li>
+        <li><a href="#prensa">Prensa</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+{% else %}
         <li><a href="{{ fhash }}#funciones">Funciones</a></li>
         <li><a href="{{ fhash }}#planes" data-stt-checkout>Planes</a></li>
         <li><a href="{{ fhash }}#prensa">Prensa</a></li>
         <li><a href="{{ fhash }}#faq">FAQ</a></li>
         <li><a href="{{ fhash }}#Contacto">Contacto</a></li>
+{% endif %}
         <li><a href="https://t.me/statetty" target="_blank" rel="noopener">Comunidad Telegram</a></li>
       </ul>
     </div>

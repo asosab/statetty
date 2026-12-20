@@ -7,7 +7,7 @@
  * `h1..h6`, `.btn`, `table`…), así que cargarlo acá cambiaría el diseño de la
  * página (títulos en cian, links sin subrayado, foco invisible en botones
  * secundarios). Con este subconjunto el header es visualmente idéntico al de
- * `/ai/` y no toca nada más.
+ * `/landing/` y no toca nada más.
  *
  * Si cambia el header del tema, copiar acá el diff de esas líneas.
  * ========================================================================== */

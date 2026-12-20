@@ -59,6 +59,35 @@ section{padding:clamp(3rem,7vw,5.5rem) 0}
 .fuentes li{background:var(--blanco);border:1px solid var(--linea);border-radius:999px;padding:.35rem .9rem;font-size:.95rem;color:var(--pizarra)}
 @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr);gap:1.2rem}}
 
+/* por que agente */
+#por-que-agente{background:var(--blanco);border-block:1px solid var(--linea)}
+.razones{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:2rem;border-top:1px solid var(--linea)}
+.razon{padding:1.5rem 1.5rem 1.5rem 0;border-bottom:1px solid var(--linea)}
+.razon:nth-child(even){padding-left:1.5rem;padding-right:0;border-left:1px solid var(--linea)}
+.razon p{margin:0;color:var(--pizarra)}
+@media(max-width:860px){.razones{grid-template-columns:1fr}.razon,.razon:nth-child(even){padding:1.25rem 0;border-left:0}}
+
+/* testimonios */
+#testimonios{background:var(--blanco);border-block:1px solid var(--linea)}
+.testis{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem}
+.testi{background:var(--fondo);border:1px solid var(--linea);border-radius:1rem;padding:1.5rem;display:flex;flex-direction:column;gap:1rem}
+.testi blockquote{margin:0;font-size:1.02rem;max-width:none}
+.testi .res{align-self:flex-start;background:var(--verde);border-radius:.5rem;padding:.3rem .7rem;font-size:.9rem;font-weight:600}
+.testi .autor{display:flex;gap:.8rem;align-items:center;margin-top:auto}
+.testi .autor img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.testi .autor b{display:block}
+.testi .autor a{color:var(--pizarra);font-size:.92rem}
+.testi .escucha{font-size:.88rem;color:var(--pizarra);margin:0}
+.testi audio{width:100%;height:36px}
+@media(max-width:860px){.testis{grid-template-columns:1fr}}
+
+/* prensa */
+.prensa-list{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.6rem}
+.prensa-list a{display:flex;align-items:center;gap:.8rem;background:var(--blanco);border:1px solid var(--linea);border-radius:.7rem;padding:.8rem 1.1rem;text-decoration:none;color:var(--tinta);max-width:none}
+.prensa-list a:hover{border-color:var(--azul)}
+.prensa-list .fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prensa-list .ext{background:var(--fondo);border:1px solid var(--linea);border-radius:.4rem;padding:.1rem .5rem;font-size:.8rem;text-transform:uppercase;color:var(--pizarra)}
+
 /* faq */
 details{border-bottom:1px solid var(--linea);padding:1rem 0}
 summary{cursor:pointer;font:500 1.15rem "Bricolage Grotesque",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:1rem}
@@ -87,7 +116,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
 </style>
 <main>
 
-<section class="hero">
+<section class="hero" id="inicio">
   <div class="wrap">
     <div>
       <h1>El mapa para encontrar tu inmueble. Las herramientas para venderlo.</h1>
@@ -175,6 +204,75 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
   </div>
 </section>
 
+<section id="por-que-agente">
+  <div class="wrap">
+    <h2>Por qué conviene comprar, vender o alquilar con un agente inmobiliario</h2>
+    <p>Un inmueble suele ser la decisión económica más grande de una familia. Un agente pone experiencia y respaldo en cada paso.</p>
+    <div class="razones">
+      <div class="razon">
+        <h3>Transparencia y solidez legal</h3>
+        <p>Revisa que la documentación esté en orden, que el vendedor sea quien dice ser y que las condiciones queden claras por escrito antes de firmar.</p>
+      </div>
+      <div class="razon">
+        <h3>Filtra a los interesados</h3>
+        <p>Conversa con todos los prospectos y atiende solo a quienes realmente pueden avanzar. Los propietarios reciben visitas útiles y pierden menos tiempo.</p>
+      </div>
+      <div class="razon">
+        <h3>Investiga a compradores e inquilinos</h3>
+        <p>Verifica la capacidad de pago y la seriedad de quien quiere el inmueble, para que el propietario decida con información.</p>
+      </div>
+      <div class="razon">
+        <h3>Conoce el precio real de la zona</h3>
+        <p>Compara con inmuebles similares para que pagues, o cobres, un valor justo y no te lleves sorpresas después.</p>
+      </div>
+      <div class="razon">
+        <h3>Negocia por ti</h3>
+        <p>Cuida tu interés en la conversación de precio, plazos y condiciones, y evita que la relación personal se tense.</p>
+      </div>
+      <div class="razon">
+        <h3>Te acompaña hasta el final</h3>
+        <p>Coordina visitas, trámites y firma. Tienes una persona de contacto desde la primera visita hasta la entrega de llaves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonios">
+  <div class="wrap">
+    <h2>Lo que dicen quienes la usan</h2>
+    <div class="testis">
+      <article class="testi">
+        <blockquote>"Statetty me es muy útil en la vida diaria del trabajo inmobiliario. Ahorro tiempo en las búsquedas y en los análisis comparativos de mercado, y también le ahorro tiempo al cliente. Lo recomiendo ampliamente para cualquier agente, ya esté empezando o tenga mucha trayectoria, porque ahorra tiempo y es eficiente en muchos aspectos."</blockquote>
+        <span class="res">Tiempo ahorrado en búsquedas y análisis de mercado</span>
+        <div class="autor">
+          <img src="/assets/images/realtors/juanpablomunoz.jpg" alt="Juan Pablo Muñoz" loading="lazy">
+          <div><b>Juan Pablo Muñoz</b><a href="https://remax.bo/agents/juan-mu%C3%B1oz" target="_blank" rel="noopener">RE/MAX Fortaleza ↗</a></div>
+        </div>
+        <p class="escucha">Escuchalo en sus palabras:</p>
+        <audio controls preload="none" aria-label="Testimonio de Juan Pablo Muñoz"><source src="/assets/audio/juan_pablo_munoz.mp3" type="audio/mpeg"></audio>
+      </article>
+      <article class="testi">
+        <blockquote>"Ahora sólo entro a los grupos de WhatsApp para publicar mis peticiones o inmuebles. Cuando alguien escribe algo que me interesa me llega directo como una alarma. ¡Antes pasaba horas buscando entre los cientos de mensajes diarios!"</blockquote>
+        <span class="res">Horas de búsqueda manual → cero</span>
+        <div class="autor">
+          <img src="/assets/images/realtors/siria_useche01.jpg" alt="Siria Useche" loading="lazy">
+          <div><b>Siria Useche</b><a href="https://c21.com.bo/v/asesor/5737-siria-ines-useche-antunez" target="_blank" rel="noopener">Century 21 Nexo ↗</a></div>
+        </div>
+      </article>
+      <article class="testi">
+        <blockquote>"La herramienta de WhatsApp de Statetty me automatiza la búsqueda de oportunidades. Esto me ha liberado más de 3 horas diarias que ahora destino a cocierres con otros agentes, negociaciones con constructoras y alianzas estratégicas que generan negocios mucho más grandes."</blockquote>
+        <span class="res">+3 horas diarias liberadas</span>
+        <div class="autor">
+          <img src="/assets/images/realtors/Gabriel_Perez_1x1_01.jpg" alt="Gabriel Pérez" loading="lazy">
+          <div><b>Gabriel Pérez</b><a href="https://c21.com.bo/asesor/2903_hector-gabriel-perez" target="_blank" rel="noopener">Century 21 Expansión ↗</a></div>
+        </div>
+        <p class="escucha">Escuchalo en sus palabras:</p>
+        <audio controls preload="none" aria-label="Testimonio de Gabriel Pérez"><source src="/assets/audio/gabriel_perez_01.mp3" type="audio/mpeg"></audio>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="detras">
   <div class="wrap">
     <h2>Lo que hay detrás</h2>
@@ -209,7 +307,31 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
   </div>
 </section>
 
-<section class="cierre">
+<section id="prensa">
+  <div class="wrap">
+    <h2>Recursos para prensa</h2>
+    <p>Descarga imágenes, documentos y materiales oficiales de Statetty.</p>
+    {% assign prensa_files = site.static_files | where_exp: "f", "f.path contains '/assets/docs/'" %}
+    {% assign has_files = false %}
+    {% for f in prensa_files %}
+      {% unless f.name == "index.html" %}{% assign has_files = true %}{% endunless %}
+    {% endfor %}
+    {% if has_files %}
+    <ul class="prensa-list">
+      {% for f in prensa_files %}
+        {% unless f.name == "index.html" %}
+          {% assign ext = f.extname | downcase | remove: "." %}
+          <li><a href="{{ f.path }}" target="_blank" rel="noopener"><span class="fn">{{ f.name }}</span><span class="ext">{{ ext }}</span><span>↓</span></a></li>
+        {% endunless %}
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No hay archivos en esta carpeta todavía. Próximamente disponibles.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cierre" id="contacto">
   <div class="wrap">
     <h2>Elige tu entrada</h2>
     <p>El mapa es gratis para quien busca. Las herramientas son para quien vende.</p>
@@ -222,6 +344,10 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
 
 <script>
 (function(){
+  // /landing/#planes (link de campaña, anchors heredados de /ai/): abre la
+  // caja de planes. Sin sesión, open() invita a loguearse primero (la
+  // cuenta se crea sola con el correo) y muestra «Adquirir tiempo» al volver.
+  if(location.hash==='#planes'&&window.STTCheckout&&STTCheckout.open){STTCheckout.open();}
   // FAQ precio: con sesión abre la caja de planes (checkout); sin sesión el
   // link invita a loguearse (el magic link crea la cuenta si es la primera vez).
   var lp=document.getElementById('stt-faq-planes');

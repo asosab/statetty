@@ -1,16 +1,23 @@
-<!-- La home es el mapa (/); las secciones viven en la landing (/ai/).
+<!-- La home es el mapa (/); las secciones de marketing viven en /landing/.
      Un fragmento nunca llega al servidor, así que el reenvío tiene que ser
      del lado del cliente. Va primero en el include para ejecutarse antes de
      que se inicialice el mapa. -->
 <script>
 (function () {
-  var SECCIONES = { inicio: 1, problema: 1, testimonios: 1, funciones: 1,
-                    planes: 1, prensa: 1, faq: 1, blog: 1, contacto: 1 };
-  var ID = { contacto: 'Contacto' };
+  // anchor heredado (/#seccion, links viejos de /ai/ y /como-funciona/)
+  // → sección equivalente de /landing/
+  var DEST = {
+    inicio: '', problema: 'para-quien', funciones: 'como-funciona',
+    planes: 'planes', prensa: 'prensa', testimonios: 'testimonios',
+    faq: 'faq', contacto: 'contacto',
+    'por-que-un-agente': 'por-que-agente', propietarios: 'para-quien',
+    'dos-caminos': 'como-funciona', 'como-funciona': 'como-funciona'
+  };
   function aLaLanding() {
     var h = location.hash.slice(1).toLowerCase();
-    if (SECCIONES[h] !== 1) return;      // !== 1 evita heredar Object.prototype
-    location.replace('/ai/#' + (ID[h] || h));
+    if (h === 'blog') { location.replace('/blog/'); return; }
+    if (!Object.prototype.hasOwnProperty.call(DEST, h)) return;
+    location.replace('/landing/' + (DEST[h] ? '#' + DEST[h] : ''));
   }
   addEventListener('hashchange', aLaLanding);   // clics en la nav del header
   aLaLanding();                                 // altas con /#planes pegado

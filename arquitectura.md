@@ -44,13 +44,18 @@ graph TD
     B --> I[ terminos_y_condiciones.html ]
     B --> J[ descargo_de_responsabilidad.html ]
 
-    C --> K[ index.html ]:::landing
+    A --> E[ final-user.html ]
+    C --> K[ ai.md ]:::landing
 
-    D --> L[ /maps/find/ ]
-    D --> M[ /maps/findb/ ]
-    D --> N[ /maps/inmobiliarias/ ]
+    D --> L[ index.md ]
+    D --> M[ /maps/find/ ]
+    D --> N[ /maps/findb/ ]
+    D --> O[ /maps/inmobiliarias/ ]
 
-    F --> P[ _posts/*.md ]
+    E --> P[ landing.md ]
+    E --> Q[ como-funciona.md ]
+
+    F --> R[ _posts/*.md ]
 
     classDef landing fill:#e1f5fe,stroke:#0288d1
 ```
@@ -127,7 +132,8 @@ statetty.com/
 ├── Gemfile                  # Dependencias Ruby
 ├── _layouts/                # Plantillas HTML
 │   ├── default.html         #   Base
-│   ├── landing.html         #   Landing page
+│   ├── final-user.html      #   Páginas de usuario final (/landing/, etc.)
+│   ├── landing.html         #   Layout legacy de /ai/ (secciones)
 │   ├── map.html             #   Mapas Leaflet
 │   ├── page.html            #   Páginas genéricas
 │   ├── iframe.html          #   Iframe embebido
@@ -183,7 +189,10 @@ statetty.com/
 │   └── mijp-edades-porcent.json
 ├── wa/                      # Redirección a WhatsApp
 │   └── index.html
-├── index.html               # Landing page (layout: landing)
+├── index.md                 # Mapa de inmuebles (layout: map, include mapa-home)
+├── landing.md               # Página de marketing /landing/ (layout: final-user)
+├── ai.md                    # Landing legacy /ai/ — se absorbe en /landing/
+├── como-funciona.md         # Legacy — se absorbe en /landing/
 ├── registro.html            # Formulario registro (iframe Google Forms)
 ├── politica_de_privacidad.html
 ├── terminos_y_condiciones.html

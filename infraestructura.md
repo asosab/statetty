@@ -76,8 +76,9 @@ GitHub Actions (`.github/workflows/jekyll.yml`):
 | `Gemfile`            | Dependencias Ruby (Jekyll, plugins)                    |
 | `Gemfile.lock`       | Lock de dependencias                                   |
 | `CNAME`              | Contiene `statetty.com` — dominio personalizado        |
-| `index.html`         | Landing page (layout: landing)                         |
-| `index.html.tmp2`    | Variante temporal de landing (no activa)               |
+| `index.md`           | Mapa de inmuebles (layout: map)                        |
+| `landing.md`         | Página de marketing `/landing/` (layout: final-user)   |
+| `ai.md`              | Landing legacy `/ai/` — se absorbe en `/landing/`      |
 | `404.html`           | Página de error 404                                    |
 | `robots.txt`         | Reglas para crawlers                                   |
 | `sitemap.xml`        | Sitemap dinámico generado por Jekyll                   |
@@ -101,7 +102,10 @@ GitHub Actions (`.github/workflows/jekyll.yml`):
 
 | Archivo                          | Layout           | Propósito                          |
 | -------------------------------- | ---------------- | ---------------------------------- |
-| `index.html`                     | landing          | Landing page principal             |
+| `index.md`                       | map              | Mapa de inmuebles                  |
+| `landing.md`                     | final-user       | Página de marketing `/landing/`    |
+| `ai.md`                          | landing          | Landing legacy (se absorbe en `/landing/`) |
+| `como-funciona.md`               | final-user       | Legacy (se absorbe en `/landing/`) |
 | `comoimg.md`                     | page             | "¿Cómo me imagino?"                |
 | `frm.md`                         | page             | Formulario de contacto             |
 | `numeros.md`                     | page             | Estadísticas y números             |
@@ -118,7 +122,8 @@ GitHub Actions (`.github/workflows/jekyll.yml`):
 | --------------- | ------------------------------------------ |
 | `default.html`  | Layout base con header/footer completo    |
 | `defaultp.html` | Variante de default                        |
-| `landing.html`  | Layout para landing page (secciones)       |
+| `landing.html`  | Layout legacy de `/ai/` (secciones)        |
+| `final-user.html` | Páginas de usuario final (`/landing/`, etc.) |
 | `page.html`     | Páginas de contenido genérico              |
 | `blog.html`     | Índice del blog                            |
 | `map.html`      | Mapas Leaflet                              |
@@ -421,7 +426,8 @@ Usuario
 
 | Archivo                     | Estado                        |
 | --------------------------- | ----------------------------- |
-| `index.html.tmp2`           | Temporal — no referencia     |
+| `como-funciona.md`          | Legacy — absorbida por `/landing/` (borrado pendiente) |
+| `ai.md`                     | Legacy — absorbida por `/landing/` (borrado pendiente) |
 | `tmp.txt`                   | Temporal — sin uso           |
 | `_config.yml.asb`           | Backup de configuración       |
 | `inmueble/index_old.html`   | Versión anterior              |

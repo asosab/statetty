@@ -619,7 +619,7 @@
   window.STTContact = { mountInto: mountInto, open: open };
 
   // Disparadores declarativos: cualquier [data-stt-intent] abre el toolbox.
-  // Así el markup (header + /como-funciona/) no necesita un init por página.
+  // Así el markup (header + /landing/) no necesita un init por página.
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-stt-intent]');
     if (!t) return;
