@@ -59,6 +59,18 @@
     toggle.addEventListener('click', function() { nav.classList.toggle('open'); });
     nav.querySelectorAll('a').forEach(function(l) { l.addEventListener('click', function() { nav.classList.remove('open'); }); });
   }
+  // «Hablar con un asesor» se oculta al usuario registrado como asesor
+  // (u.agencia — la carga en Mis Datos o se rellena por el match con su
+  // ficha de agente): el asesor busca por su cuenta, con o sin tiempo.
+  var ctaAsesor = nav && nav.querySelector('[data-stt-intent="buscar"]');
+  function pintaCtaAsesor() {
+    if (!ctaAsesor) return;
+    var u = window.STT && STT.getUsuario && STT.getUsuario();
+    ctaAsesor.style.display = (u && String(u.agencia || '').trim()) ? 'none' : '';
+  }
+  pintaCtaAsesor();
+  Promise.resolve(window.STT && STT.ready).then(pintaCtaAsesor).catch(pintaCtaAsesor);
+  document.addEventListener('statetty:auth-ready', pintaCtaAsesor);
 })();
 </script>
 
