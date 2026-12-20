@@ -248,6 +248,8 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
           <img src="/assets/images/realtors/siria_useche01.jpg" alt="Siria Useche" loading="lazy">
           <div><b>Siria Useche</b><a href="https://c21.com.bo/v/asesor/5737-siria-ines-useche-antunez" target="_blank" rel="noopener">Century 21 Nexo ↗</a></div>
         </div>
+        <p class="escucha">Escuchala en sus palabras:</p>
+        <audio controls preload="none" aria-label="Testimonio de Siria Useche"><source src="/assets/audio/siria_useche.mp3" type="audio/mpeg"></audio>
       </article>
       <article class="testi">
         <blockquote>"La herramienta de WhatsApp de Statetty me automatiza la búsqueda de oportunidades. Esto me ha liberado más de 3 horas diarias que ahora destino a cocierres con otros agentes, negociaciones con constructoras y alianzas estratégicas que generan negocios mucho más grandes."</blockquote>
