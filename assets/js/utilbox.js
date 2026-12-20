@@ -56,12 +56,58 @@
       '#'+ID_PANEL+' .ubx-caja-ico{font-size:22px;line-height:1}'+
       '#'+ID_PANEL+' .ubx-caja-tit{font-weight:700;color:#074f66;font-size:15px}'+
       '#'+ID_PANEL+' .ubx-caja-desc{color:#43555d;font-size:12px;margin-top:2px}'+
-      '#'+ID_PANEL+' .ubx-msg{color:#7b8f99;font-size:13px;padding:12px 2px}';
+      '#'+ID_PANEL+' .ubx-msg{color:#7b8f99;font-size:13px;padding:12px 2px}'+
+      // Botones con relieve 3D: se hunden al presionar y vuelven al soltar.
+      '#'+ID_PANEL+' button,#'+ID_BTN+'{transition:transform .08s ease,box-shadow .08s ease,filter .08s ease}'+
+      '#'+ID_PANEL+' button{box-shadow:0 2px 0 rgba(7,52,63,.25)}'+
+      '#'+ID_PANEL+' .ubx-head button{box-shadow:none}'+
+      '#'+ID_PANEL+' button:active,#'+ID_BTN+':active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.25);filter:brightness(.94)}'+
+      // Infotip: mensaje flotante sobre el botón, se va solo (~3s).
+      '#stt-ubx-tip{position:fixed;z-index:2147483600;background:#074f66;color:#fff;font:600 12px/1.35 Lato,Arial,sans-serif;padding:7px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .18s;max-width:280px;text-align:center}'+
+      '#stt-ubx-tip.on{opacity:1}'+
+      '#stt-ubx-tip.warn{background:#b3261e}';
     document.head.appendChild(st);
   }
 
   function panel(){return document.getElementById(ID_PANEL);}
   function body(){return document.getElementById(ID_BODY);}
+
+  // ── infotip + confirmación en dos toques (nada de alert/confirm) ────────
+  var ultimoBtn=null, tipEl=null, tipTimer=null, alertOrig=null;
+  function tip(anchor,msg,warn){
+    if(!tipEl){tipEl=document.createElement('div');tipEl.id='stt-ubx-tip';document.body.appendChild(tipEl);}
+    tipEl.textContent=msg;
+    tipEl.className=warn?'warn':'';
+    var r=(anchor&&anchor.getBoundingClientRect)?anchor.getBoundingClientRect():null;
+    if(!r||(!r.width&&!r.height))r=panel().getBoundingClientRect();
+    var abajo=r.top<46;
+    tipEl.style.transform=abajo?'translate(-50%,0)':'translate(-50%,-100%)';
+    tipEl.style.left=Math.min(Math.max(r.left+r.width/2,90),window.innerWidth-90)+'px';
+    tipEl.style.top=(abajo?r.bottom+8:r.top-8)+'px';
+    tipEl.classList.add('on');
+    clearTimeout(tipTimer);
+    tipTimer=setTimeout(function(){tipEl.classList.remove('on');},3000);
+  }
+  // Primer toque muestra el aviso sobre el botón; segundo toque (4s) ejecuta.
+  function confirmar(btn,msg){
+    if(!btn)return true;
+    var ahora=Date.now();
+    if(btn._ubxConf&&ahora-btn._ubxConf<4000){btn._ubxConf=0;return true;}
+    btn._ubxConf=ahora;
+    setTimeout(function(){btn._ubxConf=0;},4000);
+    tip(btn,(msg||'¿Seguro?')+' — toca de nuevo',true);
+    return false;
+  }
+  // Los alert() de las cajas se muestran como infotip sobre el último botón
+  // tocado mientras el panel está abierto.
+  function parchearAlert(){
+    if(alertOrig)return;
+    alertOrig=window.alert;
+    window.alert=function(m){tip(ultimoBtn,String(m));};
+  }
+  function restaurarAlert(){
+    if(alertOrig){window.alert=alertOrig;alertOrig=null;}
+  }
 
   // ── armado / desarmado ────────────────────────────────────────────────────
   function montar(){
@@ -86,11 +132,17 @@
     document.body.appendChild(b);
     p.querySelector('#stt-ubx-x').addEventListener('click',cerrar);
     p.querySelector('#'+ID_BACKBTN).addEventListener('click',mostrarCatalogo);
+    // Captura: recuerda el último botón tocado para anclar el infotip.
+    p.addEventListener('click',function(ev){
+      var b=ev.target&&ev.target.closest?ev.target.closest('button'):null;
+      if(b&&p.contains(b))ultimoBtn=b;
+    },true);
     document.addEventListener('keydown',onEsc);
   }
 
   function desmontar(){
     [ID_BTN,ID_PANEL,ID_BACK].forEach(function(id){var n=document.getElementById(id);if(n)n.remove();});
+    restaurarAlert();
     document.removeEventListener('keydown',onEsc);
     catalogo=null;cajaVista={};
   }
@@ -101,6 +153,7 @@
   function abrir(){
     panel().hidden=false;
     document.getElementById(ID_BACK).hidden=false;
+    parchearAlert();
     if(catalogo===null){
       body().innerHTML='<div class="ubx-msg">Cargando…</div>';
       api('').then(function(r){
@@ -112,6 +165,7 @@
   function cerrar(){
     panel().hidden=true;
     document.getElementById(ID_BACK).hidden=true;
+    restaurarAlert();
   }
 
   function mostrarCatalogo(){
@@ -152,6 +206,7 @@
         try{
           var fn=new Function('ctx','return ('+caja.js+');')();
           fn({el:body(),api:api,cerrar:cerrar,volver:mostrarCatalogo,
+              tip:tip,confirmar:confirmar,
               usuario:(window.STT&&STT.getUsuario&&STT.getUsuario())||null});
         }catch(e){console.log('[Statetty] [error] utilbox caja '+id+':',e&&e.message||e);}
       }
