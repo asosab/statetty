@@ -3,6 +3,7 @@ layout: final-user
 permalink: /landing/
 title: Statetty | Qué es, a quién sirve y cómo funciona
 description: Un mapa gratis con los inmuebles de las agencias de Bolivia y Perú para quien busca, y las herramientas de trabajo del agente inmobiliario en la misma plataforma.
+image: mapa.png
 ---
 <style>
 :root{--tinta:#0e2238;--azul:#1d5fd0;--azul-osc:#164aa6;--fondo:#f6f8fb;--pizarra:#5a6b7d;--linea:#d9e1ea;--verde:#e3efe9;--ambar:#f2a33a;--blanco:#fff}
@@ -29,7 +30,7 @@ section{padding:clamp(3rem,7vw,5.5rem) 0}
 .hero p.lead{font-size:1.2rem;color:var(--pizarra)}
 .acciones{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
 .mapa-demo{background:var(--verde);border:1px solid var(--linea);border-radius:1rem;padding:1rem}
-.mapa-demo svg{display:block;width:100%;height:auto}
+.mapa-demo img{display:block;width:100%;height:auto;border-radius:.6rem}
 .mapa-demo figcaption{font-size:.92rem;color:var(--pizarra);margin-top:.6rem}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 
@@ -127,18 +128,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
       </div>
     </div>
     <figure class="mapa-demo" style="margin:0">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Mapa con diez inmuebles marcados">
-        <rect width="400" height="300" fill="#e3efe9"/>
-        <path d="M0 210 C90 180 150 240 240 200 S360 150 400 170 V300 H0Z" fill="#cfe1f3"/>
-        <g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"><path d="M0 90H400"/><path d="M120 0V300"/><path d="M270 0V300"/><path d="M0 40L400 150"/></g>
-        <g fill="#1d5fd0" stroke="#fff" stroke-width="3">
-          <circle cx="60" cy="60" r="9"/><circle cx="170" cy="45" r="9"/><circle cx="330" cy="70" r="9"/>
-          <circle cx="90" cy="130" r="9"/><circle cx="215" cy="120" r="9"/><circle cx="350" cy="130" r="9"/>
-          <circle cx="150" cy="180" r="9"/><circle cx="300" cy="200" r="9"/><circle cx="70" cy="240" r="9"/>
-        </g>
-        <circle cx="215" cy="120" r="9" fill="#f2a33a" stroke="#0e2238" stroke-width="3"/>
-        <circle cx="215" cy="120" r="18" fill="none" stroke="#f2a33a" stroke-width="3"/>
-      </svg>
+      <img src="/assets/images/mapa.png" alt="El mapa de Statetty en Santa Cruz de la Sierra, con cientos de inmuebles de inmobiliarias marcados" width="600" height="464" loading="lazy" decoding="async">
       <figcaption id="stt-inm-figcap">Inmuebles indexados en Bolivia y Perú, contados a diario.</figcaption>
     </figure>
   </div>
