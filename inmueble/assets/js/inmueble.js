@@ -343,6 +343,14 @@
     if (inm.vendida)  items.push({ label: 'Estado', value: 'Vendida', icon: '✅' });
     if (inm.alquilada) items.push({ label: 'Estado', value: 'Alquilada', icon: '✅' });
     if (inm.es_preventa) items.push({ label: 'Estado', value: 'Pre-venta', icon: '🏗️' });
+    if (inm.enPlanos) items.push({ label: 'Estado', value: 'En planos', icon: '📝' });
+    if ((inm.es_preventa || inm.enPlanos) && inm.fecha_entrega) {
+      var fe = new Date(inm.fecha_entrega);
+      if (!isNaN(fe.getTime())) {
+        var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+        items.push({ label: 'Entrega estimada', value: MESES[fe.getUTCMonth()] + ' de ' + fe.getUTCFullYear(), icon: '📅' });
+      }
+    }
     DOM.features.innerHTML = '';
     items.forEach(function (item) {
       if (item.value === undefined || item.value === null || item.value === '') return;
