@@ -1,42 +1,34 @@
 <header class="header" id="header">
   <div class="container">
-{% if page.layout == 'landing' %}
-    <a class="header-logo" href="#inicio">
+{% if page.url == '/' %}
+    <a class="header-logo" href="#">
 {% else %}
-    <a class="header-logo" href="/">
+    <a class="header-logo" href="/" target="_blank" rel="noopener">
 {% endif %}
       <img data-stt-logo src="{{ '/assets/images/favicon/favicon.ico' | prepend: site.url }}" alt="" width="28" height="28" onerror="this.style.display='none'">
       {{ site.title }}
     </a>
     <nav class="header-nav" id="headerNav">
-{% if page.layout == 'landing' %}
-      <a href="#funciones">Funciones</a>
-      <a href="#planes" data-stt-checkout>Planes</a>
-      <a href="#prensa">Prensa</a>
-      <a href="#faq">FAQ</a>
-      <a href="#blog">Blog</a>
-      <a href="/manual/">Manual</a>
-      <a href="#Contacto" class="btn-nav-cta">Empezá ahora</a>
-{% elsif page.layout == 'final-user' or page.url == '/' %}
+{% if page.layout == 'final-user' or page.url == '/' %}
 {% comment %} Barra de usuario final: la usan las páginas `final-user` y la home `/`
     (el mapa). Cada link se oculta en la página a la que apunta, para que el menú
     nunca ofrezca un enlace a sí misma. {% endcomment %}
 {% unless page.url == '/' %}
-      <a href="/">Buscar inmuebles</a>
+      <a href="/" target="_blank" rel="noopener">Buscar inmuebles</a>
 {% endunless %}
 {% unless page.url == '/landing/' %}
-      <a href="/landing/">¿Cómo funciona?</a>
+      <a href="/landing/" target="_blank" rel="noopener">¿Cómo funciona?</a>
 {% endunless %}
       <button type="button" class="btn-nav-cta" data-stt-intent="buscar" data-stt-msg="Busco un inmueble para comprar o alquilar.">Hablar con un asesor</button>
 {% unless page.url == '/blog/' %}
-      <a href="/blog/">Blog</a>
+      <a href="/blog/" target="_blank" rel="noopener">Blog</a>
 {% endunless %}
 {% else %}
-      <a href="/">Inicio</a>
-      <a href="/#planes" data-stt-checkout>Planes</a>
-      <a href="/blog/">Blog</a>
-      <a href="/manual/">Manual</a>
-      <a href="/#Contacto" class="btn-nav-cta">Empezá ahora</a>
+      <a href="/" target="_blank" rel="noopener">Inicio</a>
+      <a href="/landing/#planes" data-stt-checkout target="_blank" rel="noopener">Planes</a>
+      <a href="/blog/" target="_blank" rel="noopener">Blog</a>
+      <a href="/manual/" target="_blank" rel="noopener">Manual</a>
+      <a href="/landing/#contacto" class="btn-nav-cta" target="_blank" rel="noopener">Empezá ahora</a>
 {% endif %}
     </nav>
     <div class="header-right">

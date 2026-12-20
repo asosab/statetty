@@ -1,5 +1,4 @@
 <!-- ******FOOTER****** -->
-{% assign fhash = '' %}{% unless page.url == '/' %}{% assign fhash = '/' %}{% endunless %}
 <footer class="footer" style="background:#042a36;color:#fff;padding:48px 0 24px;font-family:'Lato',sans-serif;">
 
 <style>
@@ -40,7 +39,7 @@
   <div class="footer-grid">
 
     <div class="footer-brand">
-      <a href="{% if page.url == '/landing/' %}#inicio{% else %}{{ fhash }}#inicio{% endif %}" class="footer-logo">
+{% if page.url == '/landing/' %}      <a href="#inicio" class="footer-logo">{% else %}      <a href="/landing/" target="_blank" rel="noopener" class="footer-logo">{% endif %}
         <img data-stt-logo src="{{ '/assets/images/favicon/favicon.ico' | prepend: site.url }}" alt="" width="28" height="28"
              onerror="this.style.display='none'">
         <span>{{ site.title }}</span>
@@ -71,11 +70,11 @@
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contacto">Contacto</a></li>
 {% else %}
-        <li><a href="{{ fhash }}#funciones">Funciones</a></li>
-        <li><a href="{{ fhash }}#planes" data-stt-checkout>Planes</a></li>
-        <li><a href="{{ fhash }}#prensa">Prensa</a></li>
-        <li><a href="{{ fhash }}#faq">FAQ</a></li>
-        <li><a href="{{ fhash }}#Contacto">Contacto</a></li>
+        <li><a href="/landing/#como-funciona" target="_blank" rel="noopener">Funciones</a></li>
+        <li><a href="/landing/#planes" data-stt-checkout target="_blank" rel="noopener">Planes</a></li>
+        <li><a href="/landing/#prensa" target="_blank" rel="noopener">Prensa</a></li>
+        <li><a href="/landing/#faq" target="_blank" rel="noopener">FAQ</a></li>
+        <li><a href="/landing/#contacto" target="_blank" rel="noopener">Contacto</a></li>
 {% endif %}
         <li><a href="https://t.me/statetty" target="_blank" rel="noopener">Comunidad Telegram</a></li>
       </ul>
@@ -110,9 +109,9 @@
         </a>
       </div>
       <ul>
-        <li><a href="{{ '/politica_de_privacidad.html' | relative_url }}">Política de privacidad</a></li>
-        <li><a href="{{ '/terminos_y_condiciones.html' | relative_url }}">Términos y condiciones</a></li>
-        <li><a href="{{ '/descargo_de_responsabilidad.html' | relative_url }}">Descargo de responsabilidad</a></li>
+        <li><a href="{{ '/politica_de_privacidad.html' | relative_url }}" target="_blank" rel="noopener">Política de privacidad</a></li>
+        <li><a href="{{ '/terminos_y_condiciones.html' | relative_url }}" target="_blank" rel="noopener">Términos y condiciones</a></li>
+        <li><a href="{{ '/descargo_de_responsabilidad.html' | relative_url }}" target="_blank" rel="noopener">Descargo de responsabilidad</a></li>
       </ul>
     </div>
 

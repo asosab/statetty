@@ -122,7 +122,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
       <h1>El mapa para encontrar tu inmueble. Las herramientas para venderlo.</h1>
       <p class="lead">Statetty junta en un solo mapa los avisos de las principales agencias inmobiliarias de Bolivia y Perú. Si buscas casa, departamento o terreno, lo usas gratis y un agente te acompaña. Si eres agente, lo usas para trabajar más rápido.</p>
       <div class="acciones">
-        <a class="btn" href="/">Buscar inmuebles</a>
+        <a class="btn" href="/" target="_blank" rel="noopener">Buscar inmuebles</a>
         <a class="btn sec" href="#como-funciona">Soy agente inmobiliario</a>
       </div>
     </div>
@@ -152,7 +152,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
       <article class="audiencia">
         <h3>Busco un inmueble</h3>
         <p>Casas, departamentos y terrenos en venta, alquiler o anticrético. Escribes lo que necesitas, miras las opciones más nuevas en el mapa y pulsas contactar: un agente te lo muestra y te acompaña hasta la firma.</p>
-        <a class="btn" href="/">Abrir el mapa</a>
+        <a class="btn" href="/" target="_blank" rel="noopener">Abrir el mapa</a>
       </article>
       <article class="audiencia">
         <h3>Vendo o alquilo el mío</h3>
@@ -182,7 +182,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
         </ol>
         <p class="nota">¿Sin tiempo de buscar? Escríbenos por WhatsApp con lo que quieres y un agente hace la búsqueda por ti, incluso entre inmuebles que aún no se publican. No te cuesta nada.</p>
         <div class="acciones">
-          <a class="btn" href="/">Buscar en el mapa</a>
+          <a class="btn" href="/" target="_blank" rel="noopener">Buscar en el mapa</a>
           <button type="button" class="btn sec" data-stt-intent="buscar" data-stt-titulo="Cuéntanos qué buscas" data-stt-msg="Busco un inmueble para comprar o alquilar.">Pedir mi búsqueda</button>
         </div>
       </article>
@@ -302,7 +302,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
     <details><summary>¿Quién me atiende si contacto por un inmueble?</summary><p>Un agente inmobiliario de la red Statetty en tu ciudad. Te muestra el inmueble y, si no resulta, sigue la búsqueda contigo.</p></details>
     <details><summary>¿Qué es el anticrético?</summary><p>Es una modalidad boliviana en la que entregas una suma de dinero al propietario y usas el inmueble durante un plazo. Al terminar, te devuelve ese monto. Puedes buscarlo en el mapa igual que una venta o un alquiler.</p></details>
     <details><summary>¿En qué países funciona?</summary><p id="stt-faq-paises">Bolivia y Perú, con las mayores concentraciones en Santa Cruz de la Sierra y Lima.</p></details>
-    <details><summary>¿Cuánto le cuesta Statetty a un agente?</summary><p>Un plan individual: el precio por día baja mientras más días compres — <a href="#" id="stt-faq-planes">conoce los planes</a>. Si te registras en la <a href="/newsletter/">lista de correo</a> te enteras de las ofertas de temporada, de los planes especiales que salen de vez en cuando y hasta de los pases gratuitos. Hay que estar sintonizado.</p></details>
+    <details><summary>¿Cuánto le cuesta Statetty a un agente?</summary><p>Un plan individual: el precio por día baja mientras más días compres — <a href="#" id="stt-faq-planes">conoce los planes</a>. Si te registras en la <a href="/newsletter/" target="_blank" rel="noopener">lista de correo</a> te enteras de las ofertas de temporada, de los planes especiales que salen de vez en cuando y hasta de los pases gratuitos. Hay que estar sintonizado.</p></details>
     <details><summary>¿De dónde vienen los inmuebles?</summary><p>De los sitios de agencias inmobiliarias reconocidas y de las publicaciones de los propios agentes. Cada aviso enlaza con su fuente original.</p></details>
   </div>
 </section>
@@ -336,7 +336,7 @@ footer h4{margin:0 0 .6rem;color:var(--blanco);font:500 1rem "Bricolage Grotesqu
     <h2>Elige tu entrada</h2>
     <p>El mapa es gratis para quien busca. Las herramientas son para quien vende.</p>
     <div class="acciones">
-      <a class="btn" href="/">Buscar inmuebles</a>
+      <a class="btn" href="/" target="_blank" rel="noopener">Buscar inmuebles</a>
       <a class="btn sec" href="#" onclick="window.STT&&STT.startLogin&&STT.startLogin();return false">Soy agente</a>
     </div>
   </div>
