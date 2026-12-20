@@ -93,7 +93,7 @@
           case 'buscar_agentes':
             if (window.STT_FND_AG && STT_FND_AG.abrirYBuscar) {
               if (window.STT_TOOLBOX && STT_TOOLBOX.abrir) STT_TOOLBOX.abrir();
-              STT_FND_AG.abrirYBuscar(c.param || '');
+              STT_FND_AG.abrirYBuscar(c.param || '', c.resultados ? c : undefined);
             } else {
               globo('El buscador de agentes está en tu menú de usuario (requiere cuenta con tiempo activo).');
             }

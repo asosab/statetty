@@ -955,14 +955,18 @@ permalink: /manual/
         cualquiera de los dos casos. Tocar la foto la abre a pantalla completa. Si solo hay una
         coincidencia, la ficha se abre directo.</p>
         <p>Desde la caja del mapa también funciona: escribe "agente" seguido del nombre (por ejemplo
-        "agente pérez") y el buscador se abre solo con el resultado cargado.</p>
+        "agente pérez") y el buscador se abre solo con el resultado cargado. Más simple aún: si
+        escribes el nombre y apellido a secas ("siria useche"), el asistente reconoce que es un
+        nombre de persona, busca entre los agentes y abre el buscador con el resultado.</p>
         <p>La cuenta de administrador ve además un paginador con hasta 100 resultados y una caja
         debajo de la lista para exportarla: como texto o como archivo que Google Contacts importa
         directo.</p>
       </div>
 
       <div class="plat plat-tg">
-        <p>Escríbele al bot <code>/getagent</code> seguido del nombre o el ID del agente que buscas.</p>
+        <p>Escríbele al bot <code>/getagent</code> seguido del nombre o el ID del agente que buscas —
+        o simplemente mándale el nombre y apellido a secas ("siria useche"): el bot lo busca entre
+        los agentes y responde igual que con el comando.</p>
         <p>Si hay una sola coincidencia, el bot te muestra su ficha completa: foto, datos y forma de
         contacto. Si hay varias, te da una lista de hasta 25 para que elijas.</p>
         <p>También puedes pedirle al bot el mapa de captaciones de un agente específico para ver todos

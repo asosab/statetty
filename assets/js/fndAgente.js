@@ -942,7 +942,10 @@
   // Abre el contenedor (toolbox o dropdown ya abierto por quien llama),
   // expande la sección y dispara la búsqueda. Punto de entrada del
   // comando {cmd:buscar_agentes:...} del respondedor.
-  function abrirYBuscar(texto) {
+  // `pre` opcional ({resultados, count}): la regla nombre-agente ya corrió
+  // la búsqueda en el servidor — se pinta sin volver a buscar (misma
+  // semántica que buscar(): 1 → ficha, >1 → lista).
+  function abrirYBuscar(texto, pre) {
     var sec = section();
     if (!sec) return;
     if (sec.classList.contains('section')) {
@@ -955,6 +958,19 @@
     }
     var input = el('fndag-texto');
     if (input) { input.value = texto || ''; input.focus(); }
+    if (pre && pre.resultados && pre.resultados.length) {
+      var sel = el('fndag-pais');
+      _ultimaBusqueda = { texto: texto || '', pais: sel ? sel.value : '' };
+      if (pre.resultados.length === 1) {
+        _ultimaLista = null;
+        ficha(pre.resultados[0].id, false);
+        return;
+      }
+      var count = pre.count || pre.resultados.length;
+      _ultimaLista = { resultados: pre.resultados, count: count, pagina: 1, paginas: 1 };
+      renderLista(pre.resultados, count, 1, 1);
+      return;
+    }
     buscar(texto || '');
   }
 
