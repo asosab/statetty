@@ -195,7 +195,7 @@ var PUNTEROS = {
   bo_capital: 'capital', bo_kw: 'kw', bo_sce: 'sce',
   bo_si: 'si', pe_laenc: 'laenc', pe_nexoi: 'nexoi',
   bo_houstyle: 'houstyle', bo_tub: 'tubalcon', bo_hog: 'hogaria',
-  bo_mob: 'mobiliario',
+  bo_mob: 'mobiliario', bo_tari: 'tariy',
   pe_ubc: 'ubicasa'
 };
 
@@ -316,6 +316,7 @@ function _marcaPorUrl(hay) {
   if (hay.indexOf('tubalcon') > -1) return 'tubalcon';
   if (hay.indexOf('hogaria') > -1) return 'hogaria';
   if (hay.indexOf('mobiliario') > -1) return 'mobiliario';
+  if (hay.indexOf('tariy') > -1) return 'tariy';
   if (hay.indexOf('ubicasa') > -1) return 'ubicasa';
   return null;
 }
@@ -348,7 +349,7 @@ var NOMBRE_MARCA = {
   kw: 'Keller Williams', sce: 'Santa Cruz Estate', si: 'Sin Intermediarios',
   laenc: 'LaEncontre', nexoi: 'Nexo Inmobiliario', houstyle: 'Houstyle',
   tubalcon: 'TuBalcón', elfaro: 'El Faro', uno: 'Uno', hogaria: 'Hogaria',
-  mobiliario: 'Mobiliario',
+  mobiliario: 'Mobiliario', tariy: 'Tariy',
   ubicasa: 'Ubicasa', statetty: 'Statetty'
 };
 
