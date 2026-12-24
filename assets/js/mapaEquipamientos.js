@@ -84,7 +84,7 @@
 
   var mapa = null;
   var panelEq = null, panelHome = null;
-  var estEq = null, listaBox = null;
+  var estEq = null, listaBox = null, buscarInput = null;
   var capaEq = null;                 // L.layerGroup con los marcadores
   var activas = {};                  // categoria → true
   var peticionEq = 0;
@@ -278,6 +278,20 @@
   }
 
   // ── lista de categorías (checkboxes) ──────────────────────────────────────
+  function _norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function filtrarLista() {
+    if (!listaBox) return;
+    var q = _norm(buscarInput && buscarInput.value);
+    var labs = listaBox.querySelectorAll('label');
+    labs.forEach(function (lab) {
+      var ok = !q || _norm(lab.textContent).indexOf(q) !== -1;
+      lab.style.display = ok ? '' : 'none';
+    });
+  }
+
   function agregarCheckbox(c) {
     var slug = c.categoria;
     var lab = document.createElement('label');
@@ -299,11 +313,8 @@
     listaBox.innerHTML = '';
     var vistos = {};
     cats.forEach(function (c) { vistos[c.categoria] = true; agregarCheckbox(c); });
-    // Una categoría encendida conserva su checkbox aunque salga de cobertura
-    // (misma regla que las capas del menú 🗂️).
-    catsActivas().forEach(function (slug) {
-      if (!vistos[slug]) agregarCheckbox({ categoria: slug, n: 0 });
-    });
+    Object.keys(activas).forEach(function (slug) { if (activas[slug] && !vistos[slug]) activas[slug] = false; });
+    filtrarLista();
   }
 
   // Marca/desmarca todas las categorías de la lista en una sola pasada:
@@ -342,32 +353,31 @@
 
   var BASE_CATS = [{ categoria: 'aparcamiento', n: 0 }];
 
-  // Consulta las categorías cerca del centro actual del mapa. Se repide solo
-  // si el centro se movió >0,3° de la última respuesta (escala ciudad); el
-  // cache por celda (~0,2°) evita repetir al volver sobre la misma zona.
+  // Categorías + conteos según la zona visible (bbox del mapa o figuras).
+  // Dinámico: se repide al mover el mapa (clave por bbox redondeado).
+  // Categorías + conteos según la zona visible (bbox del mapa o figuras).
+  // Dinámico: se repide al mover el mapa (clave por bbox redondeado).
   function pedirCategorias(forzar) {
     if (!listaBox || !mapa) return;
-    var c = mapa.getCenter();
-    if (!forzar && ultimoCentroCats &&
-        Math.abs(c.lat - ultimoCentroCats.lat) < 0.3 &&
-        Math.abs(c.lng - ultimoCentroCats.lng) < 0.3) return;
-    ultimoCentroCats = { lat: c.lat, lng: c.lng };
+    var fig = figurasActuales();
+    var bb = bboxDeZona(fig);
+    var r2 = function (n) { return Math.round(n * 100) / 100; };
+    var bq = { minLng: r2(bb.minLng), minLat: r2(bb.minLat), maxLng: r2(bb.maxLng), maxLat: r2(bb.maxLat) };
+    var key = [bq.minLng, bq.minLat, bq.maxLng, bq.maxLat].join(',');
+    if (!forzar && ultimoCentroCats === key) { repintar(); return; }
     var miPet = ++catsPet;
-    var celda = Math.round(c.lat * 5) / 5 + ',' + Math.round(c.lng * 5) / 5;
-    // ttl 6 h: las categorías nuevas (import Guía Urbana) deben aparecer
-    // en pestañas viejas sin esperar al cierre de sesión.
-    CC.consulta('equip-categorias', celda, function () {
-      return fetch(baseApi() + API_CATS + '?lat=' + c.lat + '&lng=' + c.lng)
-        .then(function (r) { return r.ok ? r.json() : null; });
-    }, { ttlMs: 6 * 3600e3 }).then(function (d) {
+    CC.consulta('equip-categorias', key, function () {
+      var q = 'minLng=' + bq.minLng + '&minLat=' + bq.minLat + '&maxLng=' + bq.maxLng + '&maxLat=' + bq.maxLat;
+      return fetch(baseApi() + API_CATS + '?' + q).then(function (r) { return r.ok ? r.json() : null; });
+    }, { ttlMs: 10 * 60e3 }).then(function (d) {
       if (miPet !== catsPet) return;
+      ultimoCentroCats = key;
       var cats = (d && d.categorias) || [];
-      if (!cats.length) { aplicarCobertura([]); return; }
+      if (!cats.length) { aplicarCobertura([]); if (capaEq) capaEq.clearLayers(); return; }
       aplicarCobertura(cats);
+      repintar();
     }).catch(function () {
       if (miPet !== catsPet) return;
-      // Sin respuesta (API vieja o sin red): si ya hay lista se conserva;
-      // si nunca cargó, comportamiento de siempre (mínimo «Aparcamientos»).
       if (!listaBox.children.length) aplicarCobertura(BASE_CATS);
     });
   }
@@ -484,6 +494,9 @@
       '.stt-equip-acc button{border:1px solid #cfe9f5;background:#fff;color:#074f66;' +
         'border-radius:6px;font-size:11px;padding:3px 8px;cursor:pointer;line-height:1.3;}' +
       '.stt-equip-acc button:hover{background:#eaf6fb;}' +
+      '.stt-equip-buscar{width:100%;box-sizing:border-box;margin:0 0 6px;padding:6px 8px;' +
+        'border:1px solid #cfe9f5;border-radius:6px;font-size:12px;color:#04364a;outline:none;}' +
+      '.stt-equip-buscar:focus{border-color:#0b6b8a;}' +
       '#stt-equip-lista{max-height:min(52vh,420px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px;}' +
       '.stt-equip-estado{margin-top:6px;font-size:11px;color:#074f66;line-height:1.4;min-height:1em;}' +
       '.stt-equip-estado.error{color:#b3261e;}' +
@@ -531,13 +544,16 @@
         '<button type="button" id="stt-equip-todas">Seleccionar todos</button>' +
         '<button type="button" id="stt-equip-ninguna">Desmarcar todos</button>' +
       '</div>' +
+      '<input type="text" id="stt-equip-buscar" class="stt-equip-buscar" placeholder="Buscar…" autocomplete="off">' +
       '<div id="stt-equip-lista"></div>' +
       '<div class="stt-equip-estado" id="stt-equip-estado"></div>';
     listaBox = panelEq.querySelector('#stt-equip-lista');
     estEq = panelEq.querySelector('#stt-equip-estado');
+    buscarInput = panelEq.querySelector('#stt-equip-buscar');
     panelEq.querySelector('#stt-equip-cerrar').addEventListener('click', cerrarEqMovil);
     panelEq.querySelector('#stt-equip-todas').addEventListener('click', function () { marcarTodas(true); });
     panelEq.querySelector('#stt-equip-ninguna').addEventListener('click', function () { marcarTodas(false); });
+    buscarInput.addEventListener('input', filtrarLista);
     // Vive en un contenedor propio flotante (el mapa no lo aloja como control);
     // iniciarModoMovil → evaluarModoMovil lo muda a movilBox.
   }
@@ -559,14 +575,12 @@
     iniciarModoMovil();
     mapa.on('moveend', function () {
       clearTimeout(debounceMove);
-      debounceMove = setTimeout(function () {
-        pedirCategorias(false);   // el icono aparece/desaparece según la ciudad
-        if (!hayFiguras(figurasActuales()) && catsActivas().length) actualizarEq();
-      }, 600);
+      debounceMove = setTimeout(function () { pedirCategorias(false); }, 600);
     });
     // Cobertura inicial: sin ella no sabríamos si el icono debe mostrarse.
     pedirCategorias(true);
     document.addEventListener('stt:figuras-cambio', function () {
+      pedirCategorias(true);
       if (catsActivas().length) actualizarEq();
     });
   }
