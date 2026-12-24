@@ -484,6 +484,7 @@
       '.stt-equip-acc button{border:1px solid #cfe9f5;background:#fff;color:#074f66;' +
         'border-radius:6px;font-size:11px;padding:3px 8px;cursor:pointer;line-height:1.3;}' +
       '.stt-equip-acc button:hover{background:#eaf6fb;}' +
+      '#stt-equip-lista{max-height:min(52vh,420px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px;}' +
       '.stt-equip-estado{margin-top:6px;font-size:11px;color:#074f66;line-height:1.4;min-height:1em;}' +
       '.stt-equip-estado.error{color:#b3261e;}' +
       '.stt-equip-cerrar{display:none;border:0;background:none;color:#04364a;' +
