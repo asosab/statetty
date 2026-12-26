@@ -116,6 +116,8 @@
       '#' + SECTION_ID + ' .fndag-registro [hidden]{display:none!important;}' +
       '#' + SECTION_ID + ' .fndag-agencias-opciones{display:grid;gap:3px;max-height:140px;overflow:auto;}' +
       '#' + SECTION_ID + ' .fndag-agencia-nueva{display:grid;gap:8px;}' +
+      '#' + SECTION_ID + ' .fndag-error-campo{color:#a32222;font-size:.8rem;}' +
+      '#' + SECTION_ID + ' .fndag-registro [aria-invalid="true"]{border-color:#a32222;}' +
       '#' + SECTION_ID + ' .fndag-registro .fndag-check{display:flex;align-items:center;gap:6px;}' +
       '#' + SECTION_ID + ' .fndag-registro-acciones{display:flex;gap:8px;flex-wrap:wrap;}' +
       '#' + SECTION_ID + ' .fndag-res{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow-y:auto;}' +
@@ -1004,6 +1006,29 @@
     var opcionesAgencia = form.querySelector('.fndag-agencias-opciones');
     var estadoAgencia = form.querySelector('.fndag-agencia-estado');
     var agenciaId = '', consultaClave = '', seleccionObligatoria = false, secuencia = 0, espera;
+    function limpiarErrores() {
+      form.querySelectorAll('.fndag-error-campo').forEach(function (n) { n.remove(); });
+      form.querySelectorAll('[aria-invalid="true"]').forEach(function (n) {
+        n.removeAttribute('aria-invalid'); n.removeAttribute('aria-describedby');
+      });
+    }
+    function mostrarErrores(campos) {
+      var primero;
+      Object.keys(campos || {}).forEach(function (nombre) {
+        var campo = f[nombre];
+        if (!campo || campo.disabled) return;
+        var aviso = document.createElement('span');
+        aviso.className = 'fndag-error-campo';
+        aviso.id = 'fndag-error-' + nombre;
+        aviso.textContent = campos[nombre];
+        campo.parentNode.appendChild(aviso);
+        campo.setAttribute('aria-invalid', 'true');
+        campo.setAttribute('aria-describedby', aviso.id);
+        if (!primero && !campo.readOnly) primero = campo;
+      });
+      if (primero) primero.focus();
+    }
+    form.addEventListener('input', function () { limpiarErrores(); });
     function mostrarNuevaAgencia(mostrar) {
       nuevaAgencia.hidden = !mostrar;
       [f.agenciaTelefono, f.agenciaEmail, f.agenciaDireccion].forEach(function (campo) { campo.disabled = !mostrar; });
@@ -1064,6 +1089,7 @@
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       var boton = form.querySelector('[type=submit]'), estado = form.querySelector('.fndag-registro-msg');
+      limpiarErrores();
       boton.disabled = true;
       clearTimeout(espera);
       if (!f.libre.checked && consultaClave !== claveAgencia()) {
@@ -1087,12 +1113,22 @@
         licencia: f.licencia.value, direccion: f.direccion.value, localidad: f.localidad.value, region: f.region.value
       }).then(function (respuesta) {
         if (respuesta && respuesta.ok) { ficha(respuesta.id, false); return; }
+        if (respuesta && respuesta.campos) {
+          mostrarErrores(respuesta.campos);
+          estado.textContent = 'Corrige los campos señalados y vuelve a guardar.';
+          boton.disabled = false; return;
+        }
         var errores = { telefono_registrado: 'Este teléfono ya está registrado. Vuelve a buscarlo.',
           telefono_agencia_invalido: 'Revisa el teléfono de la agencia e incluye el código de área si corresponde.',
-          email_agencia_invalido: 'Revisa el correo de la agencia.', agencia_no_encontrada: 'Vuelve a seleccionar la agencia.' };
-        estado.textContent = errores[respuesta && respuesta.error] || 'No se pudo guardar. Revisa los datos e inténtalo de nuevo.';
+          email_agencia_invalido: 'Revisa el correo de la agencia.', agencia_no_encontrada: 'Vuelve a seleccionar la agencia.',
+          datos_invalidos: 'Faltan datos obligatorios. Revisa nombre, apellido, teléfono y agencia.',
+          email_invalido: 'Revisa el correo del agente.', ciudad_invalida: 'Revisa la ciudad del agente.',
+          sin_confianza: 'Tu cuenta necesita confianza 5 o superior para registrar agentes.',
+          error_interno: 'El servidor no pudo completar el registro. Busca el teléfono antes de repetir el alta.' };
+        estado.textContent = errores[respuesta && respuesta.error] || 'El servidor rechazó el registro. Inténtalo de nuevo.';
+        if (respuesta && respuesta.referencia) estado.textContent += ' Referencia ' + respuesta.referencia + '.';
         boton.disabled = false;
-      }).catch(function () { estado.textContent = 'No se pudo conectar. Inténtalo de nuevo.'; boton.disabled = false; });
+      }).catch(function () { estado.textContent = 'No se pudo confirmar el guardado. Busca el teléfono antes de repetir el alta.'; boton.disabled = false; });
     });
     f.nombre.focus();
   }
