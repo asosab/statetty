@@ -184,6 +184,15 @@
       '#' + SECTION_ID + ' .fndag-admin button:hover{border-color:#17baef;background:#f4fafd;}' +
       '#' + SECTION_ID + ' .fndag-admin textarea{width:100%;margin-top:6px;min-height:110px;font-size:.74rem;' +
       'border:1px solid rgba(0,0,0,.15);border-radius:6px;resize:vertical;background:#fff;}' +
+      '#' + SECTION_ID + ' .fndag-fus-lbl{display:flex;align-items:center;padding:0 4px 0 0;flex:0 0 auto;}' +
+      '#' + SECTION_ID + ' .fndag-fus-chk{width:15px;height:15px;cursor:pointer;}' +
+      '#' + SECTION_ID + ' .fndag-fus-panel,#' + SECTION_ID + ' .fndag-prop-panel{margin-top:6px;}' +
+      '#' + SECTION_ID + ' .fndag-fus-box{border:1px solid rgba(0,0,0,.12);background:#fff;border-radius:8px;padding:6px 8px;margin-top:6px;}' +
+      '#' + SECTION_ID + ' .fndag-fus-opt{display:block;font-size:.75rem;margin:4px 0;cursor:pointer;}' +
+      '#' + SECTION_ID + ' .fndag-fus-actions{margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;}' +
+      '#' + SECTION_ID + ' .fndag-fus-msg{font-size:.72rem;opacity:.8;}' +
+      '#' + SECTION_ID + ' .fndag-prop-item{border-top:1px dashed rgba(0,0,0,.12);padding-top:6px;margin-top:6px;}' +
+      '#' + SECTION_ID + ' .fndag-prop-ids{margin:4px 0;}' +
       // Standalone (dropdown del menú de usuario, fuera del mapa)
       '#' + SECTION_ID + '.fndag-standalone{padding:2px 4px;}' +
       '#' + SECTION_ID + ' .fndag-standalone-header{display:flex;align-items:center;gap:6px;width:100%;' +
@@ -213,6 +222,7 @@
   }
   var POR_PAGINA_ADMIN = 20;
   var _ultimaBusqueda = null; // {texto, pais} — lo reusan el paginador y las exportaciones
+  var _selFusion = new Map(); // id -> {id,nombre,agencia,inmueblesActivos,phoneNums}
 
   function poblarPaises(defecto) {
     var sel = el('fndag-pais');
@@ -277,7 +287,11 @@
     if (!r) return;
     var html = resultados.map(function (a) {
       var detalle = [a.agencia, a.localidad].filter(Boolean).join(' · ') || 'Sin agencia';
+      var chk = esAdmin()
+        ? '<label class="fndag-fus-lbl" title="Seleccionar para fusionar"><input type="checkbox" class="fndag-fus-chk" data-fusid="' + esc(a.id) + '"' + (_selFusion.has(String(a.id)) ? ' checked' : '') + '></label>'
+        : '';
       return '<div class="fndag-item" data-agid="' + esc(a.id) + '" role="button" tabindex="0">' +
+        chk +
         avatarHtml(a.foto, a.nombre) +
         '<div class="fndag-item-txt"><b>' + esc(a.nombre || 'Sin nombre') + '</b>' +
         renapsiHtml(a.renapsi) +
@@ -298,9 +312,14 @@
       html += '</div>';
     }
     if (esAdmin()) {
+      var nsel = _selFusion.size;
       html += '<div class="fndag-admin"><b>Admin · ' + mostrados + ' de ' + count + '</b>' +
         '<button type="button" data-exp="txt">📋 Lista texto</button>' +
-        '<button type="button" data-exp="csv">⬇ Contactos Google</button></div>';
+        '<button type="button" data-exp="csv">⬇ Contactos Google</button>' +
+        '<button type="button" data-exp="fusion"' + (nsel < 2 ? ' disabled' : '') + '>🔀 Fusionar (' + nsel + ')</button>' +
+        '<button type="button" data-exp="propuestas">🧩 Propuestas</button>' +
+        '<div class="fndag-fus-panel"></div>' +
+        '<div class="fndag-prop-panel"></div></div>';
     }
     r.innerHTML = html;
     r.querySelectorAll('.fndag-item').forEach(function (it) {
@@ -310,12 +329,127 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); }
       });
     });
+    r.querySelectorAll('.fndag-fus-lbl').forEach(function (lb) {
+      lb.addEventListener('click', function (e) { e.stopPropagation(); });
+    });
+    r.querySelectorAll('.fndag-fus-chk').forEach(function (chk) {
+      chk.addEventListener('click', function (e) { e.stopPropagation(); });
+      chk.addEventListener('change', function (e) {
+        var id = String(chk.getAttribute('data-fusid') || '');
+        var ag = resultados.find(function (x) { return String(x.id) === id; });
+        if (chk.checked && ag) _selFusion.set(id, ag); else _selFusion.delete(id);
+        var btn = r.querySelector('[data-exp="fusion"]');
+        if (btn) { btn.textContent = '🔀 Fusionar (' + _selFusion.size + ')'; btn.disabled = _selFusion.size < 2; }
+      });
+    });
     r.querySelectorAll('.fndag-pager button').forEach(function (b) {
       b.addEventListener('click', function () { buscar(null, parseInt(b.getAttribute('data-pag'), 10)); });
     });
     r.querySelectorAll('.fndag-admin button').forEach(function (b) {
-      b.addEventListener('click', function () { exportarResultados(b.getAttribute('data-exp'), r); });
+      b.addEventListener('click', function () {
+        var exp = b.getAttribute('data-exp');
+        if (exp === 'fusion') return abrirPanelFusion(r);
+        if (exp === 'propuestas') return cargarPropuestas(r);
+        exportarResultados(exp, r);
+      });
     });
+  }
+
+  function abrirPanelFusion(r) {
+    var panel = r.querySelector('.fndag-fus-panel');
+    if (!panel) return;
+    var sel = Array.from(_selFusion.values());
+    if (sel.length < 2) { panel.innerHTML = '<div class="fndag-msg">Selecciona al menos 2 agentes.</div>'; return; }
+    var primariaAuto = sel.slice().sort(function (a, b) {
+      var sa = /^\+?\d{8,15}$/.test(String(a.id||'')) ? 1 : 0;
+      var sb = /^\+?\d{8,15}$/.test(String(b.id||'')) ? 1 : 0;
+      if (sb !== sa) return sb - sa;
+      return (b.inmueblesActivos||0) - (a.inmueblesActivos||0);
+    })[0];
+    var html = '<div class="fndag-fus-box"><b>Conservar como ficha principal:</b>';
+    sel.forEach(function (a) {
+      var id = String(a.id || '');
+      var checked = String(primariaAuto.id) === id ? ' checked' : '';
+      html += '<label class="fndag-fus-opt"><input type="radio" name="fndag-prim" value="' + esc(id) + '"' + checked + '>' +
+        esc(a.nombre || 'Sin nombre') + ' · ' + esc(a.agencia || 'sin agencia') + ' · <small>' + esc(id) + '</small>' +
+        (a.inmueblesActivos ? ' · ' + a.inmueblesActivos + ' act.' : '') + '</label>';
+    });
+    html += '<div class="fndag-fus-actions">' +
+      '<button type="button" class="fndag-fus-ok">Confirmar fusión</button>' +
+      '<button type="button" class="fndag-fus-cancel">Cancelar</button>' +
+      '<span class="fndag-fus-msg"></span></div></div>';
+    panel.innerHTML = html;
+    panel.querySelector('.fndag-fus-cancel').addEventListener('click', function () { panel.innerHTML = ''; });
+    panel.querySelector('.fndag-fus-ok').addEventListener('click', function () {
+      var chosen = panel.querySelector('input[name="fndag-prim"]:checked');
+      var primaria = chosen ? chosen.value : String(primariaAuto.id);
+      var ids = sel.map(function (x) { return String(x.id); }).filter(Boolean);
+      var msgEl = panel.querySelector('.fndag-fus-msg');
+      if (ids.length < 2) { if (msgEl) msgEl.textContent = 'Faltan agentes.'; return; }
+      if (!confirm('Fusionar ' + ids.length + ' fichas en ' + primaria + '? Esto no se puede deshacer desde la web.')) return;
+      if (msgEl) msgEl.textContent = 'Fusionando…';
+      apiPost('statetty/agentes/fusionar', { ids: ids, primaria: primaria }).then(function (resp) {
+        if (!resp || !resp.ok) {
+          if (msgEl) msgEl.textContent = 'Error: ' + esc((resp && (resp.error || resp.message)) || 'no se pudo');
+          return;
+        }
+        _selFusion.clear();
+        panel.innerHTML = '<div class="fndag-msg">Fusionado en ' + esc(resp.primaria) + '. Absorbidos: ' + ((resp.absorbidos||[]).length) + '.</div>';
+        buscar(_ultimaBusqueda ? _ultimaBusqueda.texto : '', 1);
+      }).catch(function () { if (msgEl) msgEl.textContent = 'Error de conexión.'; });
+    });
+  }
+
+  function cargarPropuestas(r) {
+    var panel = r.querySelector('.fndag-prop-panel');
+    if (!panel) return;
+    panel.innerHTML = '<div class="fndag-msg">Cargando propuestas…</div>';
+    apiGet('statetty/agentes/propuestas').then(function (resp) {
+      if (!resp || !resp.ok) { panel.innerHTML = '<div class="fndag-msg">Error cargando propuestas.</div>'; return; }
+      var props = resp.propuestas || [];
+      if (!props.length) { panel.innerHTML = '<div class="fndag-msg">No hay propuestas pendientes.</div>'; return; }
+      var html = '<div class="fndag-fus-box"><b>Propuestas pendientes (' + props.length + ')</b>';
+      props.slice(0, 30).forEach(function (p, idx) {
+        var ids = (p.docIds && p.docIds.length ? p.docIds : (p.keys || []));
+        html += '<div class="fndag-prop-item" data-pidx="' + idx + '"><div><b>' + esc(p.nombre || '(sin nombre)') + '</b> <small>' + esc((p.evidencia||[]).join(',')) + '</small></div>';
+        html += '<div class="fndag-prop-ids">';
+        ids.forEach(function (id, i) {
+          html += '<label class="fndag-fus-opt"><input type="radio" name="fndag-prop-' + idx + '" value="' + esc(id) + '"' + (i===0?' checked':'') + '><small>' + esc(id) + '</small></label>';
+        });
+        html += '</div><div class="fndag-fus-actions">' +
+          '<button type="button" class="fndag-prop-ok" data-pname="' + esc(p.nombre || '') + '" data-pidx="' + idx + '">Confirmar</button>' +
+          '<button type="button" class="fndag-prop-no" data-pname="' + esc(p.nombre || '') + '" data-pidx="' + idx + '">Descartar</button>' +
+          '<span class="fndag-fus-msg"></span></div></div>';
+      });
+      html += '</div>';
+      panel.innerHTML = html;
+      panel.querySelectorAll('.fndag-prop-no').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nombre = btn.getAttribute('data-pname') || '';
+          var box = btn.closest('.fndag-prop-item'); var msgEl = box && box.querySelector('.fndag-fus-msg');
+          if (msgEl) msgEl.textContent = 'Descartando…';
+          apiPost('statetty/agentes/propuestas/resolver', { nombre: nombre, accion: 'rechazar' }).then(function (rr) {
+            if (!rr || !rr.ok) { if (msgEl) msgEl.textContent = 'Error.'; return; }
+            if (box) box.remove();
+          }).catch(function(){ if (msgEl) msgEl.textContent = 'Error de conexión.'; });
+        });
+      });
+      panel.querySelectorAll('.fndag-prop-ok').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nombre = btn.getAttribute('data-pname') || '';
+          var idx = btn.getAttribute('data-pidx');
+          var box = btn.closest('.fndag-prop-item'); var msgEl = box && box.querySelector('.fndag-fus-msg');
+          var chosen = panel.querySelector('input[name="fndag-prop-' + idx + '"]:checked');
+          var primaria = chosen ? chosen.value : null;
+          if (msgEl) msgEl.textContent = 'Fusionando…';
+          apiPost('statetty/agentes/propuestas/resolver', { nombre: nombre, accion: 'confirmar', primaria: primaria }).then(function (rr) {
+            if (!rr || !rr.ok) { if (msgEl) msgEl.textContent = 'Error: ' + esc((rr&&(rr.error||rr.message))||''); return; }
+            if (box) box.remove();
+            buscar(_ultimaBusqueda ? _ultimaBusqueda.texto : '', 1);
+          }).catch(function(){ if (msgEl) msgEl.textContent = 'Error de conexión.'; });
+        });
+      });
+    }).catch(function () { panel.innerHTML = '<div class="fndag-msg">Error de conexión.</div>'; });
   }
 
   // Exportación admin: una sola llamada con porPagina=100 trae todo el
@@ -834,6 +968,7 @@
     if (input && texto != null) input.value = q;
     var pais = sel ? sel.value : '';
     _ultimaBusqueda = { texto: q, pais: pais };
+    _selFusion.clear();
     msg('Buscando…');
     var body = { texto: q, pais: pais };
     if (esAdmin()) { body.pagina = pagina || 1; body.porPagina = POR_PAGINA_ADMIN; }
