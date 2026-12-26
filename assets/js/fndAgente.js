@@ -981,6 +981,7 @@
       '<label>Sexo<select name="sexo"><option value="U">Sin especificar</option><option value="F">Femenino</option><option value="M">Masculino</option></select></label>' +
       '<label>Correo<input type="email" name="email" maxlength="254"></label>' +
       '<label>Licencia<input name="licencia" maxlength="120"></label>' +
+      '<label>Dirección del agente<input name="direccion" maxlength="250"></label>' +
       '<label>Ciudad o localidad<input name="localidad" maxlength="120"></label>' +
       '<label>Región o departamento<input name="region" maxlength="120"></label>' +
       '<div class="fndag-registro-acciones"><button type="submit">Guardar agente</button><button type="button" class="fndag-cancelar">Cancelar</button></div>' +
@@ -1004,7 +1005,7 @@
       apiPost('statetty/agentes/registro-manual', {
         phone: f.phone.value, pais: registro.pais, nombre: f.nombre.value, apellido: f.apellido.value,
         libre: f.libre.checked, agencia: f.agencia.value, sexo: f.sexo.value, email: f.email.value,
-        licencia: f.licencia.value, localidad: f.localidad.value, region: f.region.value
+        licencia: f.licencia.value, direccion: f.direccion.value, localidad: f.localidad.value, region: f.region.value
       }).then(function (respuesta) {
         if (respuesta && respuesta.ok) { ficha(respuesta.id, false); return; }
         estado.textContent = respuesta && respuesta.error === 'telefono_registrado' ? 'Este teléfono ya está registrado. Vuelve a buscarlo.' : 'No se pudo guardar. Revisa los datos e inténtalo de nuevo.';
