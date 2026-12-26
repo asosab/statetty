@@ -96,6 +96,13 @@
   function waLink(numero) {
     return 'https://wa.me/' + String(numero || '').replace(/\D/g, '');
   }
+  function enlaceWeb(valor, etiqueta) {
+    try {
+      var url = new URL(valor);
+      if (!['http:', 'https:'].includes(url.protocol)) return '';
+      return '<a href="' + esc(url.href).replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">' + esc(etiqueta) + '</a>';
+    } catch (_) { return ''; }
+  }
   function el(id) { return document.getElementById(id); }
   function section() { return el(SECTION_ID); }
 
@@ -540,6 +547,8 @@
     var contacto = [];
     if (a.licencia) contacto.push('🪪 Licencia: ' + esc(a.licencia));
     if (a.email) contacto.push('✉️ ' + esc(a.email));
+    if (a.URL) { var webAgente = enlaceWeb(a.URL, 'Web del agente'); if (webAgente) contacto.push(webAgente); }
+    if (d.agencia && d.agencia.URL) { var webAgencia = enlaceWeb(d.agencia.URL, 'Web de la agencia'); if (webAgencia) contacto.push(webAgencia); }
     if (contacto.length) html += '<div class="fndag-bloque">' + contacto.join(' · ') + '</div>';
 
     if (d.agencia && (d.agencia.direccion || (d.agencia.lat && d.agencia.lng))) {
@@ -988,12 +997,14 @@
       '<div class="fndag-agencia-nueva" hidden><strong>Datos de la nueva agencia</strong>' +
       '<label>Teléfono de la agencia<input name="agenciaTelefono" type="tel" maxlength="60" disabled></label>' +
       '<label>Correo de la agencia<input name="agenciaEmail" type="email" maxlength="254" disabled></label>' +
-      '<label>Dirección de la agencia<input name="agenciaDireccion" maxlength="250" disabled></label></div>' +
+      '<label>Dirección de la agencia<input name="agenciaDireccion" maxlength="250" disabled></label>' +
+      '<label>URL de la agencia<input name="agenciaURL" type="url" placeholder="https://" maxlength="500" disabled></label></div>' +
       '<small class="fndag-libre-nota" hidden>Se usará el nombre del agente como agencia.</small>' +
       '<label>Sexo<select name="sexo"><option value="U">Sin especificar</option><option value="F">Femenino</option><option value="M">Masculino</option></select></label>' +
       '<label>Correo<input type="email" name="email" maxlength="254"></label>' +
       '<label>Licencia<input name="licencia" maxlength="120"></label>' +
       '<label>Dirección del agente<input name="direccion" maxlength="250"></label>' +
+      '<label>URL del agente<input name="URL" type="url" placeholder="https://" maxlength="500"></label>' +
       '<div class="fndag-registro-acciones"><button type="submit">Guardar agente</button><button type="button" class="fndag-cancelar">Cancelar</button></div>' +
       '<div class="fndag-registro-msg" role="status"></div></form>';
     var form = r.querySelector('form'), f = form.elements;
@@ -1031,7 +1042,7 @@
     form.addEventListener('input', function () { limpiarErrores(); });
     function mostrarNuevaAgencia(mostrar) {
       nuevaAgencia.hidden = !mostrar;
-      [f.agenciaTelefono, f.agenciaEmail, f.agenciaDireccion].forEach(function (campo) { campo.disabled = !mostrar; });
+      [f.agenciaTelefono, f.agenciaEmail, f.agenciaDireccion, f.agenciaURL].forEach(function (campo) { campo.disabled = !mostrar; });
     }
     function claveAgencia() { return f.localidad.value.trim() + '|' + f.agencia.value.trim(); }
     function consultarAgencia() {
@@ -1110,6 +1121,7 @@
         agenciaId: agenciaId, agenciaTelefono: nuevaAgencia.hidden ? '' : f.agenciaTelefono.value,
         agenciaEmail: nuevaAgencia.hidden ? '' : f.agenciaEmail.value,
         agenciaDireccion: nuevaAgencia.hidden ? '' : f.agenciaDireccion.value,
+        agenciaURL: nuevaAgencia.hidden ? '' : f.agenciaURL.value, URL: f.URL.value,
         licencia: f.licencia.value, direccion: f.direccion.value, localidad: f.localidad.value, region: f.region.value
       }).then(function (respuesta) {
         if (respuesta && respuesta.ok) { ficha(respuesta.id, false); return; }

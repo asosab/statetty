@@ -961,6 +961,7 @@ permalink: /manual/
         Statetty. La ciudad y la región se rellenan con los valores base del país y puedes cambiarlas.
         Al escribir la agencia aparecen las opciones de esa ciudad. Si aún no existe, puedes añadir
         su teléfono, correo y dirección para registrarla junto al agente.
+        Puedes añadir también la URL del agente y la de la nueva agencia. Ambas aparecen como enlaces en la ficha.
         Si algún dato necesita corregirse, el formulario señala el campo correspondiente.
         Al guardar se abre su ficha.</p>
         <p>Desde la caja del mapa también funciona: escribe "agente" seguido del nombre (por ejemplo
