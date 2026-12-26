@@ -957,7 +957,9 @@ permalink: /manual/
         <p>Si buscas un teléfono completo y no aparece ningún agente, con confianza 5 o superior
         verás "Registrar este teléfono". Completa el nombre, apellido y agencia. Marca "Agente libre"
         si trabaja por cuenta propia para usar su nombre como agencia. Puedes añadir sexo, correo,
-        licencia, ciudad y región. Al guardar se abre su ficha.</p>
+        licencia, ciudad y región. El país se detecta a partir del teléfono cuando está activo en
+        Statetty. La ciudad y la región se rellenan con los valores base del país y puedes cambiarlas.
+        Al guardar se abre su ficha.</p>
         <p>Desde la caja del mapa también funciona: escribe "agente" seguido del nombre (por ejemplo
         "agente pérez") y el buscador se abre solo con el resultado cargado. Más simple aún: si
         escribes el nombre y apellido a secas ("siria useche"), el asistente reconoce que es un

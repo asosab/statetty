@@ -972,6 +972,7 @@
     r.innerHTML = '<form class="fndag-registro">' +
       '<strong>Registrar agente</strong>' +
       '<label>Teléfono<input name="phone" readonly></label>' +
+      '<label>País<input name="pais" readonly></label>' +
       '<label>Nombre<input name="nombre" required maxlength="80"></label>' +
       '<label>Apellido<input name="apellido" required maxlength="100"></label>' +
       '<label class="fndag-check"><input type="checkbox" name="libre"> Agente libre</label>' +
@@ -986,6 +987,9 @@
       '<div class="fndag-registro-msg" role="status"></div></form>';
     var form = r.querySelector('form'), f = form.elements;
     f.phone.value = registro.telefono;
+    f.pais.value = registro.paisNombre || registro.pais;
+    f.localidad.value = registro.localidad || '';
+    f.region.value = registro.region || '';
     f.libre.addEventListener('change', function () {
       f.agencia.disabled = f.libre.checked;
       f.agencia.required = !f.libre.checked;
@@ -1026,6 +1030,17 @@
           ? 'El buscador de agentes requiere una cuenta con tiempo activo.'
           : 'No se pudo buscar (' + esc(r && r.error || 'error') + ').');
         return;
+      }
+      if (r.paisDetectado && sel) {
+        var detectado = r.paisDetectado;
+        if (!Array.prototype.some.call(sel.options, function (o) { return o.value === detectado.codigo; })) {
+          var opcion = document.createElement('option');
+          opcion.value = detectado.codigo;
+          opcion.textContent = detectado.nombre;
+          sel.appendChild(opcion);
+        }
+        sel.value = detectado.codigo;
+        _ultimaBusqueda.pais = detectado.codigo;
       }
       if (!r.resultados || !r.resultados.length) {
         _ultimaLista = null;
