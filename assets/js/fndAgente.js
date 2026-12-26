@@ -113,6 +113,9 @@
       '#' + SECTION_ID + ' .fndag-bar input{flex:1;min-width:110px;}' +
       '#' + SECTION_ID + ' .fndag-registro{display:grid;gap:8px;padding:10px;border:1px solid #cbdde4;border-radius:8px;background:#fff;}' +
       '#' + SECTION_ID + ' .fndag-registro label{display:grid;gap:3px;}' +
+      '#' + SECTION_ID + ' .fndag-registro [hidden]{display:none!important;}' +
+      '#' + SECTION_ID + ' .fndag-agencias-opciones{display:grid;gap:3px;max-height:140px;overflow:auto;}' +
+      '#' + SECTION_ID + ' .fndag-agencia-nueva{display:grid;gap:8px;}' +
       '#' + SECTION_ID + ' .fndag-registro .fndag-check{display:flex;align-items:center;gap:6px;}' +
       '#' + SECTION_ID + ' .fndag-registro-acciones{display:flex;gap:8px;flex-wrap:wrap;}' +
       '#' + SECTION_ID + ' .fndag-res{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow-y:auto;}' +
@@ -975,15 +978,20 @@
       '<label>País<input name="pais" readonly></label>' +
       '<label>Nombre<input name="nombre" required maxlength="80"></label>' +
       '<label>Apellido<input name="apellido" required maxlength="100"></label>' +
+      '<label>Ciudad o localidad<input name="localidad" required maxlength="120"></label>' +
+      '<label>Región o departamento<input name="region" maxlength="120"></label>' +
       '<label class="fndag-check"><input type="checkbox" name="libre"> Agente libre</label>' +
-      '<label>Agencia<input name="agencia" required maxlength="120"></label>' +
+      '<div class="fndag-agencia-campo"><label>Agencia<input name="agencia" required maxlength="120" autocomplete="off"></label>' +
+      '<div class="fndag-agencias-opciones"></div><small class="fndag-agencia-estado" role="status"></small></div>' +
+      '<div class="fndag-agencia-nueva" hidden><strong>Datos de la nueva agencia</strong>' +
+      '<label>Teléfono de la agencia<input name="agenciaTelefono" type="tel" maxlength="60" disabled></label>' +
+      '<label>Correo de la agencia<input name="agenciaEmail" type="email" maxlength="254" disabled></label>' +
+      '<label>Dirección de la agencia<input name="agenciaDireccion" maxlength="250" disabled></label></div>' +
       '<small class="fndag-libre-nota" hidden>Se usará el nombre del agente como agencia.</small>' +
       '<label>Sexo<select name="sexo"><option value="U">Sin especificar</option><option value="F">Femenino</option><option value="M">Masculino</option></select></label>' +
       '<label>Correo<input type="email" name="email" maxlength="254"></label>' +
       '<label>Licencia<input name="licencia" maxlength="120"></label>' +
       '<label>Dirección del agente<input name="direccion" maxlength="250"></label>' +
-      '<label>Ciudad o localidad<input name="localidad" maxlength="120"></label>' +
-      '<label>Región o departamento<input name="region" maxlength="120"></label>' +
       '<div class="fndag-registro-acciones"><button type="submit">Guardar agente</button><button type="button" class="fndag-cancelar">Cancelar</button></div>' +
       '<div class="fndag-registro-msg" role="status"></div></form>';
     var form = r.querySelector('form'), f = form.elements;
@@ -991,24 +999,98 @@
     f.pais.value = registro.paisNombre || registro.pais;
     f.localidad.value = registro.localidad || '';
     f.region.value = registro.region || '';
+    var campoAgencia = form.querySelector('.fndag-agencia-campo');
+    var nuevaAgencia = form.querySelector('.fndag-agencia-nueva');
+    var opcionesAgencia = form.querySelector('.fndag-agencias-opciones');
+    var estadoAgencia = form.querySelector('.fndag-agencia-estado');
+    var agenciaId = '', consultaClave = '', seleccionObligatoria = false, secuencia = 0, espera;
+    function mostrarNuevaAgencia(mostrar) {
+      nuevaAgencia.hidden = !mostrar;
+      [f.agenciaTelefono, f.agenciaEmail, f.agenciaDireccion].forEach(function (campo) { campo.disabled = !mostrar; });
+    }
+    function claveAgencia() { return f.localidad.value.trim() + '|' + f.agencia.value.trim(); }
+    function consultarAgencia() {
+      var clave = claveAgencia(), texto = f.agencia.value.trim(), ciudad = f.localidad.value.trim();
+      var turno = ++secuencia;
+      if (f.libre.checked || !texto || !ciudad) return Promise.resolve(false);
+      estadoAgencia.textContent = 'Buscando agencias…';
+      return apiPost('statetty/agentes/agencias-registro', { pais: registro.pais, localidad: ciudad, texto: texto })
+        .then(function (respuesta) {
+          if (turno !== secuencia || clave !== claveAgencia() || f.libre.checked) return false;
+          if (!respuesta || !respuesta.ok) throw new Error('consulta');
+          consultaClave = clave;
+          agenciaId = respuesta.exacta ? respuesta.exacta.id : '';
+          seleccionObligatoria = !!respuesta.requiereSeleccion;
+          mostrarNuevaAgencia(!agenciaId && !seleccionObligatoria);
+          estadoAgencia.textContent = seleccionObligatoria ? 'Elige una de las agencias con ese nombre.' :
+            agenciaId ? 'Agencia existente' : 'Si no eliges una opción, se registrará una nueva agencia.';
+          opcionesAgencia.textContent = '';
+          (respuesta.opciones || []).forEach(function (ag) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = [ag.nombre, ag.direccion].filter(Boolean).join(' · ');
+            b.addEventListener('click', function () {
+              clearTimeout(espera); ++secuencia;
+              f.agencia.value = ag.nombre; agenciaId = ag.id; consultaClave = claveAgencia(); seleccionObligatoria = false;
+              opcionesAgencia.textContent = ''; mostrarNuevaAgencia(false);
+              estadoAgencia.textContent = 'Agencia existente';
+            });
+            opcionesAgencia.appendChild(b);
+          });
+          return true;
+        }).catch(function () {
+          if (turno === secuencia) estadoAgencia.textContent = 'No se pudieron consultar las agencias. Inténtalo de nuevo.';
+          return false;
+        });
+    }
+    function cambiarAgencia() {
+      clearTimeout(espera); ++secuencia;
+      agenciaId = ''; consultaClave = ''; seleccionObligatoria = false; opcionesAgencia.textContent = ''; estadoAgencia.textContent = '';
+      mostrarNuevaAgencia(false);
+      if (!f.libre.checked && f.agencia.value.trim() && f.localidad.value.trim()) {
+        espera = setTimeout(consultarAgencia, 250);
+      }
+    }
+    f.agencia.addEventListener('input', cambiarAgencia);
+    f.localidad.addEventListener('input', cambiarAgencia);
     f.libre.addEventListener('change', function () {
       f.agencia.disabled = f.libre.checked;
       f.agencia.required = !f.libre.checked;
+      campoAgencia.hidden = f.libre.checked;
+      cambiarAgencia();
       form.querySelector('.fndag-libre-nota').hidden = !f.libre.checked;
     });
     form.querySelector('.fndag-cancelar').addEventListener('click', function () { buscar(); });
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
       var boton = form.querySelector('[type=submit]'), estado = form.querySelector('.fndag-registro-msg');
       boton.disabled = true;
+      clearTimeout(espera);
+      if (!f.libre.checked && consultaClave !== claveAgencia()) {
+        var consultada = await consultarAgencia();
+        if (!consultada || !agenciaId) {
+          estado.textContent = consultada ? 'Revisa los datos de la nueva agencia y vuelve a guardar.' : 'No se pudo comprobar la agencia.';
+          boton.disabled = false; return;
+        }
+      }
+      if (!f.libre.checked && seleccionObligatoria) {
+        estado.textContent = 'Selecciona la agencia correspondiente.';
+        boton.disabled = false; return;
+      }
       estado.textContent = 'Guardando…';
       apiPost('statetty/agentes/registro-manual', {
         phone: f.phone.value, pais: registro.pais, nombre: f.nombre.value, apellido: f.apellido.value,
         libre: f.libre.checked, agencia: f.agencia.value, sexo: f.sexo.value, email: f.email.value,
+        agenciaId: agenciaId, agenciaTelefono: nuevaAgencia.hidden ? '' : f.agenciaTelefono.value,
+        agenciaEmail: nuevaAgencia.hidden ? '' : f.agenciaEmail.value,
+        agenciaDireccion: nuevaAgencia.hidden ? '' : f.agenciaDireccion.value,
         licencia: f.licencia.value, direccion: f.direccion.value, localidad: f.localidad.value, region: f.region.value
       }).then(function (respuesta) {
         if (respuesta && respuesta.ok) { ficha(respuesta.id, false); return; }
-        estado.textContent = respuesta && respuesta.error === 'telefono_registrado' ? 'Este teléfono ya está registrado. Vuelve a buscarlo.' : 'No se pudo guardar. Revisa los datos e inténtalo de nuevo.';
+        var errores = { telefono_registrado: 'Este teléfono ya está registrado. Vuelve a buscarlo.',
+          telefono_agencia_invalido: 'Revisa el teléfono de la agencia e incluye el código de área si corresponde.',
+          email_agencia_invalido: 'Revisa el correo de la agencia.', agencia_no_encontrada: 'Vuelve a seleccionar la agencia.' };
+        estado.textContent = errores[respuesta && respuesta.error] || 'No se pudo guardar. Revisa los datos e inténtalo de nuevo.';
         boton.disabled = false;
       }).catch(function () { estado.textContent = 'No se pudo conectar. Inténtalo de nuevo.'; boton.disabled = false; });
     });

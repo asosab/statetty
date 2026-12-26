@@ -959,6 +959,8 @@ permalink: /manual/
         si trabaja por cuenta propia para usar su nombre como agencia. Puedes añadir sexo, correo,
         licencia, dirección del agente, ciudad y región. El país se detecta a partir del teléfono cuando está activo en
         Statetty. La ciudad y la región se rellenan con los valores base del país y puedes cambiarlas.
+        Al escribir la agencia aparecen las opciones de esa ciudad. Si aún no existe, puedes añadir
+        su teléfono, correo y dirección para registrarla junto al agente.
         Al guardar se abre su ficha.</p>
         <p>Desde la caja del mapa también funciona: escribe "agente" seguido del nombre (por ejemplo
         "agente pérez") y el buscador se abre solo con el resultado cargado. Más simple aún: si
