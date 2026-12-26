@@ -111,6 +111,10 @@
       '#' + SECTION_ID + ' .fndag-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px;}' +
       '#' + SECTION_ID + ' .fndag-bar select{flex:0 0 auto;max-width:45%;}' +
       '#' + SECTION_ID + ' .fndag-bar input{flex:1;min-width:110px;}' +
+      '#' + SECTION_ID + ' .fndag-registro{display:grid;gap:8px;padding:10px;border:1px solid #cbdde4;border-radius:8px;background:#fff;}' +
+      '#' + SECTION_ID + ' .fndag-registro label{display:grid;gap:3px;}' +
+      '#' + SECTION_ID + ' .fndag-registro .fndag-check{display:flex;align-items:center;gap:6px;}' +
+      '#' + SECTION_ID + ' .fndag-registro-acciones{display:flex;gap:8px;flex-wrap:wrap;}' +
       '#' + SECTION_ID + ' .fndag-res{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow-y:auto;}' +
       '#' + SECTION_ID + ' .fndag-item{display:flex;gap:8px;align-items:center;padding:7px 8px;' +
       'border:1px solid rgba(0,0,0,.12);border-radius:8px;cursor:pointer;background:#fff;}' +
@@ -962,6 +966,50 @@
   // ------------------------------------------------------------------
   // Búsqueda
   // ------------------------------------------------------------------
+  function formularioRegistro(registro) {
+    var r = resEl();
+    if (!r) return;
+    r.innerHTML = '<form class="fndag-registro">' +
+      '<strong>Registrar agente</strong>' +
+      '<label>Teléfono<input name="phone" readonly></label>' +
+      '<label>Nombre<input name="nombre" required maxlength="80"></label>' +
+      '<label>Apellido<input name="apellido" required maxlength="100"></label>' +
+      '<label class="fndag-check"><input type="checkbox" name="libre"> Agente libre</label>' +
+      '<label>Agencia<input name="agencia" required maxlength="120"></label>' +
+      '<small class="fndag-libre-nota" hidden>Se usará el nombre del agente como agencia.</small>' +
+      '<label>Sexo<select name="sexo"><option value="U">Sin especificar</option><option value="F">Femenino</option><option value="M">Masculino</option></select></label>' +
+      '<label>Correo<input type="email" name="email" maxlength="254"></label>' +
+      '<label>Licencia<input name="licencia" maxlength="120"></label>' +
+      '<label>Ciudad o localidad<input name="localidad" maxlength="120"></label>' +
+      '<label>Región o departamento<input name="region" maxlength="120"></label>' +
+      '<div class="fndag-registro-acciones"><button type="submit">Guardar agente</button><button type="button" class="fndag-cancelar">Cancelar</button></div>' +
+      '<div class="fndag-registro-msg" role="status"></div></form>';
+    var form = r.querySelector('form'), f = form.elements;
+    f.phone.value = registro.telefono;
+    f.libre.addEventListener('change', function () {
+      f.agencia.disabled = f.libre.checked;
+      f.agencia.required = !f.libre.checked;
+      form.querySelector('.fndag-libre-nota').hidden = !f.libre.checked;
+    });
+    form.querySelector('.fndag-cancelar').addEventListener('click', function () { buscar(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var boton = form.querySelector('[type=submit]'), estado = form.querySelector('.fndag-registro-msg');
+      boton.disabled = true;
+      estado.textContent = 'Guardando…';
+      apiPost('statetty/agentes/registro-manual', {
+        phone: f.phone.value, pais: registro.pais, nombre: f.nombre.value, apellido: f.apellido.value,
+        libre: f.libre.checked, agencia: f.agencia.value, sexo: f.sexo.value, email: f.email.value,
+        licencia: f.licencia.value, localidad: f.localidad.value, region: f.region.value
+      }).then(function (respuesta) {
+        if (respuesta && respuesta.ok) { ficha(respuesta.id, false); return; }
+        estado.textContent = respuesta && respuesta.error === 'telefono_registrado' ? 'Este teléfono ya está registrado. Vuelve a buscarlo.' : 'No se pudo guardar. Revisa los datos e inténtalo de nuevo.';
+        boton.disabled = false;
+      }).catch(function () { estado.textContent = 'No se pudo conectar. Inténtalo de nuevo.'; boton.disabled = false; });
+    });
+    f.nombre.focus();
+  }
+
   function buscar(texto, pagina) {
     var input = el('fndag-texto'), sel = el('fndag-pais');
     var q = (texto != null ? texto : (input && input.value) || '').trim();
@@ -982,6 +1030,13 @@
       if (!r.resultados || !r.resultados.length) {
         _ultimaLista = null;
         msg('Sin coincidencias' + (q ? ' para «' + esc(q) + '»' : ' en este país') + '.');
+        if (r.registro) {
+          var boton = document.createElement('button');
+          boton.type = 'button';
+          boton.textContent = 'Registrar este teléfono';
+          boton.addEventListener('click', function () { formularioRegistro(r.registro); });
+          resEl().appendChild(boton);
+        }
         return;
       }
       if (r.resultados.length === 1 && !(r.paginas > 1)) {

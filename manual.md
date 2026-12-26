@@ -954,6 +954,10 @@ permalink: /manual/
         check, los avisos se listan debajo de la ficha. "Incluye las inactivas" suma las retiradas en
         cualquiera de los dos casos. Tocar la foto la abre a pantalla completa. Si solo hay una
         coincidencia, la ficha se abre directo.</p>
+        <p>Si buscas un teléfono completo y no aparece ningún agente, con confianza 5 o superior
+        verás "Registrar este teléfono". Completa el nombre, apellido y agencia. Marca "Agente libre"
+        si trabaja por cuenta propia para usar su nombre como agencia. Puedes añadir sexo, correo,
+        licencia, ciudad y región. Al guardar se abre su ficha.</p>
         <p>Desde la caja del mapa también funciona: escribe "agente" seguido del nombre (por ejemplo
         "agente pérez") y el buscador se abre solo con el resultado cargado. Más simple aún: si
         escribes el nombre y apellido a secas ("siria useche"), el asistente reconoce que es un
