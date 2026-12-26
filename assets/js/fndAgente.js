@@ -1138,6 +1138,11 @@
           sin_confianza: 'Tu cuenta necesita confianza 5 o superior para registrar agentes.',
           error_interno: 'El servidor no pudo completar el registro. Busca el teléfono antes de repetir el alta.' };
         estado.textContent = errores[respuesta && respuesta.error] || 'El servidor rechazó el registro. Inténtalo de nuevo.';
+        if (respuesta && respuesta.error === 'error_interno') {
+          var etapas = { agencia: ' Falló el guardado de la agencia.', agente: ' Falló el guardado del agente.',
+            ficha: ' Falló la preparación de la ficha.', consulta: ' Falló la consulta inicial.' };
+          estado.textContent += etapas[respuesta.etapa] || '';
+        }
         if (respuesta && respuesta.referencia) estado.textContent += ' Referencia ' + respuesta.referencia + '.';
         boton.disabled = false;
       }).catch(function () { estado.textContent = 'No se pudo confirmar el guardado. Busca el teléfono antes de repetir el alta.'; boton.disabled = false; });
