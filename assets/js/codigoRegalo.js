@@ -1,14 +1,7 @@
 // codigoRegalo.js — códigos de regalo (statetty.com/?code=XXX).
 //
-// Al entrar con ?code= se guarda el código pendiente (localStorage, 72 h) y
-// se abre un infobox sobre el mapa con la presentación del regalo: título,
-// qué da (días o rango fijo), cupos, ventana de activación y geovalla (se
-// dibuja tenue en el mapa). El infobox espera la sesión: sin cuenta pide
-// login/registro (STT.startLogin); al llegar 'statetty:auth-ready' canjea
-// solo. Código inexistente → no abre nada.
-//
-// Gate geo (regalo con geovalla): el tiempo no se mezcla en el corte general;
-// vive en tgUser.geoAccesos y solo habilita la app dentro de la zona. Este
+// Al entrar con ?code= se muestra la tarjeta del regalo. El canje requiere confirmación.
+// Gate geo: el tiempo vive en tgUser.geoAccesos y solo habilita la app dentro de la zona. Este
 // script vigila el GPS (watchPosition → window.STT_CODIGO_POS, que viaja en
 // `pos` de buscarMapa) y pinta las zonas vigentes del usuario en el mapa.
 // Plan: opencode/nodelab/PLAN/codigos-regalo.md
@@ -17,10 +10,6 @@
   'use strict';
   if (window.__sttCodigoRegalo) return;
   window.__sttCodigoRegalo = true;
-
-  var LS_KEY = 'stt_codigo_regalo';
-  var TTL_MS = 72 * 3600 * 1000;
-  var DIA_MS = 86400000;
 
   function apiBase() { return (window.STATETTY_CONFIG && STATETTY_CONFIG.WS_API_BASE) || 'https://api.statetty.com/api/'; }
   function token() { return window.STT && STT.getToken ? STT.getToken() : null; }
@@ -100,18 +89,6 @@
       }
     }, function () {}, { enableHighAccuracy: true, maximumAge: 30000 });
   }
-
-  // ── código pendiente ─────────────────────────────────────────────────────
-  function guardarPendiente(codigo) {
-    try { localStorage.setItem(LS_KEY, JSON.stringify({ codigo: codigo, ts: Date.now() })); } catch (e) {}
-  }
-  function leerPendiente() {
-    try {
-      var p = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
-      return p && p.codigo && (Date.now() - p.ts) < TTL_MS ? p.codigo : null;
-    } catch (e) { return null; }
-  }
-  function borrarPendiente() { try { localStorage.removeItem(LS_KEY); } catch (e) {} }
 
   // ── capa tenue de geovallas en el mapa (ajena a STT_FIGURAS) ─────────────
   var _capaGeo = null;
@@ -358,8 +335,7 @@
     }).then(function (r) { return r.json(); }).then(function (r) {
       _canjeando = false;
       _resuelto = true;
-      borrarPendiente();
-      renderResultado(r, info);
+      if (_box) renderResultado(r, info);
       if (r && r.ok && r.conGeovalla && info.geovalla) {
         pintarGeovalla(info.geovalla);
         iniciarWatch();
@@ -384,44 +360,53 @@
   }
 
   // ── arranque ─────────────────────────────────────────────────────────────
+  function codigoActual() {
+    return (new URL(location.href).searchParams.get('code') || '').trim().toLowerCase();
+  }
   function main() {
+    // La URL es la única fuente. Eliminar pendientes de versiones anteriores.
+    try { localStorage.removeItem('stt_codigo_regalo'); } catch (e) {}
     var url = new URL(location.href);
-    var code = url.searchParams.get('code');
+    var code = codigoActual();
     var posterMode = url.searchParams.get('v') === 't';
+    function revisarUrl() {
+      var actual = new URL(location.href);
+      if (codigoActual() === code && (actual.searchParams.get('v') === 't') === posterMode) return;
+      cerrarBox();
+      var poster = document.getElementById('stt-crg-poster');
+      if (poster) poster.remove();
+      window.removeEventListener('popstate', revisarUrl);
+      window.removeEventListener('pageshow', revisarUrl);
+      if (codigoActual()) location.reload();
+    }
+    window.addEventListener('popstate', revisarUrl);
+    window.addEventListener('pageshow', revisarUrl);
     if (code) {
-      code = code.trim().toLowerCase();
       if (posterMode) {
         // Cartel de presentación: no guarda pendiente ni canjea — solo muestra
         // el QR grande y la info para que otros lo escaneen desde su celular.
-        url.searchParams.delete('code');
-        url.searchParams.delete('v');
-        history.replaceState(null, '', url.toString());
         fetch(apiBase() + 'statetty/codigos/' + encodeURIComponent(code))
           .then(function (r) { return r.json(); })
-          .then(function (info) { if (info && info.existe) mostrarPoster(info); })
+          .then(function (info) { if (codigoActual() === code && new URL(location.href).searchParams.get('v') === 't' && info && info.existe) mostrarPoster(info); })
           .catch(function () {});
         return;
       }
-      guardarPendiente(code);
-      url.searchParams.delete('code');
-      history.replaceState(null, '', url.toString());
     }
-    var pendiente = leerPendiente();
-    if (!pendiente) {
+    if (!code) {
       // Sin código nuevo: igual activar el gate geo si el usuario ya tiene accesos.
       document.addEventListener('statetty:auth-ready', activarGateGeo);
       return;
     }
     // Info pública del código. Inexistente → silencio total.
-    fetch(apiBase() + 'statetty/codigos/' + encodeURIComponent(pendiente))
+    fetch(apiBase() + 'statetty/codigos/' + encodeURIComponent(code))
       .then(function (r) { return r.json(); })
       .then(function (info) {
-        if (!info || !info.existe) { borrarPendiente(); return; }
+        if (codigoActual() !== code || new URL(location.href).searchParams.get('v') === 't' || !info || !info.existe) return;
         abrirBox(info);
         var intento = 0;
         var espera = null;
         var alAuth = function () {
-          if (_resuelto) {
+          if (!_box || codigoActual() !== code || _resuelto) {
             if (espera) { clearInterval(espera); espera = null; }
             return;
           }

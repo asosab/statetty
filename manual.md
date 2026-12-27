@@ -1045,8 +1045,8 @@ permalink: /manual/
         fechas sirve y cuántos cupos quedan.</p>
         <p>Si ya tienes sesión iniciada, la tarjeta muestra en qué cuenta estás y te pide confirmar:
         el regalo solo se acredita al pulsar "Activar el regalo". Si no tienes sesión, te pide iniciar
-        sesión o registrarte: el código queda guardado en tu navegador y te vuelve a pedir confirmación
-        en cuanto entras. Los días se suman al tiempo que ya tengas.</p>
+        sesión o registrarte: mantén abierto el enlace del regalo y podrás confirmar
+        la activación cuando entres en tu cuenta. Los días se suman al tiempo que ya tengas.</p>
         <p>Algunos códigos valen solo dentro de una zona marcada en el mapa. Esos se canjean desde
         cualquier lugar, pero el regalo funciona únicamente mientras tu equipo esté dentro de la zona
         (permiso de ubicación activo). Si el código está vencido, sin cupos o desactivado, la tarjeta
