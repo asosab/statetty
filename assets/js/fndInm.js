@@ -1370,7 +1370,8 @@
       var el = form.elements[name];
       var v = filtros[name];
       if (!el || v === null || v === undefined || v === '') return;
-      el.value = v;
+      if (el.type === 'checkbox') el.checked = v === true || v === 1 || v === 'true';
+      else el.value = v;
       aplicados.push(name);
     });
     if (!aplicados.length) return 0;
@@ -1378,7 +1379,8 @@
     // El input combinado lat/lng es la fuente visible: se sincroniza sin evento.
     var combinado = document.getElementById('fndInm-latlng');
     if (combinado && aplicados.indexOf('lat') !== -1) {
-      combinado.value = form.elements['lat'].value + ', ' + form.elements['lng'].value;
+      var lng = form.elements['lng'];
+      combinado.value = lng && lng.value !== '' ? form.elements['lat'].value + ', ' + lng.value : '';
       aplicados.push('latlng');
     }
 
@@ -1900,6 +1902,45 @@
     var actions = document.createElement('div');
     actions.className = 'fndinm-actions';
 
+    var linkActions = document.createElement('div');
+    linkActions.className = 'fndinm-actions';
+    var btnLink = document.createElement('button');
+    btnLink.type = 'button';
+    btnLink.id = 'fndInm-btn-link';
+    btnLink.textContent = 'Link de búsqueda';
+    var linkResult = document.createElement('div');
+    linkResult.setAttribute('aria-live', 'polite');
+    btnLink.addEventListener('click', function () {
+      var token = window.STT && window.STT.getKey && window.STT.getKey();
+      if (!token) { showSaveStatus('error', 'Debes iniciar sesión para crear el enlace.'); return; }
+      var filtros = jsonDeBusqueda();
+      var base = window.STATETTY_CONFIG ? STATETTY_CONFIG.WS_API_BASE : '';
+      btnLink.disabled = true;
+      linkResult.textContent = 'Preparando enlace…';
+      fetch(base + 'statetty/linkBusqueda', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ filtros: filtros })
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (!res.ok || !res.urlCorta) throw new Error('No se pudo crear el enlace.');
+        linkResult.textContent = '';
+        var enlace = document.createElement('a');
+        enlace.href = res.urlCorta;
+        enlace.textContent = res.urlCorta;
+        enlace.target = '_blank';
+        enlace.rel = 'noopener';
+        linkResult.appendChild(enlace);
+        copiarAlPortapapeles(res.urlCorta).then(function (ok) {
+          if (ok) linkResult.appendChild(document.createTextNode(' · Copiado'));
+        });
+      }).catch(function () {
+        linkResult.textContent = 'No se pudo crear el enlace. Intenta de nuevo.';
+      }).finally(function () { btnLink.disabled = false; });
+    });
+    linkActions.appendChild(btnLink);
+    form.appendChild(linkActions);
+    form.appendChild(linkResult);
+
     var btnBuscar = document.createElement('button');
     btnBuscar.type = 'submit';
     btnBuscar.id = 'fndInm-btn-buscar';
@@ -2300,7 +2341,39 @@
     var section = buildSection(usuario, opts);
     containerEl.appendChild(section);
     initTooltips(section);
+    iniciarBusquedaDesdeUrl();
     return true;
+  }
+
+  // El formulario se monta después de resolver la sesión. La búsqueda se
+  // ejecuta una sola vez, usando el mismo submit que el botón Buscar.
+  function iniciarBusquedaDesdeUrl() {
+    if (window.location.pathname !== '/' || window.__sttBusquedaUrlIniciada) return;
+    var raw = new URLSearchParams(window.location.search).get('buscar');
+    if (!raw) return;
+    var parsed = parsearJsonCompartido(raw);
+    if (parsed.error || !parsed.params) {
+      showSaveStatus('error', 'El enlace de búsqueda no es válido.');
+      return;
+    }
+    var params = parsed.params;
+    var figs = { poligono: params.poligono, circunferencia: params.circunferencia };
+    delete params.poligono;
+    delete params.circunferencia;
+    if (!camposAplicables(params) && !figurasRestaurables(figs)) {
+      showSaveStatus('error', 'El enlace no contiene filtros de búsqueda.');
+      return;
+    }
+    if (figurasRestaurables(figs) && (!window.map || !window.STT_FIGURAS)) {
+      // El mapa puede terminar de cargar después del menú.
+      setTimeout(iniciarBusquedaDesdeUrl, 250);
+      return;
+    }
+    if (typeof window.STT_FIGURAS !== 'undefined' && window.map) window.STT_FIGURAS.cargar(figs);
+    aplicarResultado(params);
+    window.__sttBusquedaUrlIniciada = true;
+    var form = document.getElementById(FORM_ID);
+    if (form) form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
   }
 
   window.STT_FND_INM = window.STT_FND_INM || {};

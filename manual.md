@@ -546,6 +546,10 @@ permalink: /manual/
         <p>Cuando termines, pulsa <strong>🔎 Buscar</strong>. Verás una barra de progreso mientras se procesa
         y luego te lleva directo al mapa de resultados. El botón <strong>↺ Limpiar</strong> borra todo lo
         configurado (te pide confirmación) y deja "infocasas" en Debe excluir, que es el valor por defecto.</p>
+        <p>Para compartir los filtros actuales, pulsa <strong>Link de búsqueda</strong>, encima de Buscar.
+        El enlace corto aparece en el formulario y se intenta copiar al portapapeles. Si esos filtros ya
+        tienen un enlace, se reutiliza. Al abrirlo, la búsqueda se inicia con tu cuenta de Statetty si
+        tienes tiempo activo.</p>
         <p>Encima de esos dos botones hay otros dos para compartir la búsqueda: <strong>📋 Copiar
         búsqueda</strong> lleva al portapapeles un JSON con todos tus filtros y el área que hayas dibujado
         en el mapa, listo para mandarlo por WhatsApp o donde quieras; <strong>📥 Pegar búsqueda</strong>
