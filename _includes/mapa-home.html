@@ -259,6 +259,19 @@
   #toolbox .section-body { display: none; padding: 4px 16px 16px; }
   #toolbox .section.active .section-body { display: block; }
 
+  /* La ficha de agentes aprovecha la altura restante del panel. */
+  #toolbox:has(> #fndAg-section.active) {
+    display: flex; flex-direction: column; align-items: stretch;
+  }
+  #toolbox > #fndAg-section.active {
+    display: flex; flex-direction: column; flex: 1 1 0; min-height: 0;
+  }
+  #toolbox > #fndAg-section.active > .section-header { flex: 0 0 auto; }
+  #toolbox > #fndAg-section.active > .section-body {
+    flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  }
+  #toolbox #fndAg-section .fndag-res { max-height: none; overflow: visible; }
+
   /* Chevron de colapsar (lo crea mapa.js en cada .section-header): siempre
      visible a la derecha, gira cuando la sección está abierta. */
   #toolbox .section-collapse {
