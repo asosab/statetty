@@ -57,8 +57,9 @@ function textoDescripcionMapa(valor) {
     return bloques.test(nombre) ? '\n' + contenido + '\n' : contenido;
   }
   return Array.from(doc.body.childNodes, leer).join('')
-    .replace(/\u00a0/g, ' ').replace(/[ \t]+\n/g, '\n')
-    .replace(/\n[ \t]+/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    .replace(/\u00a0/g, ' ').replace(/\r\n?/g, '\n')
+    .replace(/[ \t]+\n/g, '\n').replace(/\n[ \t]+/g, '\n')
+    .replace(/\n+/g, '\n').trim();
 }
 function num(v) { return v == null || v === '' ? null : Number(v); }
 function miles(v) { return Number(v).toLocaleString('es-BO'); }
