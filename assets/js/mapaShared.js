@@ -41,6 +41,25 @@ function esc(s) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
   });
 }
+
+// Convierte el formato de las descripciones a texto para la ficha del mapa.
+function textoDescripcionMapa(valor) {
+  if (valor == null || valor === '') return '';
+  var doc = new DOMParser().parseFromString(String(valor), 'text/html');
+  var bloques = /^(P|DIV|LI|UL|OL|H[1-6]|SECTION|ARTICLE|BLOCKQUOTE|TR)$/;
+  function leer(nodo) {
+    if (nodo.nodeType === 3) return nodo.nodeValue;
+    if (nodo.nodeType !== 1) return '';
+    var nombre = nodo.tagName;
+    if (nombre === 'BR') return '\n';
+    if (nombre === 'SCRIPT' || nombre === 'STYLE') return '';
+    var contenido = Array.from(nodo.childNodes, leer).join('');
+    return bloques.test(nombre) ? '\n' + contenido + '\n' : contenido;
+  }
+  return Array.from(doc.body.childNodes, leer).join('')
+    .replace(/\u00a0/g, ' ').replace(/[ \t]+\n/g, '\n')
+    .replace(/\n[ \t]+/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
 function num(v) { return v == null || v === '' ? null : Number(v); }
 function miles(v) { return Number(v).toLocaleString('es-BO'); }
 

@@ -733,7 +733,8 @@ function _popupDeDato(dato) {
   var priceArrow = priceDiffPercent > 0 ? '↑' : '↓';
   var priceColor = priceDiffPercent > 0 ? 'red' : 'green';
   var priceComparisonTexto = priceArrow + Math.ceil(Math.abs(priceDiffPercent)) + '%';
-  let descripcion = dato.des ? `<b>Descripción:</b> ${dato.des}<br>`:'';
+  let textoDescripcion = textoDescripcionMapa(dato.des);
+  let descripcion = textoDescripcion ? `<b>Descripción:</b> <span style="white-space:pre-line">${esc(textoDescripcion)}</span><br>` : '';
   let direccion = dato.dir ? `<b>Dirección:</b> ${dato.dir}<br>`:'';
   let listaMicros = [];
   if (dato.micros && dato.micros !== '') {
