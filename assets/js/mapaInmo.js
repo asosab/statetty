@@ -205,8 +205,14 @@ function apiBase() {
 function sesionLista() {
   return new Promise(function (resolve) {
     function terminar() {
-      var t = (window.STT && typeof window.STT.getToken === 'function') ? window.STT.getToken() : null;
-      resolve(t);
+      try {
+        var t = (window.STT && typeof window.STT.getTokenFresco === 'function') ?
+          window.STT.getTokenFresco() :
+          ((window.STT && typeof window.STT.getToken === 'function') ? window.STT.getToken() : null);
+        Promise.resolve(t).then(resolve, function () { resolve(null); });
+      } catch (e) {
+        resolve(null);
+      }
     }
     if (window.STT && window.STT.ready && typeof window.STT.ready.then === 'function') {
       window.STT.ready.then(terminar);
@@ -263,6 +269,12 @@ $(document).ready(function () {
       if (!isFinite(a.lat) || !isFinite(a.lng)) return;
       locations.push(a);
     });
+
+    if (!locations.length) {
+      throw new Error(rows.length ?
+        'La API devolvió agencias, pero ninguna trae coordenadas válidas para dibujar el mapa.' :
+        'La API no devolvió agencias para dibujar el mapa.');
+    }
 
     var lat = parseFloat(urlParams.get('lat')), lng = parseFloat(urlParams.get('lng')), radius = parseFloat(urlParams.get('r'));
     if (!isFinite(lat) || !isFinite(lng) || !isFinite(radius)) {
@@ -374,7 +386,7 @@ $(document).ready(function () {
     map.on("moveend", guardarMapa);
     map.on("zoomend", guardarMapa);
   }).catch(function (err) {
-    $('#loading-indicator').text((err && err.message) || 'No se pudieron cargar las agencias.');
+    $('#loading-indicator').text((err && err.message) || 'No se pudieron cargar las agencias.').show();
   });
 
   // búsqueda
