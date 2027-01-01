@@ -63,6 +63,11 @@ function normalizeURL(u) {
   return u.includes('http') ? u : `https://c21.com.bo${u}`;
 }
 
+function safeHttpURL(u) {
+  const url = normalizeURL(u);
+  return /^https?:\/\//i.test(url) ? url : '';
+}
+
 function calculateDH(lat1, lng1, lat2, lng2) {
   const toRad = d => d * Math.PI / 180;
   const dLat = toRad(lat2 - lat1), dLng = toRad(lng2 - lng1);
@@ -72,6 +77,10 @@ function calculateDH(lat1, lng1, lat2, lng2) {
 
 function escapeHtml(s) {
   return (s || '').toString().replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function checkboxPorUid(uid) {
+  return $('.chk-sel').filter(function () { return $(this).attr('data-id') === uid; });
 }
 
 function actualizarEstadisticas(lista) {
@@ -118,7 +127,7 @@ function actualizarEstadisticas(lista) {
           let overlay = L.marker([a.lat, a.lng], { icon: checkOverlayIcon, interactive: false }).addTo(map);
           let obj = markers.find(m => m.dato.uid === a.uid);
           if (obj) obj.overlay = overlay;
-          $(`.chk-sel[data-id='${a.uid}']`).prop("checked", true);
+          checkboxPorUid(a.uid).prop("checked", true);
         }
       });
       guardarSeleccionados();
@@ -131,7 +140,7 @@ function actualizarEstadisticas(lista) {
         seleccionados = seleccionados.filter(s => s.uid !== a.uid);
         let obj = markers.find(m => m.dato.uid === a.uid);
         if (obj && obj.overlay) { map.removeLayer(obj.overlay); obj.overlay = null; }
-        $(`.chk-sel[data-id='${a.uid}']`).prop("checked", false);
+        checkboxPorUid(a.uid).prop("checked", false);
       });
       guardarSeleccionados();
       actualizarToolbox();
@@ -155,7 +164,7 @@ function actualizarEstadisticas(lista) {
           if (obj && obj.overlay) { map.removeLayer(obj.overlay); obj.overlay = null; }
 
           // 3) desmarcar checkbox si está presente en el DOM
-          $(`.chk-sel[data-id='${s.uid}']`).prop('checked', false);
+          checkboxPorUid(s.uid).prop('checked', false);
         }
       });
 
@@ -169,7 +178,7 @@ function actualizarEstadisticas(lista) {
 function actualizarToolbox() {
   $("#sel-container").empty();
   if (seleccionados.length > 0) {
-    let html = seleccionados.map(s => `<div>${s.nombre} <span class="remove-sel" data-id="${s.uid}" style="cursor:pointer; color:red;">❌</span></div>`).join("");
+    let html = seleccionados.map(s => `<div>${escapeHtml(s.nombre)} <span class="remove-sel" data-id="${escapeHtml(s.uid)}" style="cursor:pointer; color:red;">❌</span></div>`).join("");
     $("#sel-container").append(`
       <div id="sel-box">
         <hr>
@@ -180,12 +189,12 @@ function actualizarToolbox() {
 
     $(".remove-sel").off("click").on("click", function (e) {
       e.stopPropagation();
-      let id = $(this).data("id");
+      let id = $(this).attr("data-id");
       seleccionados = seleccionados.filter(s => s.uid !== id);
       guardarSeleccionados();
       let obj = markers.find(m => m.dato.uid === id);
       if (obj && obj.overlay) { map.removeLayer(obj.overlay); obj.overlay = null; }
-      $(`.chk-sel[data-id='${id}']`).prop("checked", false);
+      checkboxPorUid(id).prop("checked", false);
       actualizarToolbox();
     });
   }
@@ -204,18 +213,33 @@ function apiBase() {
 // antes por no ser `defer`; si la página no monta auth.js, sondea window.STT.
 function sesionLista() {
   return new Promise(function (resolve) {
+    var resuelto = false;
+    var timer = setTimeout(function () { terminarCon(null); }, 12000);
+    function terminarCon(token) {
+      if (resuelto) return;
+      resuelto = true;
+      clearTimeout(timer);
+      resolve(token || null);
+    }
     function terminar() {
-      var t = (window.STT && typeof window.STT.getToken === 'function') ? window.STT.getToken() : null;
-      resolve(t);
+      try {
+        var t = (window.STT && typeof window.STT.getTokenFresco === 'function') ?
+          window.STT.getTokenFresco() :
+          ((window.STT && typeof window.STT.getToken === 'function') ? window.STT.getToken() : null);
+        Promise.resolve(t).then(terminarCon, function () { terminarCon(null); });
+      } catch (e) {
+        terminarCon(null);
+      }
     }
     if (window.STT && window.STT.ready && typeof window.STT.ready.then === 'function') {
-      window.STT.ready.then(terminar);
+      window.STT.ready.then(terminar, function () { terminarCon(null); });
       return;
     }
     var n = 0;
     var iv = setInterval(function () {
+      if (resuelto) { clearInterval(iv); return; }
       if (window.STT) { clearInterval(iv); terminar(); }
-      else if (++n > 100) { clearInterval(iv); resolve(null); }
+      else if (++n > 100) { clearInterval(iv); terminarCon(null); }
     }, 50);
   });
 }
@@ -264,6 +288,12 @@ $(document).ready(function () {
       locations.push(a);
     });
 
+    if (!locations.length) {
+      throw new Error(rows.length ?
+        'La API devolvió agencias, pero ninguna trae coordenadas válidas para dibujar el mapa.' :
+        'La API no devolvió agencias para dibujar el mapa.');
+    }
+
     var lat = parseFloat(urlParams.get('lat')), lng = parseFloat(urlParams.get('lng')), radius = parseFloat(urlParams.get('r'));
     if (!isFinite(lat) || !isFinite(lng) || !isFinite(radius)) {
       let latSum = 0, lngSum = 0; locations.forEach(l => { latSum += l.lat; lngSum += l.lng; });
@@ -281,7 +311,7 @@ $(document).ready(function () {
 
     // Marcadores
     locations.forEach(function (a) {
-      let fullUrl = normalizeURL(a.URL);
+      let fullUrl = safeHttpURL(a.URL);
       var brand;
       if      ((fullUrl || '').includes("c21"))               brand = 'c21';
       else if ((fullUrl || '').includes("century21"))         brand = 'c21';
@@ -319,16 +349,16 @@ $(document).ready(function () {
         <b>Región:</b> ${escapeHtml(a.region)} | <b>País:</b> ${escapeHtml(a.pais)}<br>
         <b>Dirección:</b> ${escapeHtml(a.dir)}<br>
         <b>Agentes:</b> ${a.cantAg} | 🟢 ${a.activos} | 🟡 ${a.inactivos} | 🔴 ${a.sinCuenta}<br>
-        ${fullUrl ? `<a href="${fullUrl}" target="_blank">Ver sitio de la agencia</a><br>` : ''}
-        ${wa ? `<a href="${wa}" target="_blank">Contactar por WhatsApp</a>` : ''}
-        <br><label><input type="checkbox" class="chk-sel" data-id="${a.uid}"> Seleccionar</label>
+        ${fullUrl ? `<a href="${escapeHtml(fullUrl)}" target="_blank" rel="noopener noreferrer">Ver sitio de la agencia</a><br>` : ''}
+        ${wa ? `<a href="${wa}" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp</a>` : ''}
+        <br><label><input type="checkbox" class="chk-sel" data-id="${escapeHtml(a.uid)}"> Seleccionar</label>
       `;
 
       marker.bindPopup(popup);
       markers.push({ marker, iconOriginal: icon, dato: a, overlay: null });
 
       marker.on("popupopen", function () {
-        let chk = $(`.chk-sel[data-id='${a.uid}']`);
+        let chk = checkboxPorUid(a.uid);
         chk.prop("checked", seleccionados.some(s => s.uid === a.uid));
 
         chk.off("change").on("change", function () {
@@ -357,7 +387,7 @@ $(document).ready(function () {
         let overlay = L.marker([obj.dato.lat, obj.dato.lng], { icon: checkOverlayIcon, interactive: false }).addTo(map);
         obj.overlay = overlay;
       }
-      $(`.chk-sel[data-id='${id}']`).prop("checked", true);
+      checkboxPorUid(id).prop("checked", true);
     });
     actualizarToolbox();
 
@@ -374,7 +404,7 @@ $(document).ready(function () {
     map.on("moveend", guardarMapa);
     map.on("zoomend", guardarMapa);
   }).catch(function (err) {
-    $('#loading-indicator').text((err && err.message) || 'No se pudieron cargar las agencias.');
+    $('#loading-indicator').text((err && err.message) || 'No se pudieron cargar las agencias.').show();
   });
 
   // búsqueda
