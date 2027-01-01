@@ -445,7 +445,7 @@ permalink: /manual/
           <li><h4>Abre "Mis datos"</h4><p>Desde el menú de usuario en statetty.com, entra a
           <a class="cmd" href="https://statetty.com/registro" target="_blank" rel="noopener">statetty.com/registro</a>. Si ya tienes datos (por ejemplo, de Telegram), aparecen precargados.</p></li>
           <li><h4>Completa los campos obligatorios</h4><p>Correo, nombres, apellidos, WhatsApp en formato
-          internacional, fecha de nacimiento, país (Bolivia o Perú) y ciudad (Santa Cruz o Lima).</p></li>
+          internacional, fecha de nacimiento, país (Bolivia, Perú o Venezuela) y ciudad (Santa Cruz, Lima o Caracas).</p></li>
           <li><h4>Agrega datos opcionales</h4><p>Sexo, agencia, nivel de experiencia, nivel de tecnología,
           foto de perfil, intereses, expectativas y un código de referencia, si tienes uno.</p></li>
           <li><h4>Envía el registro</h4><p>Con el botón <strong>Enviar registro</strong>. Según tu caso, esto
@@ -462,8 +462,8 @@ permalink: /manual/
           <li><h4>Escribe tu WhatsApp</h4><p>En formato internacional (ej. +591...). Si ya te habías
           pre-registrado en la web, esto vincula ambas cuentas automáticamente.</p></li>
           <li><h4>Escribe tu nombre y apellido</h4><p>Uno por mensaje, cuando el bot te lo pida.</p></li>
-          <li><h4>Elige tu país</h4><p>Con los botones 🇧🇴 Bolivia o 🇵🇪 Perú.</p></li>
-          <li><h4>Elige tu ciudad</h4><p>Santa Cruz o Lima, según el país elegido.</p></li>
+          <li><h4>Elige tu país</h4><p>Con los botones 🇧🇴 Bolivia, 🇵🇪 Perú o 🇻🇪 Venezuela.</p></li>
+          <li><h4>Elige tu ciudad</h4><p>Santa Cruz, Lima o Caracas, según el país elegido.</p></li>
           <li><h4>Verifica tu correo</h4><p>Escribe tu correo y luego el código que te llega; puedes pedir
           que te lo reenvíen si no llega.</p></li>
         </ol>

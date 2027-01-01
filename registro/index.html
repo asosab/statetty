@@ -283,7 +283,7 @@ tags: [registro, formulario, Statetty, real state, inmuebles]
         <div class="form-group">
           <label for="f-wa">Número WhatsApp <span class="required">*</span></label>
           <input type="tel" id="f-wa" name="whatsapp" placeholder="+591 7xxxxxxx" required autocomplete="tel" inputmode="tel">
-          <span class="hint">Incluí el código de país, ej: +591 para Bolivia, +51 para Perú</span>
+          <span class="hint">Incluí el código de país, ej: +591 para Bolivia, +51 para Perú, +58 para Venezuela</span>
         </div>
 
         <!-- FECHA DE NACIMIENTO -->
@@ -318,6 +318,7 @@ tags: [registro, formulario, Statetty, real state, inmuebles]
               <option value="">Seleccioná</option>
               <option value="Bolivia" selected>Bolivia</option>
               <option value="Perú">Perú</option>
+              <option value="Venezuela">Venezuela</option>
             </select>
           </div>
           <div class="form-group">
@@ -527,6 +528,10 @@ tags: [registro, formulario, Statetty, real state, inmuebles]
     'Perú': [
       { value: '', label: 'Seleccioná una ciudad' },
       { value: 'LIM', label: 'Lima' }
+    ],
+    'Venezuela': [
+      { value: '', label: 'Seleccioná una ciudad' },
+      { value: 'CCS', label: 'Caracas' }
     ]
   };
 

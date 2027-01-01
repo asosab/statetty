@@ -1324,6 +1324,7 @@
   <script src="/assets/js/ubigeo/paises.js"></script>
   <script src="/assets/js/ubigeo/BO.js"></script>
   <script src="/assets/js/ubigeo/PE.js"></script>
+  <script src="/assets/js/ubigeo/VE.js"></script>
 
   <script>
   (function () {
@@ -2067,6 +2068,7 @@
       var ciudades;
       if (paisCode === 'BO') ciudades = CIUDADES_BO;
       else if (paisCode === 'PE') ciudades = CIUDADES_PE;
+      else if (paisCode === 'VE') ciudades = CIUDADES_VE;
       else {
         DOM.fCiudad.innerHTML = '<option value="">Primero seleccioná un país</option>';
         DOM.fCiudad.disabled = false;

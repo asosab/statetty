@@ -11,7 +11,8 @@
   var TIPOS = ['zona', 'sector', 'municipio', 'localidad', 'ciudad', 'provincia',
     'barrio', 'urbanizacion', 'avenida', 'calle', 'condominio', 'edificio',
     'referencia', 'punto_referencia'];
-  var UBIGEO = { BO: window.CIUDADES_BO || {}, PE: window.CIUDADES_PE || {} };
+  var UBIGEO = { BO: window.CIUDADES_BO || {}, PE: window.CIUDADES_PE || {},
+                 VE: window.CIUDADES_VE || {} };
   var CENTRO = [-17.7833281, -63.1821673];
 
   var $ = function (id) { return document.getElementById(id); };

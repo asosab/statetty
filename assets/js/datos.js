@@ -271,10 +271,13 @@ function apiItemToLocation(item) {
     .trim()
     .replace(/\+591\d{8}/g, '[...]')
     .replace(/591\d{8}/g, '[...]')
+    .replace(/\+58\d{10}/g, '[...]')
+    .replace(/\b58\d{10}\b/g, '[...]')
     .replace(/\b\d{8}\b/g, '[...]')
     .replace(/\d{2,4}[-\s]\d{2,4}[-\s]\d{2,4}/g, '[...]')
     .replace(/\(\d{3,4}\)\s?\d{5,8}/g, '[...]')
     .replace(/00\s?591\d{8}/g, '[...]')
+    .replace(/00\s?58\d{10}/g, '[...]')
     .replace(/wa\.me\/\d+/gi, '[...]')
     .replace(/whatsapp\.com\/\d+/gi, '[...]');
 
