@@ -31,8 +31,8 @@
   var SECTION_ID = 'fndAg-section';
   var STYLE_ID = 'stt-fndag-styles';
   var API = (window.STATETTY_CONFIG && STATETTY_CONFIG.WS_API_BASE) || 'https://api.statetty.com/api/';
-  var PAISES_FALLBACK = [{ codigo: 'BO', nombre: 'Bolivia' }, { codigo: 'PE', nombre: 'Perú' }];
-  var PAIS_A_ISO = { 'bolivia': 'BO', 'peru': 'PE', 'perú': 'PE' };
+  var PAISES_FALLBACK = [{ codigo: 'BO', nombre: 'Bolivia' }, { codigo: 'PE', nombre: 'Perú' }, { codigo: 'VE', nombre: 'Venezuela' }];
+  var PAIS_A_ISO = { 'bolivia': 'BO', 'peru': 'PE', 'perú': 'PE', 'venezuela': 'VE' };
 
   var _usuario = null;
 
