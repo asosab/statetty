@@ -244,6 +244,12 @@ function getBrand(input) {
   else if (url.includes("sin-intermediarios"))  {return 'si';}
   else if (url.includes("capitalcorp"))         {return 'capital';}
   else if (url.includes("santa-cruz.estate"))   {return 'sce';}
+  else if (url.includes("urbania"))             {return 'urb';}
+  else if (url.includes("rentahouse") || url.includes("rent-a-house")) {return 'rah';}
+  else if (url.includes("bolsainmobiliariacaracas") || url.includes("mlscaracas")) {return 'bic';}
+  else if (url.includes("habitaone"))           {return 'hab';}
+  else if (url.includes("mercadopiso"))         {return 'mp';}
+  else if (url.includes("tachirainmuebles"))    {return 'ti';}
   else {return 'statetty';}
 }
 

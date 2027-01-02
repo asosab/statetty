@@ -328,6 +328,12 @@ $(document).ready(function () {
       else if ((fullUrl || '').includes("hogaria"))            brand = 'hogaria';
       else if ((fullUrl || '').includes("mobiliario"))         brand = 'mobiliario';
       else if ((fullUrl || '').includes("ubicasa"))            brand = 'ubicasa';
+      else if ((fullUrl || '').includes("urbania"))            brand = 'urb';
+      else if ((fullUrl || '').includes("rentahouse") || (fullUrl || '').includes("rent-a-house")) brand = 'rah';
+      else if ((fullUrl || '').includes("bolsainmobiliariacaracas") || (fullUrl || '').includes("mlscaracas")) brand = 'bic';
+      else if ((fullUrl || '').includes("habitaone"))          brand = 'hab';
+      else if ((fullUrl || '').includes("mercadopiso"))        brand = 'mp';
+      else if ((fullUrl || '').includes("tachirainmuebles"))   brand = 'ti';
       else brand = 'statetty';
 
       var icon = new L.Icon({

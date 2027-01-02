@@ -216,7 +216,9 @@ var PUNTEROS = {
   bo_si: 'si', pe_laenc: 'laenc', pe_nexoi: 'nexoi',
   bo_houstyle: 'houstyle', bo_tub: 'tubalcon', bo_hog: 'hogaria',
   bo_mob: 'mobiliario', bo_tari: 'tariy',
-  pe_ubc: 'ubicasa'
+  pe_ubc: 'ubicasa', pe_urb: 'urb',
+  ve_remax: 'remax', ve_rah: 'rah', ve_bic: 'bic',
+  ve_hab: 'hab', ve_mp: 'mp', ve_ti: 'ti'
 };
 
 // -------------------------------
@@ -338,6 +340,12 @@ function _marcaPorUrl(hay) {
   if (hay.indexOf('mobiliario') > -1) return 'mobiliario';
   if (hay.indexOf('tariy') > -1) return 'tariy';
   if (hay.indexOf('ubicasa') > -1) return 'ubicasa';
+  if (hay.indexOf('urbania') > -1) return 'urb';
+  if (hay.indexOf('rentahouse') > -1 || hay.indexOf('rent-a-house') > -1) return 'rah';
+  if (hay.indexOf('bolsainmobiliariacaracas') > -1 || hay.indexOf('mlscaracas') > -1) return 'bic';
+  if (hay.indexOf('habitaone') > -1) return 'hab';
+  if (hay.indexOf('mercadopiso') > -1) return 'mp';
+  if (hay.indexOf('tachirainmuebles') > -1) return 'ti';
   return null;
 }
 
@@ -370,7 +378,10 @@ var NOMBRE_MARCA = {
   laenc: 'LaEncontre', nexoi: 'Nexo Inmobiliario', houstyle: 'Houstyle',
   tubalcon: 'TuBalcón', elfaro: 'El Faro', uno: 'Uno', hogaria: 'Hogaria',
   mobiliario: 'Mobiliario', tariy: 'Tariy',
-  ubicasa: 'Ubicasa', statetty: 'Statetty'
+  ubicasa: 'Ubicasa', statetty: 'Statetty',
+  urb: 'Urbania', rah: 'Rent-A-House',
+  bic: 'Bolsa Inmobiliaria de Caracas', hab: 'HabitaOne',
+  mp: 'MercadoPiso', ti: 'Táchira Inmuebles'
 };
 
 function nombreFuente(dato) {
